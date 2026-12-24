@@ -54,6 +54,13 @@
 | Stick No Bills font | The Stick No Bills Project Authors, Mooniak | SIL Open Font License 1.1 |
 | Rakkas font | The Rakkas Project Authors | SIL Open Font License 1.1 |
 | Mirza font | KB-Studio, Lasse Fister | SIL Open Font License 1.1 |
+| Yeseva One font | The Yeseva One Project Authors | SIL Open Font License 1.1 |
+| Overlock font | Dario Manuel Muhafara | SIL Open Font License 1.1 |
+| Gurajada font | Silicon Andhra | SIL Open Font License 1.1 |
+| Kreon font | The Kreon Project Authors | SIL Open Font License 1.1 |
+| Amaranth font | The Amaranth Project Authors | SIL Open Font License 1.1 |
+| Modern Antiqua font | wmk69 | SIL Open Font License 1.1 |
+| Sura font | Carolina Giovagnoli | SIL Open Font License 1.1 |
 | Share Tech Mono font | Carrois Type Design | SIL Open Font License 1.1 |
 | Three.js 0.170.0 | https://threejs.org | MIT, see `shared/vendor/three-LICENSE.txt` |
 

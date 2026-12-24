@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { canGive, give, hear, judge, left, newGame, ready, summary } from './logic.js';
+const all = (f) => { for (let step = 0; step < 3; step++) for (let seed = 1; seed < 60; seed++) f(hear(newGame(step, seed)), step); };
+const best = (g) => g.jobs.reduce((a, j, i) => give(a, i, j.need), g);
+test('the coins are always enough to give each job what it needs', () => all((g, step) => { const b = best(g); assert.ok(ready(b)); assert.equal(left(b), [3, 1, 0][step]); assert.equal(summary(b).id, 'fit'); }));
+test('the same level everywhere never works', () => all((g) => { for (let l = 0; l < 4; l++) { let a = g; g.jobs.forEach((_, i) => { a = give(a, i, l); }); assert.ok(!ready(a) || summary(a).id !== 'fit'); assert.ok(l === 3 ? !ready(a) : summary(a).short > 0 || !ready(a)); } }));
+test('coins come back when a level is changed, and cannot be overspent', () => { let g = newGame(0, 4); const c = left(g); g = give(g, 0, 3); assert.equal(left(g), c - 7); g = give(g, 0, 0); assert.equal(left(g), c - 1); g = give(give(g, 1, 3), 2, 3); assert.ok(left(g) >= 0); assert.equal(canGive({ ...g, coins: 0 }, 3, 0), false); });
+test('wet clay asks for a hole, and the news makes one easy job hard', () => { const g = newGame(1, 9); const c = g.jobs.find((j) => j.clay); assert.equal(c.need, 3); const e = newGame(2, 9), h = hear(e); assert.equal(e.jobs[e.later].need, 0); assert.equal(h.jobs[h.later].need, 3); assert.equal(hear(h), h); });
+test('a job without digging that is short costs time, but hits nothing', () => { const g = hear(newGame(0, 3)), b = best(g), i = g.jobs.findIndex((j) => j.need === 1), s = give(b, i, 0); assert.equal(judge(s, i), 'short'); assert.equal(summary(s).hits, 0); assert.equal(summary(s).id, 'close'); });
