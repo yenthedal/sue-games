@@ -1,10 +1,10 @@
-# Review: 50 of 50 games
+# Review: 49 of 50 games
 
-Branches `main` and `first-six`. Run `npm start`, open http://localhost:8000. Built: **all 50**. New: 49, City Memory. All are **Draft**.
+Branches `main` and `first-six`. Run `npm start`, open http://localhost:8000. Built: **1 to 48** and **50**. Game 49 is held back for now. All are **Draft**.
 
 ## What works
 - Every game goes from demo to play, result, required learning steps and replay, with three difficulty steps.
-- All 304 tests pass. Scripts played the new games in Chromium at phone, laptop and projector size, and opened them on a sideways phone with "reduce motion" and "?". No buttons under 44 px. All 50 demos run without errors.
+- All 295 tests pass. Scripts played the new games in Chromium at phone, laptop and projector size, and opened them on a sideways phone with "reduce motion" and "?". No buttons under 44 px. All 49 demos run without errors.
 - In Level 4 the best result needs a changed rule. Games 10, 19, 28, 43, 47 and 50 are 3D with a flat version (`?flat`).
 - Level 5 has no scores, stars or victims. A test looks for hints before the decision and for firm names on screen. Case facts come only from CASES.md.
 
@@ -12,7 +12,7 @@ Branches `main` and `first-six`. Run `npm start`, open http://localhost:8000. Bu
 - No real person has played yet. The "understood in 10 seconds" rule is **not tested**. No real phone, Safari, Firefox or screen reader. Sound was never heard.
 - **Level 4 lives from talking.** Only a script has played it. In **34** the best rule may be easy to guess, so the debate may be short. In **35** the first bill is mostly tapping. **31** and **30** have much to read. **36** gets easy once you know the mix.
 - **Level 5:** in the first look the careful choice is easy to guess; the pressure comes in the second and third. **44** needs two sides, and on a projector everybody can see both cards. **42** has much to read.
-- **Level 6:** in **45** one level too low always fails, while real guesses often go well. **46** counts coins only, not injuries. In **47** each street can be solved on paper; real ones cannot always. **48** needs 2 to 6 people. In **49** the best plan wins by only 1 point, and the simplest good plan is the same in all three steps.
+- **Level 6:** in **45** one level too low always fails, while real guesses often go well. **46** counts coins only, not injuries. In **47** each street can be solved on paper; real ones cannot always. **48** needs 2 to 6 people.
 - **25, 26, 16, 22** also need a group. **28** has small rings on a phone. **19** and **28** may be slow on old phones. **27** gets easy if you always open a hole. **15** is hard, **11** is hard to grasp, **20** may be hectic. **21** and **24** are short once you know the answers. **7** is close to a sum.
 - All art is drawn in code. Your own photos in `art-source/` would make it warmer.
 
@@ -29,7 +29,7 @@ Branches `main` and `first-six`. Run `npm start`, open http://localhost:8000. Bu
 - **37:** open both source links. Is the invented scene, the comparison and each "could have helped" moment fair? The gas pipe above the water pipe is our drawing, not a fact.
 - **38: before release** find an official source; some short accounts call the cause uncertain, and the linked study was never opened. Engine off or not when gas is near? **39:** is the clear link between the odd mark and old work fair? **40:** accounts differ. Is the comparison sentence fair? **41:** the old drawing is invented. Is the note on screen enough? "A locator signal can become weak at a sharp bend"? **42:** the papers are invented. Mention other checks, such as a pressure test?
 - **43:** later court outcomes, as the indictment is not a final finding. Is the name "Taiwan High Prosecutors Office" right for the first source? **44:** who asks for marks in India, and is white paint used there? **50:** do the four choices match good practice? Is there an Indian source for clearance?
-- **45:** are the needs of the eight jobs fair, for example records and a walk for a first price? **46:** do lids, patches, shops and new asphalt fit Indian streets as signs? **47:** must the owner agree to and do the moving in India? Say on screen that a grid step is no clearance? **48:** compare the owners' wishes with your joint trench rules; some pairs may be forbidden. Is there an Indian example? **49:** E8 (tool T1, "mark as abandoned"); T3 on a site walk gives an exact place for a covered pipe; one repair pit counts for the whole pipe; may the unpublished framework be named in public?
+- **45:** are the needs of the eight jobs fair, for example records and a walk for a first price? **46:** do lids, patches, shops and new asphalt fit Indian streets as signs? **47:** must the owner agree to and do the moving in India? Say on screen that a grid step is no clearance? **48:** compare the owners' wishes with your joint trench rules; some pairs may be forbidden. Is there an Indian example?
 
 ## Test first
 1. **Read the case pages of 38 to 44 yourself,** with both source links open. These are real people and firms. Start with **38, 40 and 43**.

@@ -90,10 +90,10 @@ Best practice and the long view.
 | 46 | Spend One | Choose how much to spend on finding out | Value of survey, with limits | Top | S |
 | 47 | Move the Line | Shift the new design instead of the old pipes | Conflict checks during design | 3D | S/T |
 | 48 | One Dig | Plan one shared trench or duct | Shared corridors | Side cut | T |
-| 49 | City Memory | Decide what to record at each event in a pipe's life | Event-based data capture | Split | S/T |
+| 49 | City Memory | Held back for now | Held back for now | Split | S/T |
 | 50 | Ten Years Later | Make four quick choices, then watch the street age | Today's shortcut is a future cost | 3D | S/T |
 
-Game 49 uses Vignesh's event-based framework (8 events, 5 technology tiers). The lists, the table and all game values are in `games/49-city-memory/NOTES.md`. Exact names appear only in NOTES.md and on the result screen; plain names during play. The framework is not published yet: add no confidence formulas, percentages or decay values.
+Game 49 is held back for now. Do not add it, or any notes on its content, to this public repository until the user says so.
 
 For game 46, one published reference is the Purdue University study for the US Federal Highway Administration (1999): 71 projects in four states, with USD 4.62 saved for every USD 1 spent on SUE. It covers US highway projects and is an average, so do not present it as a promise for Indian projects.
 Source: https://www.fhwa.dot.gov/programadmin/pus.cfm
