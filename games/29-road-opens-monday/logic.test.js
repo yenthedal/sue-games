@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { act, begin, built, can, summary } from './logic.js';
+import { HALF, SEGS } from './data.js';
+const run = (step, seed, plan) => { let g = begin({ step, seed }), i = 0; while (!g.over) { const a = plan[i++] || 'build'; g = act(g, can(g, a) ? a : 'build').g; } return g; };
+const all = (plan, f) => { for (let step = 0; step < 3; step++) for (let seed = 1; seed < 60; seed++) f(run(step, seed, plan), step); };
+test('looking first and then changing the promise always works', () => all(['look', 'talk', 'build', 'build', 'build', 'look'], (g) => { const s = summary(g); assert.ok(built(g) >= HALF); assert.equal(s.why, 'deal'); assert.ok(s.good); }));
+test('building blind never finishes the road without damage', () => all([], (g) => { assert.ok(g.hits >= 1); assert.ok(built(g) < SEGS); assert.equal(summary(g).why, 'blind'); }));
+test('a survey alone is not enough when one date is fixed for the whole road', () => all(['look', 'look'], (g) => { assert.equal(g.hits, 0); assert.ok(built(g) < SEGS); assert.equal(summary(g).why, 'slow'); }));
+test('the minister wants facts', () => { let g = begin({ step: 0, seed: 3 }); let r = act(g, 'talk'); assert.ok(r.ev.includes('no') && !r.g.deal); r = act(act(r.g, 'look').g, 'talk'); assert.ok(r.ev.includes('yes') && r.g.deal && !can(r.g, 'talk')); });
+test('tar over the rest is only offered near the end, and is not a good result', () => { let g = begin({ step: 0, seed: 5 }); assert.ok(!can(g, 'tar')); while (g.left > 2) g = act(g, can(g, 'look') ? 'look' : 'build').g; if (!g.over) { g = act(g, 'tar').g; assert.ok(g.over); assert.equal(summary(g).why, 'tar'); assert.ok(!summary(g).good); } });

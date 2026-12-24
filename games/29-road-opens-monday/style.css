@@ -1,0 +1,16 @@
+/* Through the windscreen of an old office car: hot cream sky, bottle green, a maroon file with red tape. */
+@font-face { font-family: "Kumar One"; src: url(../../shared/fonts/kumar-one-400.woff2) format("woff2"); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: "Mandali"; src: url(../../shared/fonts/mandali-400.woff2) format("woff2"); font-weight: 400 700; font-display: swap; }
+:root {
+  --ink: #2b2a20; --paper: #f3e6c4; --accent: #7a1f2b; --accent-ink: #fff6df; --edge: 2px solid #2b2a20; --head: "Kumar One", serif; --body: Mandali, sans-serif; --good: #1f5a3c; --bad: #9c2618;
+  --st-sky: #f7dfa3; --st-wall1: #e9c08a; --st-wall2: #d9a878; --st-awning: #1f5a3c; --st-lit: #fff4cf; --st-line: #2b2a20; --st-road: #6e6a62; --st-soil: #b98350; --st-pipe: #2f6f8f; --st-leaf: #6b7f3a;
+}
+body { font-size: 17px; line-height: 1.35; } .hud { background: #1f4a35; color: #fff6df; border: 0; } .clock.low b, .lost { color: #ffc27a; } .hud :focus-visible { outline-color: #fff; } .panel h1, .result h1 { font-size: clamp(28px, 5vw, 50px); line-height: 1.25; } .btn { border-radius: 3px; }
+.two { position: absolute; inset: 0; display: grid; grid-template-rows: 32% 1fr; } .pic { position: relative; overflow: hidden; } .pic canvas { display: block; width: 100%; height: 100%; }
+.side { overflow: auto; padding: 8px 12px 12px; background: #f3e6c4; border-top: 6px solid #7a1f2b; display: flex; flex-direction: column; gap: 8px; } .side p { margin: 0; }
+.days { display: flex; gap: 3px; margin: 0; padding: 0; list-style: none; } .days li { flex: 1; min-height: 38px; background: #fffaf0; border: 1.5px solid #2b2a20; border-top: 7px solid #7a1f2b; text-align: center; font-size: 15px; line-height: 1.6; } .days .gone { background: #cdbd97; text-decoration: line-through; } .days .now { background: #ffd35c; font-weight: 700; outline: 3px solid #2b2a20; } .days .open { background: #1f5a3c; color: #fff; }
+.call { background: #fffaf0; border-left: 5px solid #1f5a3c; padding: 6px 10px; } .call b { display: block; color: #1f5a3c; }
+.acts { display: grid; gap: 7px; } .acts button { min-height: 48px; padding: 5px 12px; text-align: left; border: 2px solid #2b2a20; background: #fffaf0; font: 700 17px/1.2 var(--body); color: inherit; cursor: pointer; box-shadow: 0 3px 0 #2b2a20; } .acts small { display: block; font: 400 15px/1.2 var(--body); } .acts button:disabled { opacity: .55; cursor: default; box-shadow: none; } .acts .key { background: #7a1f2b; color: #fff6df; } .acts .tar { background: #46433c; color: #fff; }
+@media (min-aspect-ratio: 1/1) { .two { grid-template: 1fr / 1.45fr 1fr; } .side { border-top: 0; border-left: 8px solid #7a1f2b; padding: 16px 20px; gap: 12px; } }
+@media (min-width: 1500px) { body { font-size: 24px; } .days li { font-size: 21px; min-height: 60px; } .acts button { font-size: 25px; min-height: 76px; } .acts small { font-size: 21px; } }
+.clock, .clock b { font-family: var(--body); }
