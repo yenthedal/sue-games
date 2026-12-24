@@ -22,5 +22,5 @@ export function middle(el, root, fy = 0.55) {
 export function panes(root, on) {
   root.innerHTML = '<div class="two"><div class="pic"></div><div class="side"></div></div>'; const pic = root.querySelector('.pic'), side = root.querySelector('.side');
   side.onclick = (e) => { const b = e.target.closest('button'); if (b && !b.disabled) on?.(b.dataset.k); };
-  return { pic, side, btn: (k) => side.querySelector(`[data-k="${k}"]`), point(k) { const b = side.querySelector(`[data-k="${k}"]`); if (!b) return null; b.scrollIntoView?.({ block: 'nearest' }); return middle(b, root); } };
+  return { pic, side, btn: (k) => side.querySelector(`[data-k="${k}"]`), point(k) { const b = side.querySelector(`[data-k="${k}"]`); if (!b) return null; b.scrollIntoView?.({ block: 'center' }); return middle(b, root); } };
 }

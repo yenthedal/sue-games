@@ -41,7 +41,8 @@ Read this with CLAUDE.md at the start of every session.
 | 27 Blind Drill | Done, Draft |
 | 28 Hanging Pipes | Done, Draft |
 | 29 Road Opens Monday | Done, Draft |
-| Other 18 games | Not started, shown as "Coming soon" |
+| 31 Cheapest Survey Wins | Done, Draft |
+| Other 17 games | Not started, shown as "Coming soon" |
 
 Levels 1, 2 and 3 are complete (games 1 to 28), and games 30, 37 and 50 are built. 31 of 50 games. Next: play tests from REVIEW.md, then Level 4, games 29 and 31 to 36.
 
@@ -104,6 +105,7 @@ All built games stay **Draft** until Vignesh has checked their technical content
 - Game 27: 85 seconds. The bore scrolls from left to right. Passing a line that nobody looked at counts as luck, even without a hit. A test shows that a hole at every crossing always leaves a safe way.
 - Game 28: 85 seconds, 3D with a flat version (?flat). Clay needs three straps and breaks first. A tool bag on a pipe replaces a person standing on it, to keep people out of danger on screen.
 - Game 29: Runs by days, not seconds: the clock stops while a result is read. The full road always needs one day more than there is, so only a changed promise gives the best result.
+- Game 31: The group writes the request first, so the lesson is the list and not the price. With a complete list the cheapest offer is a good one, and the game says so.
 
 ## Problems noted
 No problem failed three times. Open points are in REVIEW.md.
