@@ -1,0 +1,13 @@
+/* Kite evening: apricot sky, brick shadows, and a cold bright phone. */
+@font-face { font-family: "Amita"; src: url(../../shared/fonts/amita-400.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Amita"; src: url(../../shared/fonts/amita-700.woff2) format("woff2"); font-weight: 600 700; font-display: swap; }
+@font-face { font-family: "Karma"; src: url(../../shared/fonts/karma-400.woff2) format("woff2"); font-weight: 400 500; font-display: swap; }
+@font-face { font-family: "Karma"; src: url(../../shared/fonts/karma-600.woff2) format("woff2"); font-weight: 600 700; font-display: swap; }
+:root {
+  --ink: #3b1720; --paper: #ffe9d2; --accent: #0b6f78; --accent-ink: #fff; --edge: 2px solid #3b1720; --head: Amita, serif; --body: Karma, serif; --good: #0b6f78; --bad: #a8261c;
+  --st-sky: #ffb27a; --st-wall1: #a5483c; --st-wall2: #7d2f33; --st-awning: #ffe9d2; --st-lit: #ffd36b; --st-line: #3b1720; --st-road: #d99a78; --st-soil: #7a4434; --st-pipe: #0fb5bd; --st-leaf: #56653a;
+}
+.hud { background: #3b1720; color: #ffe9d2; border: 0; } .clock.low b, .lost { color: #ffd36b; } .hud :focus-visible { outline-color: #ffe9d2; } .btn { border-radius: 22px 6px 22px 6px; }
+.spray { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); min-height: 56px; min-width: 200px; padding: 4px 30px; border: 3px solid #ffe9d2; border-radius: 28px 8px 28px 8px; background: #d8431f; color: #fff; font: 700 23px/1.1 var(--head); cursor: pointer; }
+.spray:disabled { background: #7d5a52; }
+@media (min-width: 1500px) { .spray { font-size: 36px; min-height: 82px; min-width: 330px; } }

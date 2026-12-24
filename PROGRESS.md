@@ -30,7 +30,8 @@ Read this with CLAUDE.md at the start of every session.
 | 15 Noisy Neighbours | Done, Draft |
 | 16 Which One First? | Done, Draft |
 | 17 Peek Hole | Done, Draft |
-| Other 29 games | Not started, shown as "Coming soon" |
+| 18 Floating Phone | Done, Draft |
+| Other 28 games | Not started, shown as "Coming soon" |
 
 Level 1 is complete (games 1 to 10), and game 12 is built. 16 of 50 games. Next: play tests from REVIEW.md, before more games.
 
@@ -82,6 +83,7 @@ All built games stay **Draft** until Vignesh has checked their technical content
 - Game 15: 80 seconds. The hum is shown at once as bars, so the player reads it and changes the settings, and does not sweep as in game 13. When pipes are joined, only the hole works.
 - Game 16: Team only, 210 seconds for three streets, so the group can talk. The price of each tool is shown live, so the group sees it fall as places are ruled out. Coins can only be opened by touch or mouse.
 - Game 17: 80 seconds, solo or team. Known depths are solid, guessed ones are striped. Harm is shown with one or three triangles, so it does not depend on colour.
+- Game 18: 75 seconds. The error of the lamp is the error of the pipe, so the player finds the rule by dragging. Distances are called steps and are not given in metres.
 
 ## Problems noted
 No problem failed three times. Open points are in REVIEW.md.
