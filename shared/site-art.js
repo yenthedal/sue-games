@@ -57,6 +57,7 @@ export const PICS = {
   cross: ['Two lines crossing under a road with a small pit opened at the crossing', road + line('M10 100L290 36', BLUE, 7) + line('M10 40L290 104', YEL, 7) + `<circle cx="150" cy="70" r="29" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="7 5"/>` + word(150, 32, 'check here', white)],
   dead: ['A pit with two cables that look alike, one tagged as proven dead and one with a question mark', cut(34) + pit(40, 220, 34, 78) + line('M48 62h204', '#26262b', 11) + line('M50 92h200', '#26262b', 11) + box(180, 44, 56, 18) + word(208, 57, 'dead?') + box(84, 74, 104, 18) + word(136, 87, 'proven by owner')],
   tags: ['Cables in a chamber, each with a numbered tag', bed('#8d8a84') + [24, 54, 84].map((y, i) => line(`M0 ${y}h300`, '#26262b', 10) + box(90 + i * 42, y - 11, 48, 22, YEL) + word(114 + i * 42, y + 5, `C-${i + 1}`, 'font-weight="700"')).join('')],
+  joint: ['One trench with four lines side by side and two empty capped ducts for later', cut(28) + '<path d="M24 28h252v84H24z" fill="#c79a63" stroke="#221a14" stroke-width="2"/>' + dot(52, 88, 14, BLUE) + dot(96, 90, 11, YEL) + dot(134, 92, 9, RED) + dot(168, 92, 9, '#2f7a4f') + dot(208, 90, 11, '#e9dcbc') + dot(242, 90, 11, '#e9dcbc') + line('M200 82l16 16M234 82l16 16', K, 2) + word(224, 68, 'empty, for later') + word(108, 60, 'one opening')],
 };
 
 export const sitePic = (id) => `<svg viewBox="0 0 300 120" role="img" aria-label="${PICS[id][0]}">${PICS[id][1]}</svg>`;

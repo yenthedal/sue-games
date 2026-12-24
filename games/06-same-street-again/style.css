@@ -1,0 +1,22 @@
+/* Tar, and the painted tin of an Indian lorry. */
+@font-face { font-family: "Lalezar"; src: url(../../shared/fonts/lalezar-400.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "Yantramanav"; src: url(../../shared/fonts/yantramanav-400.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Yantramanav"; src: url(../../shared/fonts/yantramanav-700.woff2) format("woff2"); font-weight: 600 700; font-display: swap; }
+:root {
+  --ink: #17181c; --paper: #ffc21a; --accent: #b3131b; --accent-ink: #fff; --edge: 3px solid #17181c; --head: "Lalezar", sans-serif; --body: "Yantramanav", sans-serif; --good: #0b5d3b; --bad: #b3131b;
+  --st-sky: #ffdf7e; --st-wall1: #0a7480; --st-wall2: #e4572e; --st-awning: #b3131b; --st-lit: #fff3c4; --st-line: #17181c; --st-road: #43454d; --st-soil: #8a5a34; --st-pipe: #0a7480; --st-leaf: #0b5d3b;
+}
+.hud { background: #b3131b; color: #fff; border-bottom: 6px solid #ffc21a; } .clock.low b, .lost { color: #ffe27a; } .hud :focus-visible { outline-color: #fff; }
+.panel h1, .result h1 { line-height: 1; color: #b3131b; }
+.btn { border-radius: 4px; box-shadow: 0 4px 0 #17181c; }
+.crews { position: absolute; left: 8px; right: 8px; top: 8px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; max-width: 1100px; margin: auto; }
+.crew { min-height: 92px; padding: 6px 4px; border: 3px solid #17181c; border-radius: 4px; background: #fff3c4; color: #17181c; font: 700 15px/1.15 var(--body); cursor: pointer; display: grid; justify-items: center; align-content: space-between; }
+.crew b { font: 400 18px/1 var(--head); } .crew i { display: block; width: 88%; height: 10px; border: 2px solid #17181c; background: #fff; } .crew i::after { content: ""; display: block; height: 100%; width: var(--p, 0%); background: #b3131b; }
+.crew[data-s=here] { background: #ffc21a; } .crew[data-s=done] { background: #9ed0b0; } .crew[data-s=alone] { background: #e8a08c; }
+.year { position: absolute; left: 12px; bottom: 14px; max-width: 120px; color: #fff; font: 400 22px/1.1 var(--head); }
+.open { position: absolute; right: 12px; bottom: 12px; min-height: 60px; padding: 8px 20px; border: 3px solid #17181c; border-radius: 4px; background: #ffc21a; color: #17181c; font: 400 24px/1 var(--head); box-shadow: 0 5px 0 #17181c; cursor: pointer; }
+.open:disabled { background: #b9b3a2; }
+.say { top: auto; bottom: 86px; }
+@media (min-width: 760px) { .crew { min-height: 104px; font-size: 19px; } .crew b { font-size: 26px; } .year { font-size: 32px; max-width: none; } .open { font-size: 32px; min-height: 72px; } }
+@media (min-width: 1500px) { .crews { max-width: 1500px; } .crew { min-height: 140px; font-size: 27px; } .crew b { font-size: 38px; } .year { font-size: 44px; } .open { font-size: 44px; min-height: 90px; } .say { bottom: 130px; } }
+@media (max-height: 420px) { .crew { min-height: 66px; } .say { bottom: 84px; } }

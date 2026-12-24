@@ -19,7 +19,8 @@ Read this with CLAUDE.md at the start of every session.
 | 3 Echo Cat | Done, Draft |
 | 4 Grandpa's Map | Done, Draft |
 | 5 Spaghetti | Done, Draft |
-| Other 40 games | Not started, shown as "Coming soon" |
+| 6 Same Street Again | Done, Draft |
+| Other 39 games | Not started, shown as "Coming soon" |
 
 First six finished. Next: play tests from REVIEW.md, before any new game.
 
@@ -60,6 +61,7 @@ All built games stay **Draft** until Vignesh has checked their technical content
 - Game 3: answers are drawn as well as heard, with round bars for cats and flat bars for pots. Returning rings show strength, not direction.
 - Game 4: 75 seconds, because looking and comparing takes longer than tapping. Age is shown by moss, cracks and sparkles, never by colour alone.
 - Game 5: the player follows by eye and taps the pot. A tug costs time and shakes the whole strand, like a signal on a real cable.
+- Game 6: team only, 90 seconds, so that a group can talk through three or four years. Patches stay on the same road from year to year.
 
 ## Problems noted
 No problem failed three times. Open points are in REVIEW.md.
