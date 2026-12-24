@@ -5,7 +5,7 @@ Branch `first-six`. Run `npm start`, open http://localhost:8000. All six games a
 ## What works
 - First page: six doors, level lists, "Coming soon" rows, links such as `?level=4`, `?game=24&step=2`, `?seconds=90`.
 - Games 1, 11, 24, 30, 37 and 50 play from demo to result to replay, with three steps each.
-- Each game ends with four learning steps: the idea, how it really works, facts with sources, check yourself.
+- Each game ends with four learning steps: the idea, how it really works, facts with sources, check yourself. They are required before the first replay.
 - 46 tests pass. Scripts played each game in Chromium at phone and laptop size; projector and sideways phone were checked on the opening screens. No page errors, and nothing loaded from outside.
 - Game 50 falls back to a flat drawing when 3D is not available. Sound, still mode and "?" work in every game.
 
@@ -33,4 +33,4 @@ Branch `first-six`. Run `npm start`, open http://localhost:8000. All six games a
 2. **Game 30 with four people.** Do they argue and laugh, and is 240 seconds right?
 3. **Game 37 yourself.** Check every word against the sources before anyone else sees it.
 4. Game 50 on the oldest phone you have.
-5. After any game, ask the player to explain the idea back to you. If they cannot, the learning steps need work.
+5. After any game, ask the player to explain the idea back to you. If they cannot, the learning steps need work. Watch whether the required steps hold them or make them leave.
