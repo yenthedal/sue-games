@@ -50,7 +50,8 @@ Read this with CLAUDE.md at the start of every session.
 | 38 Thirty Minutes | Done, Draft |
 | 39 Five Years Quiet | Done, Draft |
 | 40 The Car Park | Done, Draft |
-| Other 9 games | Not started, shown as "Coming soon" |
+| 41 The Missing Bend | Done, Draft |
+| Other 8 games | Not started, shown as "Coming soon" |
 
 Levels 1, 2, 3 and 4 are complete (games 1 to 36), and games 37 and 50 are built. 38 of 50 games. Next: play tests from REVIEW.md, then Level 5, games 38 to 44, then Level 6, games 45 to 49.
 
@@ -122,6 +123,7 @@ All built games stay **Draft** until Vignesh has checked their technical content
 - Game 38: First person in a drill cab. Each act costs minutes, and the comparison looks only at how soon the gas company was told. The quiet pages after a case are now shared (`shared/case.js`), and `shared/case.test.js` checks the rules of CASES.md for every case game.
 - Game 39: The odd mark always lies under the old building work, so the player can find the reason to dig. The denial from the contractor's side is shown on screen.
 - Game 40: The scene gives no sign when the player drives on: "Nothing happens." The pipeline is never drawn before the decision. The case page says that accounts differ and blames nobody.
+- Game 41: The old drawing is dragged onto the field and falls into place. In the scene the digger always stops before the line, so nothing is hit on screen.
 
 ## Problems noted
 No problem failed three times. Open points are in REVIEW.md.

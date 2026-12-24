@@ -1,0 +1,9 @@
+@import url(../../shared/case.css);
+/* A dry meadow from above: olive and straw, small orange flags, yellowed tracing paper. */
+@font-face { font-family: "Biryani"; src: url(../../shared/fonts/biryani-400.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Biryani"; src: url(../../shared/fonts/biryani-700.woff2) format("woff2"); font-weight: 600 700; font-display: swap; }
+@font-face { font-family: "Biryani"; src: url(../../shared/fonts/biryani-900.woff2) format("woff2"); font-weight: 800 900; font-display: swap; }
+:root { --ink: #2b2f1e; --paper: #e6e0c6; --accent: #4d5733; --accent-ink: #f3eed9; --bad: #94481f; --edge: 2px solid #4d5733; --head: Biryani, sans-serif; --body: Biryani, sans-serif; --split: 50%; --wide: 1.8fr; }
+body { font-size: 16px; line-height: 1.5; } .hud { background: #e6e0c6; border-bottom: 4px solid #4d5733; } .panel h1, .after h1 { font-weight: 900; font-size: clamp(25px, 4.6vw, 42px); line-height: 1.25; letter-spacing: -.02em; } .side .ask { font-size: 16.5px; } .after { font-size: 18px; } .after .why { font-size: 19px; }
+.side button { border-radius: 24px; padding: 9px 18px 7px; font-size: 15.5px; } .btn { border-radius: 24px; } .points button { border-radius: 14px; font-size: 15.5px; }
+@media (min-aspect-ratio: 1/1) { .side .ask { font-size: 18px; } } @media (min-width: 1500px) { body { font-size: 22px; } .side .ask { font-size: 26px; } .side button { font-size: 23px; border-radius: 40px; } .after { font-size: 25px; } }
