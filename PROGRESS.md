@@ -52,7 +52,8 @@ Read this with CLAUDE.md at the start of every session.
 | 40 The Car Park | Done, Draft |
 | 41 The Missing Bend | Done, Draft |
 | 42 What the File Says | Done, Draft |
-| Other 7 games | Not started, shown as "Coming soon" |
+| 43 Inside the Drain | Done, Draft |
+| Other 6 games | Not started, shown as "Coming soon" |
 
 Levels 1, 2, 3 and 4 are complete (games 1 to 36), and games 37 and 50 are built. 38 of 50 games. Next: play tests from REVIEW.md, then Level 5, games 38 to 44, then Level 6, games 45 to 49.
 
@@ -126,6 +127,7 @@ All built games stay **Draft** until Vignesh has checked their technical content
 - Game 40: The scene gives no sign when the player drives on: "Nothing happens." The pipeline is never drawn before the decision. The case page says that accounts differ and blames nobody.
 - Game 41: The old drawing is dragged onto the field and falls into place. In the scene the digger always stops before the line, so nothing is hit on screen.
 - Game 42: Five invented papers on a desk. First two papers disagree, then there is only a hint, then only a gap. Papers use `data-paper`, because `data-p` belongs to the start buttons of the shell.
+- Game 43: 3D walk with a torch, and a flat drawing for devices without 3D (`?flat`). The comparison says that it rests on the prosecutors' statement, not on a final finding.
 
 ## Problems noted
 No problem failed three times. Open points are in REVIEW.md.

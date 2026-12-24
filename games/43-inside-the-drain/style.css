@@ -1,0 +1,9 @@
+@import url(../../shared/case.css);
+/* Torchlight on fresh concrete: blue-black, wet grey, one warm beam. */
+@font-face { font-family: "Martel Sans"; src: url(../../shared/fonts/martel-sans-400.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Martel Sans"; src: url(../../shared/fonts/martel-sans-700.woff2) format("woff2"); font-weight: 600 700; font-display: swap; }
+:root { --ink: #e2e2d8; --paper: #1e282e; --accent: #d9c48c; --accent-ink: #1e282e; --bad: #e8b48a; --edge: 1.5px solid #77858b; --head: "Martel Sans", sans-serif; --body: "Martel Sans", sans-serif; --split: 50%; --wide: 1.9fr; }
+body { font-size: 16.5px; line-height: 1.5; color: var(--ink); } .hud { background: #141c21; color: #e2e2d8; border: 0; } .clock.low b { color: #f0d79a; } .panel h1, .after h1 { font-weight: 700; font-size: clamp(24px, 4.4vw, 40px); line-height: 1.3; }
+.side button { background: #2c3940; border-radius: 2px; } .points [aria-pressed=true] { background: #d9c48c; color: #1e282e; } .stage3 { position: absolute; inset: 0; } .stage3 canvas { width: 100%; height: 100%; display: block; }
+a { color: inherit; } :focus-visible { outline-color: #f0d79a; } .learn { color: var(--ink); } .side .ask { font-size: 17px; } .after { font-size: 18.5px; } .after .why { font-size: 19.5px; }
+@media (min-aspect-ratio: 1/1) { .side .ask { font-size: 19px; } } @media (min-width: 1500px) { body { font-size: 23px; } .side .ask { font-size: 28px; } .after { font-size: 26px; } .after .why { font-size: 27px; } }
