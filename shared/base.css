@@ -33,6 +33,7 @@ h1:focus { outline: none; }
 .play canvas, .demo-stage canvas { display: block; }
 .play canvas { touch-action: none; }
 .say { position: absolute; left: 50%; top: 10px; transform: translate(-50%, -160%); width: max-content; max-width: calc(100% - 24px); padding: 7px 14px; background: var(--ink); color: var(--paper); font-weight: 600; line-height: 1.25; text-align: center; transition: transform .2s; pointer-events: none; z-index: 2; }
+.say:not(.on) { visibility: hidden; }
 .say.on { transform: translate(-50%, 0); }
 
 .demo-hand { position: absolute; left: 0; top: 0; width: 0; height: 0; opacity: 0; pointer-events: none; z-index: 4; }
