@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { byContract, give, lawyer, makeBills, menu, open, rest, stuck, summary } from './logic.js';
+import { BILL, CASES, CLAUSES, SEATS } from './data.js';
+function settle(b) { let guard = 0; if (b.clause) return byContract(b); while (!b.done && guard++ < 200) { if (stuck(b)) { b = lawyer(b); continue; } b = give(b, b.full.indexOf(false)).b; } return b; }
+function game(step, seed, choose) { const done = [], contract = []; makeBills(seed).forEach((q, i) => { const b = settle(open(q, contract, { step, seed, i })); done.push(b); const k = choose(q.kind, menu(q.kind, contract, seed, i)); if (k) contract.push(k); }); return summary(done, contract); }
+test('every bill can be settled, but without a contract it costs more', () => { for (let step = 0; step < 3; step++) for (let seed = 1; seed < 40; seed++) makeBills(seed).forEach((q, i) => { const b = settle(open(q, [], { step, seed, i })); assert.ok(b.done && rest(b) === 0); assert.ok(b.size > BILL && b.size < BILL + 6, `${b.size}`); }); });
+test('signing the sentence that would have helped pays off later', () => { for (let step = 0; step < 3; step++) for (let seed = 1; seed < 40; seed++) { const good = game(step, seed, (k, m) => (m.includes(k) ? k : m.find((q) => q !== 'dump' && q !== 'nice'))), bad = game(step, seed, () => null); assert.equal(good.why, 'clauses'); assert.ok(good.total < bad.total); assert.equal(bad.why, 'argue'); } });
+test('one sentence for everything is not a good result', () => { const s = game(0, 3, (k, m) => (m.includes('dump') ? 'dump' : null)); assert.equal(s.why, 'dump'); assert.ok(!s.good && s.meters.trust <= 1); });
+test('each sentence shares the whole bill', () => { for (const [k, c] of Object.entries(CLAUSES)) if (k !== 'nice') { assert.equal(c.split.length, SEATS.length); assert.equal(c.split.reduce((a, b) => a + b, 0), BILL); } });
+test('the helpful sentence is always offered until it is signed', () => { for (let seed = 1; seed < 40; seed++) { const b = makeBills(seed); assert.equal(b.length, CASES); assert.equal(b[0].kind, b[2].kind); assert.notEqual(b[0].text, b[2].text); assert.ok(menu(b[0].kind, [], seed, 0).includes(b[0].kind)); assert.ok(!menu(b[2].kind, [b[0].kind], seed, 2).includes(b[0].kind)); } });

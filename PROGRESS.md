@@ -45,7 +45,8 @@ Read this with CLAUDE.md at the start of every session.
 | 32 The Last to Know | Done, Draft |
 | 33 Not My Pipe | Done, Draft |
 | 34 Share or Hide | Done, Draft |
-| Other 14 games | Not started, shown as "Coming soon" |
+| 35 Who Pays? | Done, Draft |
+| Other 13 games | Not started, shown as "Coming soon" |
 
 Levels 1, 2 and 3 are complete (games 1 to 28), and games 30, 37 and 50 are built. 31 of 50 games. Next: play tests from REVIEW.md, then Level 4, games 29 and 31 to 36.
 
@@ -112,6 +113,7 @@ All built games stay **Draft** until Vignesh has checked their technical content
 - Game 32: 90 seconds. Tests compare three ways to play: the morning talk finishes most places with no hit, phoning is safe but slow, digging blind breaks lines.
 - Game 33: 90 seconds. In tests a player with the signed list repairs about 22 problems and floods almost none. Without it, 6 to 10 streets flood. The border of each pipe is random, so nobody can learn it by heart.
 - Game 34: Secret votes on a quilt map. Tests show that hiding is cheaper for one owner alone, that the street pays for it, and that only the common rules change this.
+- Game 35: Five bills, two kinds come back. Tests show that a signed sentence saves coins later, and that one sentence that puts everything on the contractor never gives a good result.
 
 ## Problems noted
 No problem failed three times. Open points are in REVIEW.md.
