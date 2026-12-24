@@ -1,0 +1,26 @@
+/* A painted wooden model in soft morning light. Calm greens, one coral line. */
+@font-face { font-family: "Laila"; src: url(../../shared/fonts/laila-400.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Laila"; src: url(../../shared/fonts/laila-600.woff2) format("woff2"); font-weight: 600 700; font-display: swap; }
+:root {
+  --ink: #24402f; --paper: #f4f1df; --accent: #2f6b4c; --accent-ink: #fbf8ea; --edge: 1.5px solid #24402f; --head: "Laila", serif; --body: "Laila", serif; --good: #4f8a4a; --bad: #b8472c;
+  --st-sky: #dbe7d0; --st-wall1: #e9c46a; --st-wall2: #7fb0a2; --st-awning: #c8553d; --st-lit: #fff7e6; --st-line: #3a302a; --st-road: #8b8983; --st-soil: #a9744a; --st-pipe: #3f7f94; --st-leaf: #6f9a4e;
+}
+.goal { font-weight: 600; font-size: 16.5px; }
+.panel h1, .result h1 { font-weight: 600; }
+.btn { border-radius: 3px; }
+.play, .demo-stage { background: #dbe7d0; }
+.play, .demo-stage { display: grid; grid-template-rows: minmax(0, 1fr) auto; } .place { position: relative; min-height: 0; overflow: hidden; } .world { position: absolute; inset: 0; } .world, .world canvas { width: 100% !important; height: 100% !important; display: block; }
+.flat { display: grid; align-content: center; background: #dbe7d0; } .flat svg { display: block; width: 100%; max-height: 36vh; }
+.deck { min-height: 200px; padding: 12px 14px 14px; background: var(--paper); border-top: 5px solid #cf5a3c; display: grid; gap: 9px; align-content: start; }
+.q { font-size: 18px; line-height: 1.28; font-weight: 600; } .q b { font-weight: 400; margin-right: 6px; text-decoration: underline; text-underline-offset: 4px; }
+.opts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.opts button { min-height: 88px; padding: 9px 11px; border: var(--edge); border-bottom-width: 5px; border-radius: 3px; background: #fffdf2; text-align: left; line-height: 1.22; font-size: 16.5px; cursor: pointer; display: grid; align-content: space-between; gap: 6px; }
+.opts button:active { transform: translateY(3px); border-bottom-width: 2px; } .opts small { font-size: 14px; } .opts :disabled { opacity: .55; border-style: dashed; }
+.coins, .news { font-size: 15px; line-height: 1.25; } .news { font-weight: 600; }
+.year { display: grid; gap: 4px; } .year b { font-size: 42px; line-height: 1; font-weight: 600; } .year p { font-size: 19px; line-height: 1.32; min-height: 4em; } .hard b::after { content: " \2014  trouble"; font-size: 20px; color: var(--bad); } .fine b::after { content: " \2014  all well"; font-size: 20px; color: var(--good); }
+.is-demo .deck { min-height: 160px; } .is-demo .q { font-size: 16px; } .is-demo .opts button { min-height: 62px; font-size: 14.5px; }
+.say { top: 8px; }
+@media (min-width: 760px) {
+  .goal { font-size: 21px; } .deck { padding: 16px max(20px, calc(50% - 460px)) 20px; min-height: 190px; } .q { font-size: 23px; } .opts button { font-size: 19px; min-height: 80px; } .year p { font-size: 24px; min-height: 2.8em; } .opts small, .coins, .news { font-size: 16px; }
+}
+@media (min-width: 1500px) { .deck { padding-inline: calc(50% - 640px); min-height: 270px; } .q { font-size: 32px; } .opts button { font-size: 27px; min-height: 120px; } .opts small, .coins, .news { font-size: 21px; } .year p { font-size: 34px; } .year b { font-size: 62px; } .goal { font-size: 28px; } }

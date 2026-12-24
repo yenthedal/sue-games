@@ -50,7 +50,7 @@ export const GAMES = [
   { n: 47, level: 6, name: "Move the Line", mode: 'S/T', dir: null },
   { n: 48, level: 6, name: "One Dig", mode: 'T', dir: null },
   { n: 49, level: 6, name: "City Memory", mode: 'S/T', dir: null },
-  { n: 50, level: 6, name: "Ten Years Later", mode: 'S/T', dir: null },
+  { n: 50, level: 6, name: "Ten Years Later", mode: 'S/T', dir: '50-ten-years-later', minutes: 2 },
 ];
 
 export const LEVELS = [

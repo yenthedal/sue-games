@@ -14,7 +14,7 @@ Read this with CLAUDE.md at the start of every session.
 | 24 Small Scratch | Done, Draft |
 | 30 No Time, No Money | Done, Draft |
 | 37 The Water Repair | Done, Draft |
-| 50 Ten Years Later | Next |
+| 50 Ten Years Later | Done, Draft |
 | Other 44 games | Not started, shown as "Coming soon" |
 
 All built games stay **Draft** until Vignesh has checked their technical content.
@@ -41,6 +41,8 @@ All built games stay **Draft** until Vignesh has checked their technical content
 - Game 30: team only, 240 seconds for real discussion, and the clock stops while a reply is read. Roles are shown by the object they bring, not by faces.
 - **Time (from Vignesh, during this build):** games may run longer than one minute where they need it, up to 10 to 15 minutes in total. Used for games 30 and 37. The lists show each built game's honest length.
 - Game 37: no meters, score, "See later" or sound effects after the decision, as the case rules ask. Its three steps change the pressure, not the difficulty of tapping.
+
+- Game 50: the ageing takes about 20 seconds after the choices and can be tapped through. It is its own "See later", so that button is left out. `?flat` shows the 2D version.
 
 ## Problems noted
 None yet.
