@@ -34,7 +34,8 @@ Read this with CLAUDE.md at the start of every session.
 | 19 Scan Before Cover | Done, Draft |
 | 20 Fading Paint | Done, Draft |
 | 21 Dig or Stop? | Done, Draft |
-| Other 25 games | Not started, shown as "Coming soon" |
+| 22 Not on the Drawing | Done, Draft |
+| Other 24 games | Not started, shown as "Coming soon" |
 
 Level 1 is complete (games 1 to 10), and game 12 is built. 16 of 50 games. Next: play tests from REVIEW.md, before more games.
 
@@ -90,6 +91,7 @@ All built games stay **Draft** until Vignesh has checked their technical content
 - Game 19: 80 seconds. The white map line joins only the scanned points, so a missed bend can be seen. Tap or drag both work. Add ?flat to see the version without 3D.
 - Game 20: 80 seconds. A lost mark cannot be sprayed back, only asked for again. A test plays all three steps with a careful player and passes every line.
 - Game 21: 90 seconds, solo or team (team mode gives more time). No decision means that the digging goes on. The boss presses but also says thank you, so nobody is a villain. A hit has no sparks or flames.
+- Game 22: Up to 300 seconds, team only. One pipe in each game can really be proved dead, so always protecting is safe but not the whole answer. The two decision buttons stay in view on a phone.
 
 ## Problems noted
 No problem failed three times. Open points are in REVIEW.md.

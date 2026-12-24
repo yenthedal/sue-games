@@ -1,0 +1,18 @@
+/* A site notebook: squared paper, soft pencil, one red pencil. */
+@font-face { font-family: "Dekko"; src: url(../../shared/fonts/dekko-400.woff2) format("woff2"); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: "Martel Sans"; src: url(../../shared/fonts/martel-sans-400.woff2) format("woff2"); font-weight: 400 500; font-display: swap; }
+@font-face { font-family: "Martel Sans"; src: url(../../shared/fonts/martel-sans-700.woff2) format("woff2"); font-weight: 600 700; font-display: swap; }
+:root {
+  --ink: #2e3a42; --paper: #edf1ea; --accent: #2e3a42; --accent-ink: #fff; --edge: 2px solid #2e3a42; --head: Dekko, cursive; --body: "Martel Sans", sans-serif; --good: #2f6b4a; --bad: #c0301f;
+  --st-sky: #edf1ea; --st-wall1: #dfe5de; --st-wall2: #cbd4cd; --st-awning: #c0301f; --st-lit: #fff; --st-line: #2e3a42; --st-road: #c3cbc6; --st-soil: #a9b1ab; --st-pipe: #6f8792; --st-leaf: #7d9484;
+}
+.hud { background: #edf1ea; border-bottom: 2px solid #2e3a42; } .btn { border-radius: 10px 14px 9px 15px; }
+.game { --grid: linear-gradient(rgb(96 140 150 / .2) 1px, transparent 1px) 0 0 / 22px 22px, linear-gradient(90deg, rgb(96 140 150 / .2) 1px, transparent 1px) 0 0 / 22px 22px; }
+.sheet { position: absolute; inset: 0; display: grid; grid-template-rows: minmax(120px, 32%) 1fr; } .pic { position: relative; overflow: hidden; border-bottom: 2px solid #2e3a42; } .note { overflow: auto; padding: 10px 14px 14px; background: var(--grid), #f8faf5; }
+.note h2 { margin: 0; font: 400 25px/1.15 var(--head); } .note p { margin: 4px 0 8px; font-size: 16px; line-height: 1.4; } .note .who { display: inline-block; margin: 0 0 4px; padding: 2px 10px 0; background: #2e3a42; color: #fff; font-size: 14px; font-weight: 700; border-radius: 4px; }
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin: 8px 0; } .note button { min-height: 50px; padding: 5px 9px 3px; border: 2px solid #2e3a42; border-radius: 10px 14px 9px 15px; background: #fff; color: #2e3a42; font: 700 16px/1.2 var(--body); cursor: pointer; } .note button small { display: block; font: 400 14px/1.2 var(--body); } .note .red { background: #c0301f; border-color: #7d1c10; color: #fff; } .note .dark { background: #2e3a42; color: #fff; }
+.note .act { position: sticky; bottom: -14px; margin: 8px -14px -14px; padding: 8px 14px 12px; background: #f8faf5; border-top: 2px solid #2e3a42; }
+.clue { margin: 0 0 7px; padding: 6px 10px 4px; border-left: 5px solid #6f8792; background: rgb(255 255 255 / .8); font-size: 16px; line-height: 1.35; } .clue.new { border-color: #c0301f; } .clue b { display: block; font: 400 19px/1.1 var(--head); }
+@media (min-width: 700px) and (min-aspect-ratio: 1/1) { .sheet { grid-template-rows: none; grid-template-columns: 54% 1fr; } .pic { border-bottom: 0; border-right: 2px solid #2e3a42; } .note { padding: 22px 26px; } }
+@media (min-width: 1000px) { .note h2 { font-size: 36px; } .note p, .clue { font-size: 20px; } .note .who { font-size: 18px; } .note button { font-size: 20px; min-height: 62px; } .note button small { font-size: 17px; } .clue b { font-size: 25px; } }
+@media (min-width: 1500px) { .note { padding: 36px 44px; } .note h2 { font-size: 50px; } .note p, .clue { font-size: 28px; } .note .who { font-size: 24px; } .note button { font-size: 28px; min-height: 86px; } .note button small { font-size: 23px; } .clue b { font-size: 34px; } }
