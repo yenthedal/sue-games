@@ -17,7 +17,8 @@ Read this with CLAUDE.md at the start of every session.
 | 50 Ten Years Later | Done, Draft |
 | 2 Don't Wake the Snake | Done, Draft |
 | 3 Echo Cat | Done, Draft |
-| Other 42 games | Not started, shown as "Coming soon" |
+| 4 Grandpa's Map | Done, Draft |
+| Other 41 games | Not started, shown as "Coming soon" |
 
 First six finished. Next: play tests from REVIEW.md, before any new game.
 
@@ -56,6 +57,7 @@ All built games stay **Draft** until Vignesh has checked their technical content
 - **Game and site in every explanation (asked by Vignesh):** each term now says where the player met it in the game and how it looks on a real site, with a sketch. This replaces the comparison table. "Submit answers" shows the right answers with reasons, then Play again, Home and Other games. This replaces the rule that both answers had to be right.
 - Game 2: a ring around the finger warns before the snake wakes, so losing time never feels like a trick. The garden turns sideways on wide screens.
 - Game 3: answers are drawn as well as heard, with round bars for cats and flat bars for pots. Returning rings show strength, not direction.
+- Game 4: 75 seconds, because looking and comparing takes longer than tapping. Age is shown by moss, cracks and sparkles, never by colour alone.
 
 ## Problems noted
 No problem failed three times. Open points are in REVIEW.md.
