@@ -1,0 +1,12 @@
+/* A hand-tinted geology plate: ivory paper, engraved lines, rose, ochre and olive rock. */
+@font-face { font-family: "Kurale"; src: url(../../shared/fonts/kurale-400.woff2) format("woff2"); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: "Sahitya"; src: url(../../shared/fonts/sahitya-400.woff2) format("woff2"); font-weight: 400 500; font-display: swap; }
+@font-face { font-family: "Sahitya"; src: url(../../shared/fonts/sahitya-700.woff2) format("woff2"); font-weight: 600 700; font-display: swap; }
+:root {
+  --ink: #3a2418; --paper: #f5edd8; --accent: #8c2f1b; --accent-ink: #fdf6e4; --edge: 1px solid #3a2418; --head: Kurale, serif; --body: Sahitya, serif; --good: #4b5d23; --bad: #a3271a;
+  --st-sky: #f5edd8; --st-wall1: #e6d5b0; --st-wall2: #dcc79a; --st-awning: #8c2f1b; --st-lit: #fffaf0; --st-line: #3a2418; --st-road: #b8a88a; --st-soil: #c98f77; --st-pipe: #4d6b75; --st-leaf: #7d8a45;
+}
+body { font-size: 18px; } .hud { background: #f5edd8; border-bottom: 3px double #3a2418; } .btn { border-radius: 0; outline: 1px solid #3a2418; outline-offset: 3px; } .say { font-size: 18px; }
+.rig { position: absolute; left: 0; right: 0; bottom: 0; display: flex; align-items: center; justify-content: center; gap: 16px; padding: 10px 14px 12px; background: #f5edd8; border-top: 3px double #3a2418; font: 700 18px/1.2 var(--body); }
+.rig button { min-height: 58px; min-width: 210px; padding: 6px 16px 4px; border: 1px solid #3a2418; outline: 1px solid #3a2418; outline-offset: 3px; background: #8c2f1b; color: #fdf6e4; font: 400 21px/1.15 var(--head); cursor: pointer; } .rig button small { display: block; font: 400 16px/1.1 var(--body); } .rig button:disabled { background: #e2d4b4; color: #5a4433; cursor: default; }
+@media (min-width: 1500px) { .rig { font-size: 28px; } .rig button { min-height: 90px; min-width: 340px; font-size: 33px; } .rig button small { font-size: 23px; } .say { font-size: 27px; } }
