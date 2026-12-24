@@ -1,0 +1,17 @@
+/* A steel plate on a banana leaf, chilli red and noodle yellow. */
+@font-face { font-family: "Shrikhand"; src: url(../../shared/fonts/shrikhand-400.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "Rasa"; src: url(../../shared/fonts/rasa-400.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Rasa"; src: url(../../shared/fonts/rasa-600.woff2) format("woff2"); font-weight: 600 700; font-display: swap; }
+:root {
+  --ink: #1f2a1a; --paper: #fbf7ea; --accent: #c81e1e; --accent-ink: #fff7e6; --edge: 2px solid #1f2a1a; --head: "Shrikhand", cursive; --body: "Rasa", serif; --good: #1f7a3d; --bad: #c81e1e;
+  --st-sky: #d8ecc0; --st-wall1: #fbf7ea; --st-wall2: #f3cf6b; --st-awning: #c81e1e; --st-lit: #fff2b8; --st-line: #1f2a1a; --st-road: #9aa3a6; --st-soil: #c98a45; --st-pipe: #f0c64f; --st-leaf: #2f8f46;
+}
+body { font-size: 19px; } .goal { font-size: 20px; } .demo-say { font-size: 21px; }
+.hud { background: #2f8f46; color: #fff; border: 0; } .clock.low b, .lost { color: #ffe27a; } .hud :focus-visible { outline-color: #fff; }
+.panel h1, .result h1 { color: var(--accent); }
+.btn { border-radius: 26px; padding-inline: 24px; }
+.say { border-radius: 22px; background: #1f2a1a; }
+.tug { position: absolute; left: 50%; transform: translateX(-50%); bottom: 8px; min-height: 50px; min-width: 200px; padding: 6px 18px; border: 2px solid #1f2a1a; border-radius: 26px; background: #ffe27a; font-weight: 600; font-size: 19px; cursor: pointer; }
+.tug:disabled { opacity: .55; }
+@media (min-width: 760px) { .goal { font-size: 24px; } }
+@media (min-width: 1500px) { body { font-size: 24px; } .goal { font-size: 32px; } .tug { font-size: 28px; min-height: 66px; } }

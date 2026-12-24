@@ -5,7 +5,7 @@ export const GAMES = [
   { n: 2, level: 1, name: "Don't Wake the Snake", mode: 'S', dir: '02-dont-wake-the-snake' },
   { n: 3, level: 1, name: "Echo Cat", mode: 'S', dir: '03-echo-cat' },
   { n: 4, level: 1, name: "Grandpa's Map", mode: 'S', dir: '04-grandpas-map' },
-  { n: 5, level: 1, name: "Spaghetti", mode: 'S', dir: null },
+  { n: 5, level: 1, name: "Spaghetti", mode: 'S', dir: '05-spaghetti' },
   { n: 6, level: 1, name: "Same Street Again", mode: 'T', dir: null },
   { n: 7, level: 1, name: "Deeper Than It Looks", mode: 'S', dir: null },
   { n: 8, level: 1, name: "Knock Knock", mode: 'S/T', dir: null },

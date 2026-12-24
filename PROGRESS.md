@@ -18,7 +18,8 @@ Read this with CLAUDE.md at the start of every session.
 | 2 Don't Wake the Snake | Done, Draft |
 | 3 Echo Cat | Done, Draft |
 | 4 Grandpa's Map | Done, Draft |
-| Other 41 games | Not started, shown as "Coming soon" |
+| 5 Spaghetti | Done, Draft |
+| Other 40 games | Not started, shown as "Coming soon" |
 
 First six finished. Next: play tests from REVIEW.md, before any new game.
 
@@ -58,6 +59,7 @@ All built games stay **Draft** until Vignesh has checked their technical content
 - Game 2: a ring around the finger warns before the snake wakes, so losing time never feels like a trick. The garden turns sideways on wide screens.
 - Game 3: answers are drawn as well as heard, with round bars for cats and flat bars for pots. Returning rings show strength, not direction.
 - Game 4: 75 seconds, because looking and comparing takes longer than tapping. Age is shown by moss, cracks and sparkles, never by colour alone.
+- Game 5: the player follows by eye and taps the pot. A tug costs time and shakes the whole strand, like a signal on a real cable.
 
 ## Problems noted
 No problem failed three times. Open points are in REVIEW.md.
