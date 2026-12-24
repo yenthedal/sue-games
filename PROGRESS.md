@@ -15,7 +15,8 @@ Read this with CLAUDE.md at the start of every session.
 | 30 No Time, No Money | Done, Draft |
 | 37 The Water Repair | Done, Draft |
 | 50 Ten Years Later | Done, Draft |
-| Other 44 games | Not started, shown as "Coming soon" |
+| 2 Don't Wake the Snake | Done, Draft |
+| Other 43 games | Not started, shown as "Coming soon" |
 
 First six finished. Next: play tests from REVIEW.md, before any new game.
 
@@ -52,6 +53,7 @@ All built games stay **Draft** until Vignesh has checked their technical content
 - **Guidance (same request):** the moving hand stops at the first tap and does not return on replays. Game 30 shows its instructions on the first card only. "?" always brings the demo back. CLAUDE.md is updated to match.
 - **Learning is required (asked by Vignesh):** the result leads only to the learning steps (and "See later"). Ideas and facts open one at a time; replay unlocks after both questions are submitted. Once per page load, so replays are not blocked but a new visitor starts fresh. No reading timers, because waiting is not reading. The Back arrow still leaves.
 - **Game and site in every explanation (asked by Vignesh):** each term now says where the player met it in the game and how it looks on a real site, with a sketch. This replaces the comparison table. "Submit answers" shows the right answers with reasons, then Play again, Home and Other games. This replaces the rule that both answers had to be right.
+- Game 2: a ring around the finger warns before the snake wakes, so losing time never feels like a trick. The garden turns sideways on wide screens.
 
 ## Problems noted
 No problem failed three times. Open points are in REVIEW.md.

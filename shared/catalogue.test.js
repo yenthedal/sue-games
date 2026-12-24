@@ -10,8 +10,8 @@ test('50 games, numbered once each, across six levels', () => {
 
 test('direct links open the right place, bad links fall back to the doors', () => {
   assert.equal(route('?level=4').level, 4);
-  assert.equal(route('?game=2').view, 'level');
-  assert.equal(route('?game=2').level, 1);
+  const soon = GAMES.find((g) => !g.dir);
+  if (soon) assert.deepEqual([route(`?game=${soon.n}`).view, route(`?game=${soon.n}`).level], ['level', soon.level]);
   for (const bad of ['', '?level=9', '?level=x', '?game=0', '?game=51']) assert.equal(route(bad).view, 'doors');
 });
 

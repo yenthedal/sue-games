@@ -2,7 +2,7 @@
 // Names and modes come from docs/GAMES.md.
 export const GAMES = [
   { n: 1, level: 1, name: "Treasure Rush", mode: 'S/T', dir: '01-treasure-rush' },
-  { n: 2, level: 1, name: "Don't Wake the Snake", mode: 'S', dir: null },
+  { n: 2, level: 1, name: "Don't Wake the Snake", mode: 'S', dir: '02-dont-wake-the-snake' },
   { n: 3, level: 1, name: "Echo Cat", mode: 'S', dir: null },
   { n: 4, level: 1, name: "Grandpa's Map", mode: 'S', dir: null },
   { n: 5, level: 1, name: "Spaghetti", mode: 'S', dir: null },
