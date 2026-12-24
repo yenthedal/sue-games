@@ -1,0 +1,13 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { build, coins, finishAll, found, look, newGame, next, road, summary } from './logic.js';
+import { SIGNS, STEPS } from './data.js';
+const play = (step, seed, want) => { let g = newGame(step, seed); for (let k = 0; k < 4; k++) { road(g).parts.forEach((p, i) => { if (want(p)) g = look(g, i); }); g = next(build(g)); } return summary(g); };
+const mean = (step, want, key = 'kept') => { let a = 0; for (let s = 1; s <= 400; s++) a += play(step, s, want)[key]; return a / 400; };
+const signs = (p) => p.sign !== 'none', all = () => true, none = () => false;
+test('looking where there is a sign beats looking nowhere and looking everywhere, in each step', () => { for (let step = 0; step < 3; step++) { const w = mean(step, signs); assert.ok(w > mean(step, none) + 10, `none ${step}`); assert.ok(w > mean(step, all) + 6, `all ${step}`); } });
+test('looking everywhere is still better than looking nowhere', () => { for (let step = 0; step < 3; step++) assert.ok(mean(step, all) > mean(step, none)); });
+test('an empty road gives no reason to pay: the chance times the damage is less than one coin', () => { for (const s of STEPS) { assert.ok(SIGNS.none * s.hit < 1); for (const k of ['lid', 'patch', 'shop', 'fresh']) assert.ok(SIGNS[k] * s.hit * (1 - s.miss) > 1); } });
+test('in the expert step a look can miss a line', () => { let n = 0; for (let s = 1; s < 80; s++) newGame(2, s).roads.forEach((d) => d.parts.forEach((p) => { if (p.line && p.miss && !found({ ...p, looked: true })) n++; })); assert.ok(n > 20); for (const d of newGame(0, 3).roads) assert.ok(d.parts.every((p) => !p.miss)); });
+test('one look costs one coin, once, and not after building', () => { let g = look(newGame(0, 1), 2); assert.equal(coins(g), 11); assert.equal(look(g, 2), g); g = build(g); assert.equal(look(g, 3), g); assert.equal(build(g), g); assert.equal(finishAll(g).bills.length, 4); });
+test('the words fit the way of playing', () => { assert.equal(play(0, 5, none).id, 'none'); assert.equal(play(0, 5, all).id, 'all'); assert.equal(play(0, 5, signs).id, 'wise'); });

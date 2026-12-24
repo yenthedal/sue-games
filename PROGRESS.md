@@ -55,7 +55,8 @@ Read this with CLAUDE.md at the start of every session.
 | 43 Inside the Drain | Done, Draft |
 | 44 Two Contractors | Done, Draft |
 | 45 How Sure Is Enough? | Done, Draft |
-| Other 4 games | Not started, shown as "Coming soon" |
+| 46 Spend One | Done, Draft |
+| Other 3 games | Not started, shown as "Coming soon" |
 
 Levels 1 to 5 are complete (games 1 to 44), and game 50 is built. 45 of 50 games. Next: play tests from REVIEW.md, then Level 6, games 45 to 49.
 
@@ -132,6 +133,7 @@ All built games stay **Draft** until Vignesh has checked their technical content
 - Game 43: 3D walk with a torch, and a flat drawing for devices without 3D (`?flat`). The comparison says that it rests on the prosecutors' statement, not on a final finding.
 - Game 44: Two cards on two sides of one device, the upper one turned around on phones. Answers stay hidden until both sides have answered, and the decision needs both sides. Team only.
 - Game 45: Five jobs, four levels of looking. One level too low always goes wrong here, so the result is clear; NOTES.md says that real guesses often go well. A test checks that no single level fits all jobs.
+- Game 46: Each look costs one coin, each hit five. Tests with 400 games for each step show that looking at signs beats looking nowhere and looking everywhere. The US average of 4.62 stands only in the learning steps, as an average.
 
 ## Problems noted
 No problem failed three times. Open points are in REVIEW.md.
