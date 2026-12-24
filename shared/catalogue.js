@@ -36,7 +36,7 @@ export const GAMES = [
   { n: 33, level: 4, name: "Not My Pipe", mode: 'T', dir: '33-not-my-pipe', minutes: 3 },
   { n: 34, level: 4, name: "Share or Hide", mode: 'T', dir: '34-share-or-hide', minutes: 5 },
   { n: 35, level: 4, name: "Who Pays?", mode: 'T', dir: '35-who-pays', minutes: 4 },
-  { n: 36, level: 4, name: "Overtime", mode: 'S/T', dir: null },
+  { n: 36, level: 4, name: "Overtime", mode: 'S/T', dir: '36-overtime', minutes: 3 },
   { n: 37, level: 5, name: "The Water Repair", mode: 'S/T', dir: '37-the-water-repair', minutes: 4 },
   { n: 38, level: 5, name: "Thirty Minutes", mode: 'S/T', dir: null },
   { n: 39, level: 5, name: "Five Years Quiet", mode: 'S/T', dir: null },
