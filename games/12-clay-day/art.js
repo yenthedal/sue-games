@@ -35,7 +35,7 @@ export function draw(c, v) {
     else { c.fillStyle = 'rgb(20 25 29 / .35)'; c.beginPath(); c.arc(x, y, r, 0, TAU); c.fill(); c.strokeStyle = out ? '#ffb199' : '#fff'; c.setLineDash(q.kind === 'thin' ? [5, 4] : [10, 7]); c.beginPath(); c.arc(x, y, r, 0, TAU); c.stroke(); c.setLineDash([]); if (out === 'missed') { c.beginPath(); c.moveTo(x - r - 5, y - r - 5); c.lineTo(x + r + 5, y + r + 5); c.stroke(); } }
   }
   for (const f of v.flags) { const x = X(f.x), y = y0 + surf(f.x), s = Math.min(u * 0.62, 62); if (x < -60 || x > w + 60) continue; c.strokeStyle = K; c.lineWidth = 5; c.beginPath(); c.moveTo(x, y); c.lineTo(x, y - s * 1.35); c.stroke(); c.fillStyle = '#f3efe2'; c.lineWidth = 3; c.beginPath(); c.moveTo(x, y - s * 1.35); c.lineTo(x + s * 0.85, y - s * 1.35); c.lineTo(x + s * 0.68, y - s * 1.02); c.lineTo(x + s * 0.85, y - s * 0.7); c.lineTo(x, y - s * 0.7); c.closePath(); c.fill(); c.stroke(); c.fillStyle = K; c.font = `${s * 0.7}px Teko`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('?', x + s * 0.34, y - s * 0.98); }
-  cart(c, cx, sy, Math.min(u * 0.82, 104), v);
+  cart(c, cx, sy, Math.min(u * 0.82, 104, y0 * 0.72), v);
 }
 function cart(c, x, y, s, v) {
   const bob = v.still ? 0 : Math.sin(v.t * 11) * 1.2; c.save(); c.translate(x, y + bob); c.strokeStyle = K; c.lineWidth = 3.5; c.lineJoin = 'round'; c.fillStyle = Y; c.fillRect(-s * 0.55, -s * 0.38, s * 1.1, s * 0.3); c.strokeRect(-s * 0.55, -s * 0.38, s * 1.1, s * 0.3); c.fillStyle = K; for (let i = 0; i < 4; i++) { c.beginPath(); c.moveTo((-0.5 + i * 0.27) * s, -s * 0.08); c.lineTo((-0.4 + i * 0.27) * s, -s * 0.08); c.lineTo((-0.32 + i * 0.27) * s, -s * 0.18); c.lineTo((-0.42 + i * 0.27) * s, -s * 0.18); c.fill(); }

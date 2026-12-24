@@ -3,7 +3,7 @@ import { clamp } from '../../shared/kit.js';
 import { ROWS } from './data.js';
 const TAU = Math.PI * 2, K = '#15110c', C = '#f1e4c6', O = '#e0a02c', R = '#9c2d12';
 const noise = (i) => { const s = Math.sin(i * 63.1) * 43758.5; return s - Math.floor(s); };
-export function layout(w, h, top) { const sky = Math.max(64, Math.min(170, (h - top) * 0.17)), y0 = top + sky, u = (h - y0 - 8) / ROWS, cw = Math.min(w, h * 1.25); return { w, h, top, sky, y0, u, x0: (w - cw) / 2, cw, rx: (w - cw) / 2 + cw * 0.17, px: (w - cw) / 2 + cw * 0.52 }; }
+export function layout(w, h, top) { const sky = Math.max(64, Math.min(170, (h - top) * 0.17)), y0 = top + sky, u = (h - y0 - 8) / ROWS, cw = Math.min(w, Math.max(h * 1.25, 480)); return { w, h, top, sky, y0, u, x0: (w - cw) / 2, cw, rx: (w - cw) / 2 + cw * 0.17, px: (w - cw) / 2 + cw * 0.52 }; }
 export function paint(L) {
   const cv = document.createElement('canvas'), d = Math.min(2, devicePixelRatio || 1); cv.width = L.w * d; cv.height = L.h * d; const c = cv.getContext('2d'); c.scale(d, d); const { w, h, y0, u, sky } = L;
   c.fillStyle = O; c.fillRect(0, 0, w, y0); c.strokeStyle = C; c.lineCap = 'round'; const sx = w * 0.8, sy = y0 - sky * 0.5;
@@ -16,8 +16,8 @@ export function paint(L) {
 const label = (c, t, x, y, s, col, bg, align = 'center') => { c.font = `${s}px "Rozha One"`; c.textAlign = align; c.textBaseline = 'middle'; if (bg) { const m = c.measureText(t).width + s * 0.7; c.fillStyle = bg; c.fillRect(align === 'left' ? x - s * 0.35 : x - m / 2, y - s * 0.68, m, s * 1.3); } c.fillStyle = col; c.fillText(t, x, y + s * 0.06); };
 /** v: { L, bg, round, guess, dig (0..1), out, t } */
 export function draw(c, v) {
-  const { L, round } = v, { u, y0, px, rx } = L, Y = (n) => y0 + n * u; c.drawImage(v.bg, 0, 0, L.w, L.h); const fs = Math.max(15, Math.min(34, u * 0.44));
-  const bw = Math.min(u * 1.5, 88); for (let i = 1; i <= ROWS; i++) { const y = Y(i - 1) + (i === 1 ? 6 : 1.5), hh = u - (i === 1 ? 7.5 : 3); c.fillStyle = i <= v.guess ? O : C; c.fillRect(rx - bw / 2, y, bw, hh); c.strokeStyle = K; c.lineWidth = 1.5; for (let k = 0; k < 3; k++) { c.beginPath(); c.moveTo(rx - bw * 0.42 + noise(i + k) * 9, y + hh * (0.25 + k * 0.25)); c.lineTo(rx - bw * 0.42 + bw * 0.2 + noise(i * k) * 9, y + hh * (0.25 + k * 0.25)); c.stroke(); } label(c, String(i), rx + bw * 0.1, y + hh / 2, fs, K); }
+  const { L, round } = v, { u, y0, px, rx } = L, Y = (n) => y0 + n * u; c.drawImage(v.bg, 0, 0, L.w, L.h); const fs = Math.min(u * 0.85, Math.max(15, Math.min(34, u * 0.44)));
+  const bw = Math.min(u * 1.5, 88); for (let i = 1; i <= ROWS; i++) { const y = Y(i - 1) + (i === 1 ? 6 : 1.5), hh = u - (i === 1 ? 7.5 : 3); c.fillStyle = i <= v.guess ? O : C; c.fillRect(rx - bw / 2, y, bw, hh); c.strokeStyle = K; c.lineWidth = 1.5; if (u > 24) for (let k = 0; k < 3; k++) { c.beginPath(); c.moveTo(rx - bw * 0.42 + noise(i + k) * 9, y + hh * (0.25 + k * 0.25)); c.lineTo(rx - bw * 0.42 + bw * 0.2 + noise(i * k) * 9, y + hh * (0.25 + k * 0.25)); c.stroke(); } label(c, String(i), rx + bw * 0.1, y + hh / 2, fs, K); }
   const deep = v.out ? Math.min(v.dig * v.guess, v.guess) : 0, hw = Math.min(u * 1.15, 74);
   if (v.out) { c.fillStyle = O; c.fillRect(px - hw, y0, hw * 2, deep * u); c.strokeStyle = K; c.lineWidth = 2; for (let i = 0; i < 5; i++) { c.beginPath(); c.moveTo(px - hw + i * hw * 0.45 + 8, y0 + 8); c.lineTo(px - hw + i * hw * 0.45 + 4, y0 + Math.max(8, deep * u - 10)); c.globalAlpha = 0.25; c.stroke(); c.globalAlpha = 1; } }
   const show = v.out && v.dig >= 1 ? clamp((v.dig - 1) * 3) : 0;

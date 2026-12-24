@@ -27,7 +27,7 @@ Read this with CLAUDE.md at the start of every session.
 | 12 Clay Day | Done, Draft |
 | Other 34 games | Not started, shown as "Coming soon" |
 
-First six finished. Next: play tests from REVIEW.md, before any new game.
+Level 1 is complete (games 1 to 10), and game 12 is built. 16 of 50 games. Next: play tests from REVIEW.md, before more games.
 
 All built games stay **Draft** until Vignesh has checked their technical content.
 

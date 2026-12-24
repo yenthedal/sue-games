@@ -2,7 +2,7 @@
 const TAU = Math.PI * 2, INK = '#1f2a1a';
 export const COLS = ['#f2c84b', '#efb53a', '#f7d768', '#e9a92f', '#f4cf5c', '#ecbb42'];
 
-export function layout(w, h) { const top = Math.max(60, h * 0.13), bottom = Math.max(142, h * 0.23), pw = Math.min(w - 20, (h - top - bottom) * 2.1, 1300), x0 = (w - pw) / 2; return { w, h, top, bottom, x0, pw, y0: top + 6, y1: h - bottom, X: (x) => x0 + x * pw, Y: (y) => top + 6 + y * (h - bottom - top - 6) }; }
+export function layout(w, h) { const top = Math.max(60, h * 0.13), bottom = Math.max(142, h * 0.23), pw = Math.min(w - 20, (h - top - bottom) * (h < 380 ? 4.6 : 2.1), 1300), x0 = (w - pw) / 2; return { w, h, top, bottom, x0, pw, y0: top + 6, y1: h - bottom, X: (x) => x0 + x * pw, Y: (y) => top + 6 + y * (h - bottom - top - 6) }; }
 export function icon(c, k, x, y, s) {
   c.save(); c.translate(x, y); c.fillStyle = '#fff7e6'; c.strokeStyle = INK; c.lineWidth = Math.max(1.6, s * 0.12); c.lineJoin = 'round'; c.beginPath();
   if (k === 'kite') { c.moveTo(0, -s); c.lineTo(s * 0.75, -s * 0.1); c.lineTo(0, s * 0.8); c.lineTo(-s * 0.75, -s * 0.1); c.closePath(); c.moveTo(0, -s); c.lineTo(0, s * 0.8); }

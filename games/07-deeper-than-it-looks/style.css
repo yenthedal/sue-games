@@ -15,3 +15,4 @@
 .say { top: auto; bottom: 88px; background: #f1e4c6; color: #15110c; border: 3px solid #15110c; }
 @media (min-width: 760px) { .note { flex: 0 1 auto; font-size: 21px; min-height: 48px; } .note b { font-size: 26px; } .notes { gap: 12px; padding: 10px 24px; justify-content: center; } }
 @media (min-width: 1500px) { .note { font-size: 30px; min-height: 68px; } .note b { font-size: 38px; } .note svg { width: 44px; height: 44px; } .dig { font-size: 32px; min-height: 78px; min-width: 230px; } }
+@media (max-height: 420px) { .notes { flex-wrap: nowrap; padding: 4px 8px; } .note { font-size: 14px; min-height: 30px; flex: 0 1 auto; } .note b { font-size: 16px; } .note svg { width: 20px; height: 20px; } }
