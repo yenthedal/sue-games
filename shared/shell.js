@@ -119,7 +119,7 @@ export function mountGame(def) {
     const demoHand = createHand(stage);
     let t = 0, last = performance.now(), id = 0;
     const loop = (now) => {
-      t = (t + Math.min(0.1, (now - last) / 1000)) % (DEMO_SECONDS + 0.6); last = now;
+      t = (t + Math.min(0.1, Math.max(0, now - last) / 1000)) % (DEMO_SECONDS + 0.6); last = now;
       const f = frame(Math.min(t, DEMO_SECONDS));
       if (f) {
         if (f.x === undefined) demoHand.hide(); else demoHand.show(f);
@@ -177,7 +177,7 @@ export function mountGame(def) {
   let last = performance.now();
   function loop(now) {
     // The clock follows real time, even on a slow phone. Movement takes smaller steps.
-    const real = Math.min(1, (now - last) / 1000), dt = Math.min(0.1, real); last = now;
+    const real = Math.min(1, Math.max(0, now - last) / 1000), dt = Math.min(0.1, real); last = now;
     if (mode === 'play') {
       timer.tick(real);
       idle += dt;

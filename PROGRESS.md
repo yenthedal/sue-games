@@ -37,7 +37,7 @@ Read this with CLAUDE.md at the start of every session.
 | 22 Not on the Drawing | Done, Draft |
 | Other 24 games | Not started, shown as "Coming soon" |
 
-Level 1 is complete (games 1 to 10), and game 12 is built. 16 of 50 games. Next: play tests from REVIEW.md, before more games.
+Levels 1 and 2 are complete (games 1 to 19), and games 20, 21, 22 and 24 of Level 3 are built. 26 of 50 games. Next: play tests from REVIEW.md, then games 23 and 25 to 28.
 
 All built games stay **Draft** until Vignesh has checked their technical content.
 
@@ -95,3 +95,5 @@ All built games stay **Draft** until Vignesh has checked their technical content
 
 ## Problems noted
 No problem failed three times. Open points are in REVIEW.md.
+- Shell: the clock can no longer run backwards on the first frame. That froze the demo of game 19 now and then.
+- Games 16 and 22 show their honest length in the list (about 4 and 5 minutes).
