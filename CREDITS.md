@@ -25,6 +25,18 @@
 | Atma font | The Atma Project Authors | SIL Open Font License 1.1 |
 | Teko font | The Teko Project Authors | SIL Open Font License 1.1 |
 | Pragati Narrow font | Omnibus-Type | SIL Open Font License 1.1 |
+| Arima Madurai font | The Arima Project Authors | SIL Open Font License 1.1 |
+| Baloo Chettan 2 font | The Baloo 2 Project Authors, Ek Type | SIL Open Font License 1.1 |
+| Kavoon font | Sorkin Type Co | SIL Open Font License 1.1 |
+| Amita, Arya fonts | Eduardo Rodriguez Tunni, Modular Infotech | SIL Open Font License 1.1 |
+| Halant, Karma, Rajdhani fonts | Indian Type Foundry | SIL Open Font License 1.1 |
+| Khula font | Erin McLaughlin | SIL Open Font License 1.1 |
+| Dekko font | Sorkin Type Co, Modular Infotech | SIL Open Font License 1.1 |
+| Palanquin Dark font | Pria Ravichandran | SIL Open Font License 1.1 |
+| Stick No Bills font | The Stick No Bills Project Authors, Mooniak | SIL Open Font License 1.1 |
+| Rakkas font | The Rakkas Project Authors | SIL Open Font License 1.1 |
+| Mirza font | KB-Studio, Lasse Fister | SIL Open Font License 1.1 |
+| Share Tech Mono font | Carrois Type Design | SIL Open Font License 1.1 |
 | Three.js 0.170.0 | https://threejs.org | MIT, see `shared/vendor/three-LICENSE.txt` |
 
 Fonts were taken from the Fontsource npm packages and are stored in `shared/fonts/`.

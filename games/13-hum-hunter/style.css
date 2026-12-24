@@ -1,0 +1,15 @@
+/* A dry cricket ground and an old transistor radio. */
+@font-face { font-family: "Arima Madurai"; src: url(../../shared/fonts/arima-madurai-500.woff2) format("woff2"); font-weight: 400 500; font-display: swap; }
+@font-face { font-family: "Arima Madurai"; src: url(../../shared/fonts/arima-madurai-700.woff2) format("woff2"); font-weight: 600 700; font-display: swap; }
+:root {
+  --ink: #3a2016; --paper: #f4e8c8; --accent: #b52a1d; --accent-ink: #fff6dc; --edge: 2px solid #3a2016; --head: "Arima Madurai", sans-serif; --body: "Arima Madurai", sans-serif; --good: #47702c; --bad: #b52a1d;
+  --st-sky: #dfe3b4; --st-wall1: #f4e8c8; --st-wall2: #c98f55; --st-awning: #b52a1d; --st-lit: #fff3c0; --st-line: #3a2016; --st-road: #b5ab6a; --st-soil: #9a6b40; --st-pipe: #c7722a; --st-leaf: #6d8a3a;
+}
+.hud { background: #4a2a1c; color: #f4e8c8; border: 0; } .clock.low b, .lost { color: #ffd37a; } .hud :focus-visible { outline-color: #f4e8c8; }
+.btn { border-radius: 999px; }
+.radio { position: absolute; left: 0; right: 0; bottom: 0; height: 118px; padding: 10px 14px; display: flex; gap: 12px; align-items: center; justify-content: center; background: repeating-linear-gradient(92deg, #4a2a1c 0 7px, #553223 7px 12px, #45261a 12px 19px); border-top: 5px solid #c9a24b; }
+.radio svg { height: 98px; width: 190px; flex: none; } .keys { display: grid; gap: 7px; flex: 0 1 260px; }
+.keys button { min-height: 44px; padding: 2px 10px; border: 2px solid #2a150c; border-radius: 9px; background: #f4e8c8; color: #3a2016; font: 700 16px/1.1 var(--body); cursor: pointer; } .keys .lift { background: #b52a1d; color: #fff6dc; } .keys button:disabled { background: #9c8a70; color: #3a2016; } .keys [hidden] { display: none; }
+@media (max-width: 380px) { .radio svg { width: 164px; } .radio { padding-inline: 8px; gap: 8px; } }
+@media (min-width: 760px) { .keys button { font-size: 20px; min-height: 46px; } .radio { gap: 40px; } }
+@media (min-width: 1500px) { .radio { height: 170px; } .radio svg { height: 148px; width: 288px; } .keys { flex-basis: 420px; } .keys button { font-size: 28px; min-height: 64px; } }

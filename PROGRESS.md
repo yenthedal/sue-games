@@ -25,7 +25,8 @@ Read this with CLAUDE.md at the start of every session.
 | 9 Low Battery | Done, Draft |
 | 10 Ice Cream Street | Done, Draft |
 | 12 Clay Day | Done, Draft |
-| Other 34 games | Not started, shown as "Coming soon" |
+| 13 Hum Hunter | Done, Draft |
+| Other 33 games | Not started, shown as "Coming soon" |
 
 Level 1 is complete (games 1 to 10), and game 12 is built. 16 of 50 games. Next: play tests from REVIEW.md, before more games.
 
@@ -72,6 +73,7 @@ All built games stay **Draft** until Vignesh has checked their technical content
 - Game 9: the score compares the choice with the best possible one, so luck does not decide it. The battery has four or five bars, by step.
 - Game 10: three buttons and one tile at a time, so the choice stays simple in 3D. Add ?flat to see the version without 3D.
 - Game 12: a rolling field and a visible beam, so it differs from the still picture of game 11. Clay and the flag come in at step 2.
+- Game 13: 75 seconds. The hum is heard, shown on a needle and left behind as chalk strokes, so it works without sound. Lifting the ground is a button, so the player chooses when to compare.
 
 ## Problems noted
 No problem failed three times. Open points are in REVIEW.md.
