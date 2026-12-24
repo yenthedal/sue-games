@@ -49,7 +49,7 @@ Read this with CLAUDE.md at the start of every session.
 | 36 Overtime | Done, Draft |
 | Other 12 games | Not started, shown as "Coming soon" |
 
-Levels 1, 2 and 3 are complete (games 1 to 28), and games 30, 37 and 50 are built. 31 of 50 games. Next: play tests from REVIEW.md, then Level 4, games 29 and 31 to 36.
+Levels 1, 2, 3 and 4 are complete (games 1 to 36), and games 37 and 50 are built. 38 of 50 games. Next: play tests from REVIEW.md, then Level 5, games 38 to 44, then Level 6, games 45 to 49.
 
 All built games stay **Draft** until Vignesh has checked their technical content.
 

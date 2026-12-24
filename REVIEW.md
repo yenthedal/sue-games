@@ -1,16 +1,16 @@
-# Review: 31 of 50 games
+# Review: 38 of 50 games
 
-Branch `first-six`. Run `npm start`, open http://localhost:8000. Built: **1 to 28** (all of Levels 1, 2 and 3) and **30, 37, 50**. New: 23, 25, 26, 27, 28. All are **Draft**.
+Branch `first-six`. Run `npm start`, open http://localhost:8000. Built: **1 to 36** (all of Levels 1 to 4), **37** and **50**. New: 29, 31, 32, 33, 34, 35, 36. All are **Draft**.
 
 ## What works
 - Every game goes from demo to play, result, required learning steps and replay, with three difficulty steps.
-- 179 tests pass. Scripts played the new games in Chromium at phone, laptop and projector size, and opened them on a sideways phone with "reduce motion" and "?". No buttons under 44 px. All 31 demos run without errors.
-- Games 10, 19, 28 and 50 are 3D and have a flat version (`?flat`).
+- All 221 tests pass. Scripts played the new games in Chromium at phone, laptop and projector size, and opened them on a sideways phone with "reduce motion" and "?". No buttons under 44 px. All 38 demos run without errors.
+- In Level 4 the best result needs a changed rule. In 34, 35 and 36 the tests check this. Games 10, 19, 28 and 50 are 3D with a flat version (`?flat`).
 
 ## What is weak
 - No real person has played yet. The "understood in 10 seconds" rule is **not tested**. No real phone, Safari, Firefox or screen reader. Sound was never heard.
-- **25** and **26** need a group that talks, like 16 and 22; only a script has played them. **28** has small rings on a phone, and it may run slowly on old phones, like **19**. **27** gets easy once you open a hole every time. **15** is hard: two switches and a graph.
-- **20:** many marks at once may be hectic on a phone. **21:** after a few rounds the pictures are known. **19** was slow on a projector-size screen without a graphics card. **7** is close to a sum. **11** is hard to grasp. **24** ends fast if you know the answer. **30** has much to read.
+- **Level 4 lives from talking.** Only a script has played it. In **34** the best rule may be easy to guess, so the debate may be short. In **35** the first bill is mostly tapping. **31** and **30** have much to read. **36** gets easy once you know the mix.
+- **25, 26, 16, 22** also need a group. **28** has small rings on a phone. **19** and **28** may be slow on old phones. **27** gets easy if you always open a hole. **15** is hard, **11** is hard to grasp, **20** may be hectic. **21** and **24** are short once you know the answers. **7** is close to a sum.
 - All art is drawn in code. Your own photos in `art-source/` would make it warmer.
 
 ## TO CHECK
@@ -27,12 +27,14 @@ Branch `first-six`. Run `npm start`, open http://localhost:8000. Built: **1 to 2
 - **25: check before anyone trains with it.** The order of steps is general US advice. Compare it with your gas company and Indian rules. Emergency numbers, safe distance and "switch off a running engine or not" are left open.
 - **26:** names Piper Alpha, where people died. Is that right here? Is the list of states (live, open, shut, not checked, broken) complete?
 - **27:** clearance and test hole size are left out, as sources differ. "A drill passes through a clay sewer with hardly any sign"? **28:** straps per material are only for play. Is "soil heap or timber block under it for the night" good advice?
-- **30:** are the excuses true to India, the rule changes possible, and "paid by the metre" and "lowest price wins" fair?
+- **29:** is opening a road in two halves a realistic offer? Is "the minister" friendly enough? **30:** are the excuses true to India, the rule changes possible, and "paid by the metre" fair? **31:** which Indian tender rules allow skill before price? Say "wet clay" for weak radar?
+- **32:** is foreman, office, planner, surveyor the usual chain? One talk covers a whole day here; real work needs a check at each new area. **33:** where does the border between owner and house lie in your city? Is "the city takes what nobody owns" a fair example?
+- **34:** what does "Call Before u Dig" show a digger today: a map, or only contacts? Is copper theft a good example? **35:** are the example contract sentences fair for India? Not legal advice. **36:** is the 2018 US memo still valid? Is there an Indian rule on safety prizes? Are the puppet figures respectful?
 - **37:** open both source links. Is the invented scene, the comparison and each "could have helped" moment fair? The gas pipe above the water pipe is our drawing, not a fact. **50:** do the four choices match good practice? Is there an Indian source for clearance?
 
 ## Test first
 1. **Game 25 yourself,** every card, against your own emergency rules. Then 21 and 22. A wrong answer there teaches a dangerous habit.
-2. **Game 26 with four people.** Does the night shift really turn away, and do they ask questions?
-3. **Games 23, 27 and 28 with someone new.** Say nothing. Do they play correctly within 10 seconds?
-4. **Games 19 and 28 on the oldest phone you have.** Do they run smoothly?
-5. After any game, ask the player to explain the idea. If they cannot, the learning steps need work.
+2. **Games 34 and 35 with four people.** Do they argue in their roles, and do they see why the rule matters? Then swap roles.
+3. **Game 36 with a site supervisor.** Do they say "this is like my site"?
+4. **Games 29, 32 and 33 with someone new.** Say nothing. Do they play correctly within 10 seconds?
+5. **Games 19 and 28 on the oldest phone you have.** After any game, ask the player to explain the idea.
