@@ -1,0 +1,20 @@
+/* A lane of doors painted like old matchbox labels. */
+@font-face { font-family: "Ranga"; src: url(../../shared/fonts/ranga-700.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "Martel Sans"; src: url(../../shared/fonts/martel-sans-400.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Martel Sans"; src: url(../../shared/fonts/martel-sans-700.woff2) format("woff2"); font-weight: 600 700; font-display: swap; }
+:root {
+  --ink: #2a1733; --paper: #fbe9d0; --accent: #d1345b; --accent-ink: #fff; --edge: 3px solid #2a1733; --head: "Ranga", cursive; --body: "Martel Sans", sans-serif; --good: #1e6b4a; --bad: #c22a4e;
+  --st-sky: #ffd9a0; --st-wall1: #63bfae; --st-wall2: #f7a072; --st-awning: #d1345b; --st-lit: #fff1c2; --st-line: #2a1733; --st-road: #b98f7c; --st-soil: #7a4a3a; --st-pipe: #1f7fb0; --st-leaf: #1e6b4a;
+}
+body { font-size: 16px; line-height: 1.5; } .goal { line-height: 1.35; }
+.hud { background: #63bfae; }
+.panel h1, .result h1 { font-size: clamp(36px, 8vw, 72px); line-height: .95; color: var(--accent); }
+.btn { border-radius: 12px; }
+.bubble { position: absolute; left: 50%; top: 10px; transform: translateX(-50%); width: max-content; max-width: min(92%, 640px); padding: 10px 16px 6px; border: 3px solid #2a1733; border-radius: 20px; background: #fff; font-weight: 700; line-height: 1.35; text-align: center; }
+.bubble::after { content: ""; position: absolute; left: 50%; bottom: -14px; width: 20px; height: 20px; margin-left: -10px; background: #fff; border: 3px solid #2a1733; border-width: 0 3px 3px 0; transform: rotate(45deg); }
+.bubble:empty { display: none; }
+.lane { position: absolute; left: 12px; bottom: 14px; display: flex; gap: 5px; } .lane i { width: 20px; height: 32px; border: 3px solid #2a1733; border-radius: 8px 8px 0 0; background: #fbe9d0; font: 700 15px/26px var(--body); text-align: center; } .lane i[data-s=yes] { background: #ffd23f; } .lane i[data-s=no] { background: #c9b6a0; } .lane i[data-c="1"] { margin-top: -8px; }
+.dig { position: absolute; right: 12px; bottom: 12px; min-height: 54px; padding: 4px 22px; border: 3px solid #2a1733; border-radius: 12px; background: #d1345b; color: #fff; font: 700 28px/1 var(--head); cursor: pointer; }
+.dig:disabled { background: #b9a4ac; color: #2a1733; }
+@media (min-width: 760px) { body { font-size: 18px; } .lane i { width: 30px; height: 46px; font-size: 22px; line-height: 40px; } .dig { font-size: 38px; min-height: 68px; } }
+@media (min-width: 1500px) { body { font-size: 24px; } .bubble { max-width: 900px; } .lane i { width: 42px; height: 62px; font-size: 32px; line-height: 56px; } .dig { font-size: 54px; min-height: 90px; } }

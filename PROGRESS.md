@@ -21,7 +21,8 @@ Read this with CLAUDE.md at the start of every session.
 | 5 Spaghetti | Done, Draft |
 | 6 Same Street Again | Done, Draft |
 | 7 Deeper Than It Looks | Done, Draft |
-| Other 38 games | Not started, shown as "Coming soon" |
+| 8 Knock Knock | Done, Draft |
+| Other 37 games | Not started, shown as "Coming soon" |
 
 First six finished. Next: play tests from REVIEW.md, before any new game.
 
@@ -64,6 +65,7 @@ All built games stay **Draft** until Vignesh has checked their technical content
 - Game 5: the player follows by eye and taps the pot. A tug costs time and shakes the whole strand, like a signal on a real cable.
 - Game 6: team only, 90 seconds, so that a group can talk through three or four years. Patches stay on the same road from year to year.
 - Game 7: depth is counted in bricks, so no real depth is suggested. After each try a dashed line shows where the ground used to be.
+- Game 8: the clue is beside each door, so asking all is not needed, but asking every owner of a line is. No faces: an open door and a plant answer.
 
 ## Problems noted
 No problem failed three times. Open points are in REVIEW.md.
