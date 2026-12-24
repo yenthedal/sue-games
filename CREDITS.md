@@ -30,6 +30,14 @@
 | Kavoon font | Sorkin Type Co | SIL Open Font License 1.1 |
 | Amita, Arya fonts | Eduardo Rodriguez Tunni, Modular Infotech | SIL Open Font License 1.1 |
 | Halant, Karma, Rajdhani, Sarpanch fonts | Indian Type Foundry | SIL Open Font License 1.1 |
+| Glegoo font | Eduardo Tunni | SIL Open Font License 1.1 |
+| Cambay, Farsan fonts | Pooja Saxena | SIL Open Font License 1.1 |
+| Biryani font | Dan Reynolds, Mathieu Réguer | SIL Open Font License 1.1 |
+| Special Elite font | Astigmatic | Apache License 2.0 |
+| Kurale font | The Kurale Project Authors | SIL Open Font License 1.1 |
+| Sahitya font | Juan Pablo del Peral | SIL Open Font License 1.1 |
+| Pavanam font | Tharique Azeez | SIL Open Font License 1.1 |
+| Jaldi font | Omnibus-Type | SIL Open Font License 1.1 |
 | Khula font | Erin McLaughlin | SIL Open Font License 1.1 |
 | Dekko font | Sorkin Type Co, Modular Infotech | SIL Open Font License 1.1 |
 | Palanquin Dark font | Pria Ravichandran | SIL Open Font License 1.1 |

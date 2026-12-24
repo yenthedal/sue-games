@@ -1,0 +1,13 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { dig, finished, inZone, makeTrench, open, summary, top } from './logic.js';
+import { COLS, ROWS, TOOLS } from './data.js';
+
+const each = (f) => { for (let step = 0; step < 3; step++) for (let seed = 1; seed < 40; seed++) for (let index = 0; index < 5; index++) f(makeTrench({ step, seed, index }), step); };
+/** Machine outside the zone, a gentle tool inside. Returns the seconds used. */
+function careful(t, gentle) { let time = 0, brought = false; for (let i = 0; i < 200 && !finished(t); i++) { let c = [...Array(COLS - 1).keys()].find((x) => !inZone(t, x) && !inZone(t, x + 1) && (open(t, x) || open(t, x + 1))), tool = 'machine'; if (c === undefined) { c = [...Array(COLS).keys()].find((x) => open(t, x)); tool = gentle === 'vacuum' && t.cells[c][top(t, c)] !== 2 ? 'vacuum' : 'spade'; } if (tool === 'vacuum' && !brought) { brought = true; time += TOOLS.vacuum.setup; } const d = dig(t, tool, c); assert.ok(d.ok); time += TOOLS[tool].time; } return time; }
+test('the pipe always lies inside its zone, never at the surface', () => each((t) => { for (const l of t.lines) { assert.ok(Math.abs(l.col - l.mark) <= l.half); assert.ok(l.row > 0 && l.row < ROWS); assert.ok(l.mark - l.half >= 0 && l.mark + l.half < COLS); } }));
+test('a careful player finishes every trench without a risk, in a fair time', () => { for (const g of ['spade', 'vacuum']) each((t) => { const s = careful(t, g); assert.ok(finished(t)); assert.ok(!t.hit && !t.risks); assert.ok(s < 17, `${s}`); assert.equal(summary([t]).why, 'good'); }); });
+test('both gentle tools are the better one sometimes', () => { let a = 0, b = 0; for (let seed = 1; seed < 60; seed++) for (let step = 0; step < 3; step++) { const q = { step, seed, index: 1 }, s = careful(makeTrench(q), 'spade'), v = careful(makeTrench(q), 'vacuum'); if (s < v) a++; else b++; } assert.ok(a > 25 && b > 25, `${a} ${b}`); });
+test('the machine breaks the pipe, the gentle tools only find it', () => { const mk = () => makeTrench({ step: 0, seed: 4 }), go = (tool) => { const t = mk(), l = t.lines[0]; let last; for (let i = 0; i < 4; i++) { const d = dig(t, tool, l.col); if (d.ok) last = d; } return [t, last]; }; const [m] = go('machine'); assert.ok(m.hit && m.risks); assert.equal(summary([m]).why, 'hit'); for (const g of ['spade', 'vacuum']) { const [t] = go(g); assert.ok(!t.hit); assert.equal(t.found.length, 1); } });
+test('results name the reason', () => { const f = (o) => summary([{ hit: false, risks: 0, gentleFar: 0, ...o }]).why; assert.equal(summary([]).why, 'none'); assert.equal(f({}), 'good'); assert.equal(f({ risks: 1 }), 'risk'); assert.equal(f({ gentleFar: 9 }), 'slow'); });

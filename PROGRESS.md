@@ -35,7 +35,8 @@ Read this with CLAUDE.md at the start of every session.
 | 20 Fading Paint | Done, Draft |
 | 21 Dig or Stop? | Done, Draft |
 | 22 Not on the Drawing | Done, Draft |
-| Other 24 games | Not started, shown as "Coming soon" |
+| 23 First Scoop | Done, Draft |
+| Other 23 games | Not started, shown as "Coming soon" |
 
 Levels 1 and 2 are complete (games 1 to 19), and games 20, 21, 22 and 24 of Level 3 are built. 26 of 50 games. Next: play tests from REVIEW.md, then games 23 and 25 to 28.
 
@@ -92,6 +93,7 @@ All built games stay **Draft** until Vignesh has checked their technical content
 - Game 20: 80 seconds. A lost mark cannot be sprayed back, only asked for again. A test plays all three steps with a careful player and passes every line.
 - Game 21: 90 seconds, solo or team (team mode gives more time). No decision means that the digging goes on. The boss presses but also says thank you, so nobody is a villain. A hit has no sparks or flames.
 - Game 22: Up to 300 seconds, team only. One pipe in each game can really be proved dead, so always protecting is safe but not the whole answer. The two decision buttons stay in view on a phone.
+- Game 23: 85 seconds. The machine near a line is counted as a risk even when no pipe breaks. Spade and vacuum are each the faster choice in some trenches; a test checks this.
 
 ## Problems noted
 No problem failed three times. Open points are in REVIEW.md.
