@@ -61,6 +61,8 @@
 | Amaranth font | The Amaranth Project Authors | SIL Open Font License 1.1 |
 | Modern Antiqua font | wmk69 | SIL Open Font License 1.1 |
 | Sura font | Carolina Giovagnoli | SIL Open Font License 1.1 |
+| Cormorant Infant font | The Cormorant Project Authors | SIL Open Font License 1.1 |
+| Padauk font | SIL International | SIL Open Font License 1.1 |
 | Share Tech Mono font | Carrois Type Design | SIL Open Font License 1.1 |
 | Three.js 0.170.0 | https://threejs.org | MIT, see `shared/vendor/three-LICENSE.txt` |
 
