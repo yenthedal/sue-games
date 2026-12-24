@@ -47,7 +47,7 @@ export const GAMES = [
   { n: 44, level: 5, name: "Two Contractors", mode: 'T', dir: '44-two-contractors', minutes: 5 },
   { n: 45, level: 6, name: "How Sure Is Enough?", mode: 'S/T', dir: '45-how-sure-is-enough', minutes: 2 },
   { n: 46, level: 6, name: "Spend One", mode: 'S', dir: '46-spend-one', minutes: 2 },
-  { n: 47, level: 6, name: "Move the Line", mode: 'S/T', dir: null },
+  { n: 47, level: 6, name: "Move the Line", mode: 'S/T', dir: '47-move-the-line', minutes: 2 },
   { n: 48, level: 6, name: "One Dig", mode: 'T', dir: null },
   { n: 49, level: 6, name: "City Memory", mode: 'S/T', dir: null },
   { n: 50, level: 6, name: "Ten Years Later", mode: 'S/T', dir: '50-ten-years-later', minutes: 2 },
