@@ -60,7 +60,7 @@ Read this with CLAUDE.md at the start of every session.
 | 48 One Dig | Done, Draft |
 | Other 1 games | Not started, shown as "Coming soon" |
 
-Levels 1 to 5 are complete (games 1 to 44), and game 50 is built. 45 of 50 games. Next: play tests from REVIEW.md, then Level 6, games 45 to 49.
+Levels 1 to 5 are complete (games 1 to 44). In Level 6, games 45 to 48 and 50 are built. 49 of 50 games. Game 49, City Memory, waits for the lists of 8 events and 5 technology tiers from Vignesh (docs/GAMES.md asks for them before the spec). Next: these lists, then game 49, then play tests from REVIEW.md.
 
 All built games stay **Draft** until Vignesh has checked their technical content.
 
