@@ -36,3 +36,4 @@ body { font-size: 20px; line-height: 1.3; }
 .busy ~ .say.on, .finder ~ .say.on { bottom: 116px; }
 .is-demo .voice { display: none; }
 @media (min-width: 1500px) { body, .tool, .voice, .say { font-size: 27px; } .goal { font-size: 32px; } .screen { font-size: 26px; } .phone { width: 430px; } .tool svg { width: 82px; height: 82px; } .tools { grid-template-columns: repeat(4, 200px); } .say { bottom: 160px; } .btn, .demo-say { font-size: 30px; } .step-name, .meter dt, .meter b, .small { font-size: 23px; } .voice { max-width: 480px; } }
+@media (orientation: landscape) and (max-height: 500px) { .tool { min-height: 70px; font-size: 16px; } .tool svg { width: 42px; height: 42px; } .say { bottom: 84px; } .phone { width: 480px; padding: 12px 12px 6px; } .screen { min-height: 0; grid-template-columns: 1fr 1fr; } .screen .note, .screen p { grid-column: 1 / -1; } .shoot { bottom: 8px; } }

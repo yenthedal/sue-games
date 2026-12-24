@@ -41,3 +41,9 @@ body { font-size: 17px; line-height: 1.3; }
   .play .replied { align-items: center; } .replied .played { width: min(560px, 100%); font-size: 20px; } .reply, .next { align-self: center; } .reply { font-size: 25px; } .goal { font-size: 23px; }
 }
 @media (min-width: 1500px) { body { font-size: 24px; } .play .board { max-width: 1560px; } .says { font-size: 40px; } .excuse { width: 900px; } .answer { font-size: 27px; min-height: 290px; } .who, .vote, .kind { font-size: 24px; } .reply { font-size: 34px; } .goal { font-size: 31px; } .replied .played { width: 800px; font-size: 27px; } .answer small { font-size: 20px; } .doodle { width: 84px; height: 80px; } }
+@media (orientation: landscape) and (max-height: 500px) {
+  .play .board { max-width: none; padding: 6px 12px; gap: 8px 14px; grid-template: auto minmax(0, 1fr) / 42% 1fr; align-content: stretch; } .road { grid-column: 1 / -1; height: 36px; width: calc(100% - 50px); } .road li svg { width: 26px; height: 26px; }
+  .play .helmet, .play .pencil { display: none; } .excuse { align-self: start; width: 100%; } .says { font-size: 18px; } .play .hand { grid-template-columns: 1fr 1fr; gap: 6px; } .vote { font-size: 13.5px; }
+  .answer { font-size: 14.5px; line-height: 1.15; min-height: 0; height: 100%; padding: 5px 9px; } .play .replied { display: flex; gap: 7px; } .reply { font-size: 17px; padding: 6px 12px; } .played { padding: 6px 12px; font-size: 15px !important; } .kind { font-size: 15px; margin: 0; } .kind svg { width: 30px; height: 30px; }
+  .is-demo .board { transform: scale(.8); }
+}

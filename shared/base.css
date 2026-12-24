@@ -91,3 +91,14 @@ h1:focus { outline: none; }
 }
 .still *, .still *::before, .still *::after { animation: none !important; transition: none !important; }
 .still .lost { opacity: 1; }
+
+/* A phone held sideways: one-line header, picture and text side by side. */
+@media (orientation: landscape) and (max-height: 500px) {
+  .hud { grid-template-columns: 44px 1fr auto repeat(3, 44px); padding: 0 8px; }
+  .goal { grid-row: auto; grid-column: auto; font-size: 16px; padding: 0 6px; }
+  .clock { font-size: 28px; }
+  .cover.intro { flex-direction: row; }
+  .panel { width: 44%; max-height: none; border-top: 0; border-left: var(--edge); padding: 10px 16px; align-content: center; order: 2; }
+  .panel h1 { font-size: 28px; } .demo-say { font-size: 16px; min-height: 2.5em; }
+  .btn { padding: 8px 14px; font-size: 16px; min-height: 46px; }
+}

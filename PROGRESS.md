@@ -17,6 +17,8 @@ Read this with CLAUDE.md at the start of every session.
 | 50 Ten Years Later | Done, Draft |
 | Other 44 games | Not started, shown as "Coming soon" |
 
+First six finished. Next: play tests from REVIEW.md, before any new game.
+
 All built games stay **Draft** until Vignesh has checked their technical content.
 
 ## Choices made
@@ -44,5 +46,7 @@ All built games stay **Draft** until Vignesh has checked their technical content
 
 - Game 50: the ageing takes about 20 seconds after the choices and can be tapped through. It is its own "See later", so that button is left out. `?flat` shows the 2D version.
 
+- Phones held sideways get their own layout, with picture and text side by side.
+
 ## Problems noted
-None yet.
+No problem failed three times. Open points are in REVIEW.md.
