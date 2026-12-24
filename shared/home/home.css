@@ -1,0 +1,67 @@
+@font-face { font-family: "Yatra One"; src: url(../fonts/yatra-one-400.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "Hind"; src: url(../fonts/hind-400.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Hind"; src: url(../fonts/hind-600.woff2) format("woff2"); font-weight: 600; font-display: swap; }
+:root { --ink: #23170f; --lime: #f1e7cf; --pave: #a89c88; }
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; }
+body { font: 400 18px/1.4 "Hind", sans-serif; color: var(--ink); background: var(--lime); -webkit-tap-highlight-color: transparent; }
+h1, p, ol { margin: 0; padding: 0; }
+h1 { font: 400 clamp(26px, 7vw, 60px)/1.1 "Yatra One", serif; }
+h1:focus { outline: none; }
+a { color: inherit; }
+:focus-visible { outline: 4px solid var(--ink); outline-offset: -6px; }
+
+/* wall colours: lime wash, primer, tin, house paint, slate, pale green */
+.d1 { --wall: #f2b632; --sign: #a3271a; --sign-ink: #fff3d6; }
+.d2 { --wall: #8fb0b5; --sign: #f4ecd2; --sign-ink: #17414d; }
+.d3 { --wall: #d98a4e; --sign: #23170f; --sign-ink: #f7ca28; }
+.d4 { --wall: #e8a99a; --sign: #1c5b57; --sign-ink: #fdf0d2; }
+.d5 { --wall: #9aa1a3; --sign: #3b4145; --sign-ink: #f0ece0; }
+.d6 { --wall: #bcd0a4; --sign: #fbf6e6; --sign-ink: #2b5426; }
+
+.home main { height: 100dvh; min-height: 560px; display: grid; grid-template-rows: auto 1fr auto; }
+.home header { padding: 10px 14px 8px; }
+.home header p { font-size: 17px; }
+.doors { display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: 1fr; min-height: 0; }
+.door { position: relative; min-width: 0; min-height: 150px; display: grid; grid-template-rows: auto minmax(0, 1fr); background: var(--wall); text-decoration: none; overflow: hidden; border-top: 2px solid var(--ink); }
+.door:nth-child(even) { border-left: 2px solid var(--ink); }
+.door > svg { width: 100%; height: 100%; min-height: 0; display: block; overflow: visible; }
+.sign { margin: 6px 6px 0; justify-self: center; background: var(--sign); color: var(--sign-ink); font: 400 clamp(16px, 4.5vw, 19px)/1.15 "Yatra One", serif; padding: 5px 9px 3px; border: 2px solid var(--ink); text-align: center; z-index: 1; }
+.sign b { font-weight: 400; margin-right: 3px; }
+.leaf { transform-box: fill-box; transform-origin: 0 50%; transition: transform .4s ease-in; }
+.door:hover .leaf, .door:focus-visible .leaf { transform: skewY(-3deg) scaleX(.9); }
+.door.open .leaf { transform: skewY(-10deg) scaleX(.22); }
+.ground { display: none; }
+@media (min-width: 640px) and (max-width: 999px) { .doors { grid-template-columns: repeat(3, 1fr); } .door { border-left: 2px solid var(--ink); } }
+@media (min-width: 1000px) {
+  .doors { grid-template-columns: repeat(6, 1fr); }
+  .door { border-left: 2px solid var(--ink); } .door:first-child { border-left: 0; }
+  .sign { margin-top: 5vh; font-size: clamp(18px, 1.75vw, 34px); padding: 8px 12px 5px; min-height: 2.9em; display: grid; place-content: center; }
+  .sign b { display: block; margin: 0; }
+  .home header { padding: 18px 28px 14px; display: flex; align-items: baseline; gap: 28px; }
+  .home header p { font-size: clamp(20px, 1.8vw, 32px); }
+  .ground { display: block; height: 15vh; line-height: 0; } .ground svg { width: 100%; height: 100%; }
+}
+
+/* the list behind a door: a site register on the same wall colour */
+.list { background: var(--wall); }
+.list main { max-width: 900px; margin: 0 auto; padding: 0 16px 40px; }
+.over { display: grid; grid-template-columns: 1fr 84px; column-gap: 14px; align-items: end; padding: 8px 0 16px; }
+.over .back { grid-column: 1 / -1; justify-self: start; min-height: 48px; display: inline-flex; align-items: center; font-weight: 600; text-underline-offset: 5px; }
+.over .back::before { content: ""; width: 12px; height: 12px; border: solid; border-width: 0 0 3px 3px; transform: rotate(45deg); margin: 0 10px 0 4px; }
+.over h1 { grid-column: 1; } .over p { grid-column: 1; font-size: 19px; }
+.over .mini { grid-column: 2; grid-row: 2 / 4; height: 104px; overflow: hidden; } .mini svg { width: 100%; height: 100%; }
+.mini .leaf { transform: skewY(-10deg) scaleX(.22); }
+.notice { background: var(--sign); color: var(--sign-ink); padding: 12px 14px; margin-bottom: 14px; font-weight: 600; }
+.games { list-style: none; background: #fbf5e4; border: 2px solid var(--ink); }
+.games li + li { border-top: 1px solid var(--ink); }
+.row { display: grid; grid-template-columns: 2.4em 1fr auto; align-items: center; min-height: 62px; padding: 8px 14px 8px 0; text-decoration: none; column-gap: 12px; }
+.row .num { grid-row: 1 / 3; align-self: stretch; display: grid; place-items: center; font: 400 21px "Yatra One", serif; border-right: 1px solid #b4493a; margin: -8px 0; }
+.row .name { font-weight: 600; font-size: 20px; line-height: 1.15; } .row .how { grid-column: 2; font-size: 16px; }
+.row .state { grid-column: 3; grid-row: 1 / 3; font-weight: 600; }
+a.row { background: #fffdf5; min-height: 78px; }
+a.row .state { background: var(--sign); color: var(--sign-ink); border: 2px solid var(--ink); font: 400 21px "Yatra One", serif; padding: 9px 18px 6px; }
+a.row:hover .name { text-decoration: underline; text-underline-offset: 4px; }
+.soon .name, .soon .how, .soon .num { color: #5c5146; } .soon .state { font-size: 15px; color: #5c5146; font-weight: 400; }
+@media (min-width: 1500px) { .list main { max-width: 1250px; } .row .name { font-size: 28px; } .row .how, .soon .state { font-size: 21px; } .over p { font-size: 26px; } }
+.still * { transition: none !important; }

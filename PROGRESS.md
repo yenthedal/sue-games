@@ -1,0 +1,35 @@
+# Progress
+
+Read this with CLAUDE.md at the start of every session.
+
+**Branch:** `first-six`. **Run:** `npm start`, then open http://localhost:8000. **Test:** `npm test`.
+
+## Status
+| Part | State |
+|---|---|
+| First page, six doors, level lists, direct links | Done |
+| Shared frame (`shared/`) | Done |
+| 1 Treasure Rush | Next |
+| 11 Ghost Lines | To do |
+| 24 Small Scratch | To do |
+| 30 No Time, No Money | To do |
+| 37 The Water Repair | To do |
+| 50 Ten Years Later | To do |
+| Other 44 games | Not started, shown as "Coming soon" |
+
+All built games stay **Draft** until Vignesh has checked their technical content.
+
+## Choices made
+- `GAMES.md` and `CASES.md` were at the top level. Moved to `docs/`, where CLAUDE.md expects them.
+- Each game has two extra files: `art.js` (drawing) and `view.js` (screen and input), so `logic.js` stays pure.
+- `package.json` holds only `"type": "module"` and two commands. There are no packages to install.
+- Built games are switched on by filling `dir` in `shared/catalogue.js`. A test checks that their files exist.
+- `?game=24&step=2` opens a game at its second difficulty step. `&seed=5` repeats the same round.
+- A direct link to an unbuilt game opens its level and says it is coming soon.
+- The clock never starts by itself. The demo repeats until the player taps, so sound is allowed and slow readers are not punished.
+- The game stops itself when the browser tab is hidden.
+- Three.js is pinned to 0.170.0, because the newest release has no small build file.
+- All art is drawn in code and all sound is made in the browser, because `art-source/` does not exist yet.
+
+## Problems noted
+None yet.
