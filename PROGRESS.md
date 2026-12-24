@@ -57,7 +57,8 @@ Read this with CLAUDE.md at the start of every session.
 | 45 How Sure Is Enough? | Done, Draft |
 | 46 Spend One | Done, Draft |
 | 47 Move the Line | Done, Draft |
-| Other 2 games | Not started, shown as "Coming soon" |
+| 48 One Dig | Done, Draft |
+| Other 1 games | Not started, shown as "Coming soon" |
 
 Levels 1 to 5 are complete (games 1 to 44), and game 50 is built. 45 of 50 games. Next: play tests from REVIEW.md, then Level 6, games 45 to 49.
 
@@ -136,6 +137,7 @@ All built games stay **Draft** until Vignesh has checked their technical content
 - Game 45: Five jobs, four levels of looking. One level too low always goes wrong here, so the result is clear; NOTES.md says that real guesses often go well. A test checks that no single level fits all jobs.
 - Game 46: Each look costs one coin, each hit five. Tests with 400 games for each step show that looking at signs beats looking nowhere and looking everywhere. The US average of 4.62 stands only in the learning steps, as an average.
 - Game 47: 3D card model with a flat version (`?flat`). A test drags through each street and proves that a way without moving any old pipe exists. The grid is not a clearance, and NOTES.md says so.
+- Game 48: First a common month with favours, then one trench in which each owner says yes. "Touching" is a game rule and not a clearance. Tests show that each trench has a layout that suits all. Team only.
 
 ## Problems noted
 No problem failed three times. Open points are in REVIEW.md.

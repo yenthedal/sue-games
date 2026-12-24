@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { ask, full, happy, joined, lay, missing, newGame, open, setMonth, solve, summary } from './logic.js';
+import { STEPS } from './data.js';
+const fill = (g) => { const L = solve(joined(g), g.wide); for (const id of Object.keys(L)) g = lay({ ...g, sel: id }, L[id].c, L[id].r); return g; };
+test('a layout in which each owner says yes exists for each trench', () => { for (const s of STEPS) { const L = solve(s.ids, s.wide); assert.ok(L); assert.ok(s.ids.every((id) => happy(id, L))); } });
+test('the best month needs the fewest favours, and no other month is as good', () => { for (let step = 0; step < 3; step++) for (let seed = 1; seed < 80; seed++) { const g = newGame(step, seed), n = (m) => missing(setMonth(g, m)).length; assert.equal(n(g.best), STEPS[step].off); for (let m = 0; m < 6; m++) if (m !== g.best) assert.ok(n(m) > n(g.best)); } });
+test('with favours and a good layout the street is opened once, or twice for the expert', () => { for (let step = 0; step < 3; step++) for (let seed = 1; seed < 40; seed++) { let g = newGame(step, seed); g = setMonth(g, g.best); for (const id of missing(g)) g = ask(g, id); g = fill(open(g)); assert.ok(full(g)); assert.equal(summary(g).times, step === 2 ? 2 : 1); } });
+test('the wishes: bottom, top, and not side by side', () => { assert.ok(happy('drain', { drain: { c: 0, r: 3 } })); assert.ok(!happy('drain', { drain: { c: 0, r: 2 } })); assert.ok(!happy('water', { water: { c: 2, r: 3 }, drain: { c: 0, r: 3 } })); assert.ok(happy('water', { water: { c: 3, r: 3 }, drain: { c: 0, r: 3 } })); assert.ok(!happy('gas', { gas: { c: 1, r: 1 }, power: { c: 1, r: 2 } })); assert.ok(!happy('tube', { tube: { c: 1, r: 2 }, phone: { c: 1, r: 0 } })); });
+test('a new line pushes the old one back to the tray', () => { let g = newGame(0, 1); g = open(setMonth(g, g.best)); const [a, b] = Object.keys(g.place).filter((i) => i !== 'drain'); g = lay({ ...g, sel: a }, 4, 1); g = lay({ ...g, sel: b }, 4, 1); assert.equal(g.place[a], null); assert.ok(g.place[b]); assert.equal(g.sel === a || !g.place[g.sel], true); });
+test('if nobody agrees, each owner digs alone', () => { const g = newGame(0, 2); assert.equal(summary(g).times, 5); assert.equal(summary(g).id, 'many'); assert.equal(open(g), g); });
