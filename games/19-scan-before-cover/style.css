@@ -1,0 +1,13 @@
+/* Lacquered wooden toys on a sage cloth. */
+@font-face { font-family: "Catamaran"; src: url(../../shared/fonts/catamaran-500.woff2) format("woff2"); font-weight: 400 500; font-display: swap; }
+@font-face { font-family: "Catamaran"; src: url(../../shared/fonts/catamaran-700.woff2) format("woff2"); font-weight: 600 700; font-display: swap; }
+@font-face { font-family: "Mirza"; src: url(../../shared/fonts/mirza-500.woff2) format("woff2"); font-weight: 400 500; font-display: swap; }
+@font-face { font-family: "Mirza"; src: url(../../shared/fonts/mirza-700.woff2) format("woff2"); font-weight: 600 700; font-display: swap; }
+:root {
+  --ink: #2c2a16; --paper: #eef2da; --accent: #c3281e; --accent-ink: #fff; --edge: 3px solid #2c2a16; --head: Mirza, serif; --body: Catamaran, sans-serif; --good: #3f6b1f; --bad: #b3231a;
+  --st-sky: #dfe9c4; --st-wall1: #e9a51f; --st-wall2: #c3281e; --st-awning: #4f8a2a; --st-lit: #fff3c9; --st-line: #2c2a16; --st-road: #c9cfa8; --st-soil: #9b5a34; --st-pipe: #1f8f8a; --st-leaf: #4f8a2a;
+}
+.hud { background: #c3281e; color: #fff; border: 0; } .clock.low b, .lost { color: #ffe27a; } .hud :focus-visible { outline-color: #fff; }
+.btn { border-radius: 30px; } .world { position: absolute; inset: 0; touch-action: none; cursor: crosshair; } .world canvas { display: block; width: 100%; height: 100%; }
+.count { position: absolute; left: 12px; bottom: 12px; padding: 4px 14px; border: 3px solid #2c2a16; border-radius: 24px; background: #fff3c9; font: 700 20px/1.3 var(--body); }
+@media (min-width: 1500px) { .count { font-size: 36px; } }

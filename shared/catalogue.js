@@ -19,7 +19,7 @@ export const GAMES = [
   { n: 16, level: 2, name: "Which One First?", mode: 'T', dir: '16-which-one-first' },
   { n: 17, level: 2, name: "Peek Hole", mode: 'S/T', dir: '17-peek-hole' },
   { n: 18, level: 2, name: "Floating Phone", mode: 'S', dir: '18-floating-phone' },
-  { n: 19, level: 2, name: "Scan Before Cover", mode: 'S', dir: null },
+  { n: 19, level: 2, name: "Scan Before Cover", mode: 'S', dir: '19-scan-before-cover' },
   { n: 20, level: 3, name: "Fading Paint", mode: 'S', dir: null },
   { n: 21, level: 3, name: "Dig or Stop?", mode: 'S/T', dir: null },
   { n: 22, level: 3, name: "Not on the Drawing", mode: 'T', dir: null },

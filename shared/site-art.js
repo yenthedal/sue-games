@@ -88,6 +88,8 @@ export const PICS = {
   arview: ['A phone is held up. On its screen a bright pipe lies on the road, beside the real chalk mark', road + box(76, 10, 150, 96, '#2b2420') + box(84, 18, 134, 80, '#d8c3a0') + line('M150 98L138 40', '#19b9c2', 12) + line('M184 90l14 10M198 90l-14 10', RED, 4) + word(150, 116, 'looks real')],
   control: ['A survey nail in the kerb and a corner of a house, both joined by measured lines to a pipe', box(0, 0, 300, 120, '#d8c9ab') + box(0, 0, 90, 46, '#a5745a') + line('M90 46L176 88M250 28L176 88', K, 2, 'stroke-dasharray="6 4"') + dot(250, 28, 6, YEL) + dot(176, 88, 9, RED) + dot(90, 46, 6, YEL) + word(250, 16, 'nail') + word(118, 40, 'corner') + word(214, 98, 'pipe')],
   rover: ['A pole with a round antenna stands upright on a pipe in an open trench', cut(58) + pit(110, 90, 58, 50) + dot(154, 98, 9, BLUE) + line('M154 90V20', '#d8d2c4', 5) + box(136, 8, 36, 13, '#fff') + box(158, 44, 16, 20, YEL) + word(232, 24, 'antenna')],
+  laid: ['A pipe with a bend lies in an open trench. Soil waits in a heap beside it and a person with a pole measures', box(0, 0, 300, 120, '#c9cfa8') + box(20, 30, 220, 62, '#6e3a20') + line('M22 78L110 46L238 74', BLUE, 11) + dot(110, 46, 8, YEL) + line('M110 46V6', '#fff', 4) + box(100, 2, 20, 8, '#fff') + '<ellipse cx="270" cy="62" rx="26" ry="42" fill="#9b5a34"/>' + word(130, 112, 'measure now, fill later')],
+  board: ['A photo of a pipe in a trench with a small board that shows date, size and street', cut(20) + pit(30, 240, 20, 84) + line('M30 84H270', BLUE, 18) + box(92, 30, 96, 42, '#fff') + word(140, 47, 'date, size') + word(140, 64, 'street') + staff(214, 24, 72)],
 };
 
 export const sitePic = (id) => `<svg viewBox="0 0 300 120" role="img" aria-label="${PICS[id][0]}">${PICS[id][1]}</svg>`;
