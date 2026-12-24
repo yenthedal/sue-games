@@ -90,6 +90,7 @@ export const PICS = {
   rover: ['A pole with a round antenna stands upright on a pipe in an open trench', cut(58) + pit(110, 90, 58, 50) + dot(154, 98, 9, BLUE) + line('M154 90V20', '#d8d2c4', 5) + box(136, 8, 36, 13, '#fff') + box(158, 44, 16, 20, YEL) + word(232, 24, 'antenna')],
   laid: ['A pipe with a bend lies in an open trench. Soil waits in a heap beside it and a person with a pole measures', box(0, 0, 300, 120, '#c9cfa8') + box(20, 30, 220, 62, '#6e3a20') + line('M22 78L110 46L238 74', BLUE, 11) + dot(110, 46, 8, YEL) + line('M110 46V6', '#fff', 4) + box(100, 2, 20, 8, '#fff') + '<ellipse cx="270" cy="62" rx="26" ry="42" fill="#9b5a34"/>' + word(130, 112, 'measure now, fill later')],
   board: ['A photo of a pipe in a trench with a small board that shows date, size and street', cut(20) + pit(30, 240, 20, 84) + line('M30 84H270', BLUE, 18) + box(92, 30, 96, 42, '#fff') + word(140, 47, 'date, size') + word(140, 64, 'street') + staff(214, 24, 72)],
+  expiry: ['A bright paint line on the road with a sprayed date beside it, and a calendar page that is crossed out', road + line('M20 84H150', BLUE, 8, 'stroke-dasharray="24 10"') + word(84, 112, 'until 14 May', white) + box(196, 18, 74, 78, '#fff') + box(196, 18, 74, 18, RED) + word(233, 72, '15') + line('M206 46L260 88M260 46L206 88', RED, 4)],
 };
 
 export const sitePic = (id) => `<svg viewBox="0 0 300 120" role="img" aria-label="${PICS[id][0]}">${PICS[id][1]}</svg>`;

@@ -32,7 +32,8 @@ Read this with CLAUDE.md at the start of every session.
 | 17 Peek Hole | Done, Draft |
 | 18 Floating Phone | Done, Draft |
 | 19 Scan Before Cover | Done, Draft |
-| Other 27 games | Not started, shown as "Coming soon" |
+| 20 Fading Paint | Done, Draft |
+| Other 26 games | Not started, shown as "Coming soon" |
 
 Level 1 is complete (games 1 to 10), and game 12 is built. 16 of 50 games. Next: play tests from REVIEW.md, before more games.
 
@@ -86,6 +87,7 @@ All built games stay **Draft** until Vignesh has checked their technical content
 - Game 17: 80 seconds, solo or team. Known depths are solid, guessed ones are striped. Harm is shown with one or three triangles, so it does not depend on colour.
 - Game 18: 75 seconds. The error of the lamp is the error of the pipe, so the player finds the rule by dragging. Distances are called steps and are not given in metres.
 - Game 19: 80 seconds. The white map line joins only the scanned points, so a missed bend can be seen. Tap or drag both work. Add ?flat to see the version without 3D.
+- Game 20: 80 seconds. A lost mark cannot be sprayed back, only asked for again. A test plays all three steps with a careful player and passes every line.
 
 ## Problems noted
 No problem failed three times. Open points are in REVIEW.md.

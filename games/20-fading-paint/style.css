@@ -1,0 +1,13 @@
+/* Wet asphalt at night, stencil letters, survey paint that the rain takes away. */
+@font-face { font-family: "Stick No Bills"; src: url(../../shared/fonts/stick-no-bills-500.woff2) format("woff2"); font-weight: 400 500; font-display: swap; }
+@font-face { font-family: "Stick No Bills"; src: url(../../shared/fonts/stick-no-bills-700.woff2) format("woff2"); font-weight: 600 700; font-display: swap; }
+@font-face { font-family: "Rajdhani"; src: url(../../shared/fonts/rajdhani-500.woff2) format("woff2"); font-weight: 400 500; font-display: swap; }
+@font-face { font-family: "Rajdhani"; src: url(../../shared/fonts/rajdhani-700.woff2) format("woff2"); font-weight: 600 700; font-display: swap; }
+:root {
+  --ink: #e9eceb; --paper: #20272b; --accent: #ff7a1a; --accent-ink: #14181a; --edge: 2px solid #7d8b90; --head: "Stick No Bills", sans-serif; --body: Rajdhani, sans-serif; --good: #8fd16a; --bad: #ff8d73;
+  --st-sky: #39464d; --st-wall1: #56646b; --st-wall2: #46535a; --st-awning: #ff7a1a; --st-lit: #ffd27a; --st-line: #12171a; --st-road: #2d3539; --st-soil: #4d3b2e; --st-pipe: #4fb0e8; --st-leaf: #5c7a55;
+}
+.hud { background: #14181a; border: 0; } .clock.low b, .lost { color: #ffb04a; } .say { background: #ffb04a; color: #14181a; } .btn { border-radius: 2px; }
+.foot { position: absolute; left: 0; right: 0; bottom: 0; display: flex; align-items: center; justify-content: center; gap: 16px; padding: 9px 12px; background: #14181a; font: 700 18px/1.15 var(--body); }
+.foot button { min-height: 52px; min-width: 176px; padding: 4px 16px; border: 3px solid #14181a; outline: 3px solid #ffb04a; border-radius: 2px; background: #ffb04a; color: #14181a; font: 700 24px/1 var(--head); cursor: pointer; } .foot button.on { background: #c9301c; color: #fff; outline-color: #fff; }
+@media (min-width: 1500px) { .foot { font-size: 28px; } .foot button { font-size: 36px; min-height: 76px; min-width: 300px; } }
