@@ -4,7 +4,7 @@ Branches `main` and `first-six`. Run `npm start`, open http://localhost:8000. Bu
 
 ## What works
 - Every game goes from demo to play, result, required learning steps and replay, with three difficulty steps.
-- All 303 tests pass. Scripts played the new games in Chromium at phone, laptop and projector size, and opened them on a sideways phone with "reduce motion" and "?". No buttons under 44 px. All 50 demos run without errors.
+- All 304 tests pass. Scripts played the new games in Chromium at phone, laptop and projector size, and opened them on a sideways phone with "reduce motion" and "?". No buttons under 44 px. All 50 demos run without errors.
 - In Level 4 the best result needs a changed rule. Games 10, 19, 28, 43, 47 and 50 are 3D with a flat version (`?flat`).
 - Level 5 has no scores, stars or victims. A test looks for hints before the decision and for firm names on screen. Case facts come only from CASES.md.
 
