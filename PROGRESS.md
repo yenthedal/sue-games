@@ -56,7 +56,7 @@ Read this with CLAUDE.md at the start of every session.
 | 44 Two Contractors | Done, Draft |
 | Other 5 games | Not started, shown as "Coming soon" |
 
-Levels 1, 2, 3 and 4 are complete (games 1 to 36), and games 37 and 50 are built. 38 of 50 games. Next: play tests from REVIEW.md, then Level 5, games 38 to 44, then Level 6, games 45 to 49.
+Levels 1 to 5 are complete (games 1 to 44), and game 50 is built. 45 of 50 games. Next: play tests from REVIEW.md, then Level 6, games 45 to 49.
 
 All built games stay **Draft** until Vignesh has checked their technical content.
 
