@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { act, begin, drill, open, timeUp, wait } from './logic.js';
+import { LAST } from './data.js';
+const hit = (step) => drill(begin(step), 9), run = (step, list) => list.reduce(act, hit(step));
+test('the choice opens only after the jolt', () => { assert.deepEqual(open(begin(0)), []); assert.equal(drill(begin(0), 1).hit, false); assert.ok(open(hit(0)).includes('warn')); });
+test('calling and clearing first is early in every look', () => { assert.equal(run(0, ['clear', 'warn']).careful, true); assert.equal(run(1, ['warn', 'clear']).careful, true); assert.equal(run(2, ['clear', 'board', 'warn']).careful, true); });
+test('looking or asking the boss first makes the call late', () => { for (const k of ['look', 'boss']) { const s = run(0, [k, 'warn', 'clear']); assert.equal(s.careful, false); assert.ok(s.warnedAt > 10); } });
+test('without the number there is no call in the third look', () => { assert.ok(!open(hit(2)).includes('warn')); assert.equal(act(hit(2), 'warn').done.length, 0); assert.ok(open(act(hit(2), 'board')).includes('warn')); });
+test('minutes also pass while thinking, and the scene ends at the last minute', () => { let s = hit(0); s = wait(s, 10); assert.ok(s.min > 0 && s.careful === null); s = wait(s, 9999); assert.equal(s.min, LAST); assert.equal(s.careful, false); assert.equal(s.warnedAt, null); assert.equal(timeUp(hit(1)).careful, false); });

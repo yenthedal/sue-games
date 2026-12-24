@@ -1,0 +1,9 @@
+@import url(../../shared/case.css);
+/* Inside a drill cab at dawn: bottle-green enamel, worn steel, dull brass, pale dust. */
+@font-face { font-family: "Share Tech Mono"; src: url(../../shared/fonts/share-tech-mono-400.woff2) format("woff2"); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: "Yantramanav"; src: url(../../shared/fonts/yantramanav-400.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Yantramanav"; src: url(../../shared/fonts/yantramanav-700.woff2) format("woff2"); font-weight: 600 700; font-display: swap; }
+:root { --ink: #1c2622; --paper: #dcd9cb; --accent: #2f4a3f; --accent-ink: #f0ecdc; --bad: #7a3a22; --edge: 2px solid #1c2622; --head: "Share Tech Mono", monospace; --body: Yantramanav, sans-serif; --split: 48%; }
+body { font-size: 18px; line-height: 1.4; } .hud { background: #23372f; color: #ece8d8; border: 0; } .clock.low b { color: #ecd9a0; } .hud :focus-visible { outline-color: #fff; }
+.side button { border-radius: 3px; border-left-width: 9px; } .mins { font: 400 17px var(--head); display: flex; justify-content: space-between; }
+@media (min-width: 1500px) { .mins { font-size: 26px; } }
