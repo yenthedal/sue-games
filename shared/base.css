@@ -43,7 +43,8 @@ h1:focus { outline: none; }
 .demo-hand.down i { opacity: 1; animation: ring .5s; }
 @keyframes ring { from { transform: scale(.3); } }
 
-.cover { position: absolute; inset: 0; z-index: 5; background: var(--paper); overflow: auto; }
+.stage, .cover { grid-row: 2; grid-column: 1; min-height: 0; min-width: 0; }
+.cover { position: relative; z-index: 5; background: var(--paper); overflow: auto; }
 .cover.intro { display: flex; flex-direction: column; overflow: hidden; }
 .intro .demo-stage { position: relative; inset: auto; flex: 1; min-height: 0; cursor: pointer; }
 .panel { padding: 12px 18px 18px; border-top: var(--edge); background: var(--paper); display: grid; gap: 6px; max-height: 60%; overflow: auto; }

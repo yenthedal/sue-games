@@ -27,6 +27,8 @@ const DEMO_SECONDS = 5;
 
 export function mountGame(def) {
   const q = new URLSearchParams(location.search);
+  // A facilitator can change the length: ?seconds=90
+  const seconds = Math.max(10, Math.min(300, Number(q.get('seconds')) || def.seconds));
   const backUrl = `../../index.html?level=${def.level}`;
   document.title = `${def.title} | SUE Games`;
   const app = document.createElement('div');
@@ -34,7 +36,7 @@ export function mountGame(def) {
   app.innerHTML = `<header class="hud">
       <a class="hud-btn back" href="${backUrl}" aria-label="Back to the games">${icon('back')}</a>
       <p class="goal">${def.goal}</p>
-      <p class="clock" role="timer" aria-label="Seconds left"><b>${def.seconds}</b></p>
+      <p class="clock" role="timer" aria-label="Seconds left"><b>${seconds}</b></p>
       <button class="hud-btn" data-h="help" aria-label="Show how to play again" title="How to play">${icon('help')}</button>
       <button class="hud-btn" data-h="sound"></button>
       <button class="hud-btn" data-h="still"></button>
@@ -47,13 +49,16 @@ export function mountGame(def) {
   const hand = createHand($('.stage'));
 
   let mode = 'intro'; // intro | play | help | ending | result
-  let timer = createTimer(def.seconds);
+  let timer = createTimer(seconds);
   let step = Math.max(0, Math.min(2, (Number(q.get('step')) || 1) - 1));
   let team = !!def.soloOff;
   let idle = 0;
   let sayTimer = 0;
   let stopDemo = null;
   let skip = null;
+  let endedAt = 0;
+  // Players are often still tapping when time runs out, so the first second cannot be skipped.
+  const maySkip = () => mode === 'ending' && performance.now() - endedAt > 1000;
 
   const api = {
     settings,
@@ -131,7 +136,7 @@ export function mountGame(def) {
   function resume() { closeCover(); mode = 'play'; idle = 0; timer.start(); }
   function begin() {
     closeCover();
-    timer = createTimer(def.seconds);
+    timer = createTimer(seconds);
     app.dataset.mode = 'play';
     app.dataset.step = step + 1;
     api.setGoal(def.goal);
@@ -141,7 +146,7 @@ export function mountGame(def) {
     timer.start();
   }
   async function finish() {
-    mode = 'ending'; timer.pause(); hand.hide(); app.dataset.mode = 'ending';
+    mode = 'ending'; endedAt = performance.now(); timer.pause(); hand.hide(); app.dataset.mode = 'ending';
     const result = await game.end();
     mode = 'result'; app.dataset.mode = 'result'; api.say('');
     cover.className = 'cover ending';
@@ -156,19 +161,20 @@ export function mountGame(def) {
     (def.result || showResult)(cover, result, actions);
   }
 
-  app.addEventListener('pointerdown', () => { idle = 0; hand.hide(); if (mode === 'ending') skip?.(); }, true);
+  app.addEventListener('pointerdown', () => { idle = 0; hand.hide(); if (maySkip()) skip?.(); }, true);
   addEventListener('keydown', (e) => {
     idle = 0;
-    if (mode === 'ending' && (e.key === ' ' || e.key === 'Enter' || e.key === 'Escape')) skip?.();
+    if (maySkip() && (e.key === ' ' || e.key === 'Enter' || e.key === 'Escape')) skip?.();
     if (mode === 'play') game.key?.(e);
   });
   document.addEventListener('visibilitychange', () => { if (document.hidden && mode === 'play') $('[data-h=help]').click(); });
 
   let last = performance.now();
   function loop(now) {
-    const dt = Math.min(0.1, (now - last) / 1000); last = now;
+    // The clock follows real time, even on a slow phone. Movement takes smaller steps.
+    const real = Math.min(1, (now - last) / 1000), dt = Math.min(0.1, real); last = now;
     if (mode === 'play') {
-      timer.tick(dt);
+      timer.tick(real);
       idle += dt;
       if (idle > 5) { const h = game.hint?.(); if (h) hand.show({ ...h, down: Math.floor(now / 500) % 2 === 0 }); }
     }

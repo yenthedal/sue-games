@@ -9,8 +9,8 @@ Read this with CLAUDE.md at the start of every session.
 |---|---|
 | First page, six doors, level lists, direct links | Done |
 | Shared frame (`shared/`) | Done |
-| 1 Treasure Rush | Next |
-| 11 Ghost Lines | To do |
+| 1 Treasure Rush | Done, Draft |
+| 11 Ghost Lines | Next |
 | 24 Small Scratch | To do |
 | 30 No Time, No Money | To do |
 | 37 The Water Repair | To do |
@@ -30,6 +30,9 @@ All built games stay **Draft** until Vignesh has checked their technical content
 - The game stops itself when the browser tab is hidden.
 - Three.js is pinned to 0.170.0, because the newest release has no small build file.
 - All art is drawn in code and all sound is made in the browser, because `art-source/` does not exist yet.
+- `?seconds=90` changes the length of a round, for facilitators.
+- Taps cannot skip the first second of an ending, because players are still tapping when time runs out.
+- Game 1: an "Ask Mole" button (3 seconds) was added, so the player can feel the choice between asking and digging blind.
 
 ## Problems noted
 None yet.
