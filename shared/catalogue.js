@@ -44,7 +44,7 @@ export const GAMES = [
   { n: 41, level: 5, name: "The Missing Bend", mode: 'S/T', dir: '41-the-missing-bend', minutes: 4 },
   { n: 42, level: 5, name: "What the File Says", mode: 'S/T', dir: '42-what-the-file-says', minutes: 4 },
   { n: 43, level: 5, name: "Inside the Drain", mode: 'S/T', dir: '43-inside-the-drain', minutes: 4 },
-  { n: 44, level: 5, name: "Two Contractors", mode: 'T', dir: null },
+  { n: 44, level: 5, name: "Two Contractors", mode: 'T', dir: '44-two-contractors', minutes: 5 },
   { n: 45, level: 6, name: "How Sure Is Enough?", mode: 'S/T', dir: null },
   { n: 46, level: 6, name: "Spend One", mode: 'S', dir: null },
   { n: 47, level: 6, name: "Move the Line", mode: 'S/T', dir: null },
