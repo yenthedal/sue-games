@@ -32,7 +32,7 @@ export const GAMES = [
   { n: 29, level: 4, name: "Road Opens Monday", mode: 'T', dir: '29-road-opens-monday', minutes: 4 },
   { n: 30, level: 4, name: "No Time, No Money", mode: 'T', dir: '30-no-time-no-money', minutes: 5 },
   { n: 31, level: 4, name: "Cheapest Survey Wins", mode: 'T', dir: '31-cheapest-survey-wins', minutes: 4 },
-  { n: 32, level: 4, name: "The Last to Know", mode: 'S/T', dir: null },
+  { n: 32, level: 4, name: "The Last to Know", mode: 'S/T', dir: '32-the-last-to-know' },
   { n: 33, level: 4, name: "Not My Pipe", mode: 'T', dir: null },
   { n: 34, level: 4, name: "Share or Hide", mode: 'T', dir: null },
   { n: 35, level: 4, name: "Who Pays?", mode: 'T', dir: null },
