@@ -1,5 +1,5 @@
 /** Story text and game values, invented for play. Nobody here is a villain: every reason is fair. */
-export const SECONDS = 120;
+export const SECONDS = 240;
 export const ASK_COST = 3;
 export const CARDS = 6;
 

@@ -30,14 +30,14 @@ export const GAMES = [
   { n: 27, level: 3, name: "Blind Drill", mode: 'S', dir: null },
   { n: 28, level: 3, name: "Hanging Pipes", mode: 'S', dir: null },
   { n: 29, level: 4, name: "Road Opens Monday", mode: 'T', dir: null },
-  { n: 30, level: 4, name: "No Time, No Money", mode: 'T', dir: '30-no-time-no-money' },
+  { n: 30, level: 4, name: "No Time, No Money", mode: 'T', dir: '30-no-time-no-money', minutes: 5 },
   { n: 31, level: 4, name: "Cheapest Survey Wins", mode: 'T', dir: null },
   { n: 32, level: 4, name: "The Last to Know", mode: 'S/T', dir: null },
   { n: 33, level: 4, name: "Not My Pipe", mode: 'T', dir: null },
   { n: 34, level: 4, name: "Share or Hide", mode: 'T', dir: null },
   { n: 35, level: 4, name: "Who Pays?", mode: 'T', dir: null },
   { n: 36, level: 4, name: "Overtime", mode: 'S/T', dir: null },
-  { n: 37, level: 5, name: "The Water Repair", mode: 'S/T', dir: null },
+  { n: 37, level: 5, name: "The Water Repair", mode: 'S/T', dir: '37-the-water-repair', minutes: 4 },
   { n: 38, level: 5, name: "Thirty Minutes", mode: 'S/T', dir: null },
   { n: 39, level: 5, name: "Five Years Quiet", mode: 'S/T', dir: null },
   { n: 40, level: 5, name: "The Car Park", mode: 'S/T', dir: null },
@@ -71,9 +71,9 @@ export function modeWords(mode) {
   return 'Solo or team';
 }
 
-/** Cases (level 5) and role games (level 4) may run to two minutes. */
+/** `minutes` is the honest length of a built game, reading included. Others show the plan from CLAUDE.md. */
 export function timeWords(game) {
-  if (game.seconds) return game.seconds > 60 ? `${game.seconds / 60} min` : '1 min';
+  if (game.minutes) return game.minutes === 1 ? '1 min' : `about ${game.minutes} min`;
   return game.level === 4 || game.level === 5 ? 'up to 2 min' : '1 min';
 }
 

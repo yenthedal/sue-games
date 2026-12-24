@@ -28,7 +28,7 @@ const DEMO_SECONDS = 5;
 export function mountGame(def) {
   const q = new URLSearchParams(location.search);
   // A facilitator can change the length: ?seconds=90
-  const seconds = Math.max(10, Math.min(300, Number(q.get('seconds')) || def.seconds));
+  const seconds = Math.max(10, Math.min(900, Number(q.get('seconds')) || def.seconds));
   const backUrl = `../../index.html?level=${def.level}`;
   document.title = `${def.title} | SUE Games`;
   const app = document.createElement('div');

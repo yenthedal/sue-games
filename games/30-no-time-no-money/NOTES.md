@@ -16,7 +16,7 @@
 1. Which excuse have you used yourself? What was the real reason behind it?
 2. Pick one "changes the rule" card. Who in your organisation could sign it?
 
-**Game values (invented):** all points, meters and times. The people and their words are invented.
+**Game values (invented):** all points, meters and times (240 seconds, not counting replies). The people and their words are invented.
 
 **Sources:** None used.
 
