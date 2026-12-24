@@ -1,0 +1,48 @@
+/** Five little kulfi shops made of simple blocks, and a road made of lids. */
+import * as T from '../../shared/vendor/three.module.min.js';
+import { ROWS, SHOPS } from './data.js';
+import { COL } from './world2d.js';
+const M = (c, o = {}) => new T.MeshLambertMaterial({ color: c, flatShading: true, ...o });
+const mesh = (g, m, x = 0, y = 0, z = 0) => { const q = new T.Mesh(g, m); q.position.set(x, y, z); q.castShadow = q.receiveShadow = true; return q; }, box = (w, h, d, m, x, y, z) => mesh(new T.BoxGeometry(w, h, d), m, x, y, z);
+const CW = 2.4, RD = 1.55, X = (c) => (c - 2) * CW, Z = (r) => 3.4 - r * RD, SHOPZ = Z(ROWS) - 1.35, GREY = new T.Color('#6a5f6e');
+
+function shop(i) {
+  const g = new T.Group(), mats = [], m = (c, o) => { const q = M(c, o); q.userData.c = new T.Color(c); mats.push(q); return q; }, wall = ['#cfe3a8', '#f6a6b2', '#ffd58a', '#bfe0dd', '#f3c1e0'][i], trim = ['#c2385a', '#fff6e0', '#7ba545', '#c2385a', '#fff6e0'][i], h = [2.3, 2.7, 2.2, 2.6, 2.35][i];
+  g.add(box(2.1, h, 1.9, m(wall), 0, h / 2, 0), box(2.24, 0.16, 2.04, m('#fff6e0'), 0, h, 0), box(1.7, 1.2, 0.08, m('#5a3a44'), 0, 0.68, 0.94)); const lamp = box(1.5, 0.95, 0.05, m('#ffe9a8', { emissive: '#ffcf5c', emissiveIntensity: 0.5 }), 0, 0.72, 0.99); g.add(lamp);
+  for (let k = 0; k < 6; k++) { const a = box(0.36, 0.07, 0.8, m(k % 2 ? '#fff6e0' : trim === '#fff6e0' ? '#c2385a' : trim), -0.9 + k * 0.36, 1.52, 1.25); a.rotation.x = 0.36; g.add(a); }
+  g.add(box(1.15, 0.5, 0.42, m('#fff6e0'), 0, 0.27, 1.3)); for (const [k, c] of [[-0.36, '#f07f94'], [0, '#8fbf5a'], [0.36, '#ffb03a']]) g.add(mesh(new T.SphereGeometry(0.17, 10, 8), m(c), k, 0.56, 1.3));
+  const ice = new T.Group(), flav = ['#f07f94', '#8fbf5a', '#fff1cf', '#ffb03a', '#a9745a'][i]; ice.position.y = h + 0.08; const scoop = mesh(new T.SphereGeometry(0.52, 12, 10), m(flav), 0, 1.12, 0), s2 = mesh(new T.SphereGeometry(0.36, 12, 10), m('#fff6e0'), 0, 1.62, 0), cone = mesh(new T.ConeGeometry(0.46, 1.05, 10), m('#d9994e'), 0, 0.52, 0); cone.rotation.x = Math.PI; ice.add(cone, scoop, s2); g.add(ice);
+  const pud = mesh(new T.CylinderGeometry(0.9, 0.95, 0.07, 18), m(flav), 0, h + 0.12, 0); pud.scale.setScalar(0.01); g.add(pud); g.position.set(X(i), 0, SHOPZ);
+  let k = 0; return { g, set(dark, dt) { k += ((dark ? 1 : 0) - k) * Math.min(1, dt * 5); mats.forEach((q) => { q.color.copy(q.userData.c).lerp(GREY, k * (q.color === flav ? 0.2 : 0.62)); if (q.emissiveIntensity) q.emissiveIntensity = 0.5 * (1 - k) + 0.001; }); scoop.scale.set(1 + k * 0.35, 1 - k * 0.62, 1 + k * 0.35); scoop.position.y = 1.12 - k * 0.14; s2.scale.setScalar(Math.max(0.01, 1 - k)); s2.position.y = 1.62 - k * 0.7; ice.rotation.z = k * 0.22; pud.scale.setScalar(Math.max(0.01, k)); } };
+}
+export function createWorld() {
+  const renderer = new T.WebGLRenderer({ antialias: true, powerPreference: 'low-power' }); renderer.setPixelRatio(Math.min(2, devicePixelRatio || 1)); renderer.shadowMap.enabled = true; const el = document.createElement('div'); el.className = 'world'; el.append(renderer.domElement);
+  const scene = new T.Scene(); scene.background = new T.Color('#fbd3d6'); const cam = new T.PerspectiveCamera(30, 1, 1, 120), sun = new T.DirectionalLight('#fff3dc', 2.3); sun.position.set(-7, 13, 8); sun.castShadow = true; sun.shadow.mapSize.set(1024, 1024); Object.assign(sun.shadow.camera, { left: -10, right: 10, top: 10, bottom: -10 }); sun.shadow.bias = -0.002; scene.add(sun, new T.HemisphereLight('#fff6ee', '#c79a90', 1.75));
+  const zMid = (Z(0) + Z(ROWS - 1)) / 2; scene.add(box(60, 0.3, 40, M('#f2b9b4'), 0, -1.9, 0), box(13.6, 0.9, ROWS * RD + 0.5, M('#8a5a48'), 0, -1.35, zMid), box(13.6, 0.5, 3.4, M('#ecd9c0'), 0, -0.25, SHOPZ - 0.1), box(13.6, 0.5, 1, M('#ecd9c0'), 0, -0.25, Z(0) + RD / 2 + 0.55), box(13.6, 1.3, 0.1, M('#a26d57'), 0, -1.1, Z(0) + RD / 2 + 1.06));
+  for (const x of [-6.4, 6.4]) scene.add(box(0.7, 1.5, ROWS * RD + 0.5, M('#ecd9c0'), x, -0.75, zMid));
+  const shops = Array.from({ length: SHOPS }, (_, i) => shop(i)); shops.forEach((s) => scene.add(s.g));
+  const lidG = new T.BoxGeometry(CW - 0.015, 0.24, RD - 0.015), lids = []; for (let c = -0; c < SHOPS; c++) for (let r = 0; r < ROWS; r++) { const q = mesh(lidG, M((c + r) % 2 ? '#b3958c' : '#c9afa6'), X(c), -0.12, Z(r)); q.userData = { c, r, a: 0, base: q.material.color.clone() }; lids.push(q); scene.add(q); }
+  const ring = new T.Group(); for (const [w, d, x, z] of [[CW - 0.1, 0.13, 0, RD / 2 - 0.1], [CW - 0.1, 0.13, 0, -RD / 2 + 0.1], [0.13, RD - 0.1, CW / 2 - 0.12, 0], [0.13, RD - 0.1, -CW / 2 + 0.12, 0]]) ring.add(box(w, 0.08, d, new T.MeshBasicMaterial({ color: '#c2385a' }), x, 0, z)); scene.add(ring);
+  const flag = new T.Group(); flag.add(mesh(new T.CylinderGeometry(0.06, 0.06, 1.9, 8), M('#4a2c3a'), 0, 0.95, 0)); const cloth = new T.Shape(); cloth.moveTo(0, 0); cloth.lineTo(1, -0.34); cloth.lineTo(0, -0.7); const fm = new T.Mesh(new T.ShapeGeometry(cloth), new T.MeshBasicMaterial({ color: '#c2385a', side: T.DoubleSide })); fm.position.set(0.05, 1.88, 0); flag.add(fm); scene.add(flag);
+  let jobG = new T.Group(), job = null, st = null, still = false, time = 0, liftNow = 0; scene.add(jobG); const newPipe = []; const spark = new T.Group(); for (let i = 0; i < 9; i++) { const q = mesh(new T.OctahedronGeometry(0.2), new T.MeshBasicMaterial({ color: i % 2 ? '#fff6e0' : '#ffb03a' })); q.castShadow = false; spark.add(q); } spark.visible = false; scene.add(spark); let sparkT = 9, cuts = 0;
+  const tube = (pts, r, c) => { const p = new T.CurvePath(); for (let i = 1; i < pts.length; i++) p.add(new T.LineCurve3(new T.Vector3(...pts[i - 1]), new T.Vector3(...pts[i]))); return mesh(new T.TubeGeometry(p, pts.length * 8, r, 10), M(c)); };
+  function build() {
+    scene.remove(jobG); jobG = new T.Group(); newPipe.length = 0;
+    for (const l of job.lines) { const y = -0.62, pts = [[-6.05, y, Z(l.rows[0])]]; l.rows.forEach((r, c) => { if (c && r !== l.rows[c - 1]) { const x = X(c) - CW / 2; pts.push([x, y, Z(l.rows[c - 1])], [x, y, Z(r)]); } }); pts.push([6.05, y, Z(l.rows[SHOPS - 1])]); jobG.add(tube(pts, l.kind === 'power' ? 0.15 : 0.22, COL[l.kind])); if (l.kind !== 'old') l.rows.forEach((r, c) => { const x = X(c) + (l.kind === 'power' ? 0.86 : -0.86); jobG.add(tube([[x, y, Z(r)], [x, y, SHOPZ + 0.9]], 0.08, COL[l.kind])); }); }
+    for (const v of job.covers) { const g = new T.Group(); g.add(mesh(new T.CylinderGeometry(0.46, 0.46, 0.07, 20), M('#5a4650'), 0, 0.03, 0), mesh(new T.CylinderGeometry(0.3, 0.3, 0.1, 20), M(v.kind === 'old' ? '#9a9294' : COL[v.kind]), 0, 0.04, 0)); if (v.kind === 'power') { const z = box(0.09, 0.05, 0.36, M('#fff6e0'), 0, 0.1, 0); z.rotation.y = 0.5; g.add(z); } else g.add(mesh(new T.SphereGeometry(0.1, 8, 6), M('#fff6e0'), 0, 0.09, 0)); g.position.set(X(v.col), 0, Z(v.row)); g.userData = v; jobG.add(g); }
+    for (let r = 0; r < ROWS; r++) { const q = tube([[X(job.target) - 0.35, 0, Z(r) + RD / 2], [X(job.target) - 0.35, 0, Z(r) - RD / 2]], 0.2, '#3fae9a'); q.visible = false; newPipe.push(q); jobG.add(q); } flag.position.set(X(job.target) + 1, 0, SHOPZ + 1.75); scene.add(jobG);
+  }
+  let W = 0, H = 0; const v3 = new T.Vector3();
+  function resize() { const w = el.clientWidth, h = el.clientHeight; if (!w || (w === W && h === H)) return; W = w; H = h; renderer.setSize(w, h, false); cam.aspect = w / h; const a = w / h, up = a < 0.9 ? 1.02 : a < 1.4 ? 0.86 : 0.74, pts = [[-6.5, 0, 5], [6.5, 0, 5], [-6.2, 4.3, SHOPZ], [6.2, 4.3, SHOPZ], [-5.9, 0, 4.7], [5.9, 0, 4.7]]; for (let d = 12; d < 70; d += 0.5) { cam.position.set(0, Math.sin(up) * d, zMid - 1 + Math.cos(up) * d); cam.lookAt(0, 0.6, zMid - 0.9); cam.updateMatrixWorld(); cam.updateProjectionMatrix(); if (pts.every((p) => { v3.set(...p).project(cam); return Math.abs(v3.x) < 0.985 && Math.abs(v3.y) < 0.95; })) break; } }
+  new ResizeObserver(resize).observe(el);
+  return {
+    el, set(s, isStill) { still = isStill; if (s.job !== job) { job = s.job; build(); cuts = 0; } if (s.cut.length > cuts) { cuts = s.cut.length; sparkT = 0; spark.position.set(X(job.target), -0.3, Z(s.pos - 1)); } st = s; },
+    frame(dt) {
+      resize(); if (!st || !W) return; time += dt; const k = still ? 1 : Math.min(1, dt * 8); liftNow += ((st.lift || 0) - liftNow) * k;
+      for (const q of lids) { const u = q.userData, mine = u.c === job.target, tile = mine ? st.tiles[u.r] : 'shut', open = tile === 'peek' ? 1 : tile === 'dug' ? 2 : 0; u.a += (open - u.a) * k; q.rotation.x = -Math.min(1, u.a) * 1.15; q.position.set(X(u.c), -0.12 + Math.min(1, u.a) * 0.75 + liftNow * 5.2 + (liftNow > 0.02 ? Math.sin(u.c * 2 + u.r) * 0.3 * liftNow : 0), Z(u.r) - Math.min(1, u.a) * 0.55); q.visible = u.a < 1.5 && liftNow < 0.93; q.material.color.copy(u.base); if (mine) q.material.color.lerp(new T.Color('#fff6e0'), tile === 'under' ? 0.25 : 0.5); }
+      jobG.children.forEach((q) => { if (q.userData.row !== undefined) { q.position.y = liftNow * 5.2; q.visible = liftNow < 0.93; } }); newPipe.forEach((q, r) => { q.visible = r < st.pos; q.position.y = st.tiles[r] === 'under' ? -1.02 : -0.32; });
+      ring.visible = st.pos < ROWS && !st.lift; ring.position.set(X(job.target), 0.08 + (still ? 0 : Math.abs(Math.sin(time * 4)) * 0.14), Z(Math.min(ROWS - 1, st.pos))); shops.forEach((s, i) => s.set(st.dark.includes(i), still ? 1 : dt)); fm.rotation.y = still ? 0 : Math.sin(time * 5) * 0.25;
+      sparkT += dt; spark.visible = sparkT < 0.7 && !still; if (spark.visible) spark.children.forEach((q, i) => { const a = i * 0.7; q.position.set(Math.cos(a) * sparkT * 3, 0.4 + sparkT * 4 - sparkT * sparkT * 6, Math.sin(a) * sparkT * 2); }); renderer.render(scene, cam);
+    },
+  };
+}

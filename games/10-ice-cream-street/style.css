@@ -1,0 +1,18 @@
+/* Kulfi colours: pistachio, rose, mango and cream. */
+@font-face { font-family: "Atma"; src: url(../../shared/fonts/atma-500.woff2) format("woff2"); font-weight: 400 500; font-display: swap; }
+@font-face { font-family: "Atma"; src: url(../../shared/fonts/atma-700.woff2) format("woff2"); font-weight: 600 700; font-display: swap; }
+:root {
+  --ink: #4a2c3a; --paper: #fff6e0; --accent: #c2385a; --accent-ink: #fff6e0; --edge: 3px solid #4a2c3a; --head: "Atma", cursive; --body: "Atma", cursive; --good: #4d7a2a; --bad: #c2385a;
+  --st-sky: #fbd3d6; --st-wall1: #cfe3a8; --st-wall2: #ffc25c; --st-awning: #c2385a; --st-lit: #fff6e0; --st-line: #4a2c3a; --st-road: #b99c94; --st-soil: #8a5a48; --st-pipe: #3f9c98; --st-leaf: #7ba545;
+}
+body { line-height: 1.35; }
+.hud { background: #f6a6b2; }
+.panel h1, .result h1 { color: var(--accent); line-height: 1; }
+.btn { border-radius: 24px 24px 24px 6px; }
+.play { background: #fbd3d6; } .place { position: absolute; inset: 0 0 86px; } .world { position: absolute; inset: 0; } .world canvas { display: block; width: 100%; height: 100%; }
+.acts { position: absolute; left: 0; right: 0; bottom: 0; height: 86px; padding: 8px 10px 10px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; background: #fff6e0; border-top: 3px solid #4a2c3a; }
+.acts button { min-width: 0; border: 3px solid #4a2c3a; border-radius: 18px 18px 18px 5px; color: #4a2c3a; font: 700 20px/1.05 var(--head); cursor: pointer; box-shadow: 0 4px 0 #4a2c3a; } .acts small { display: block; font-weight: 500; font-size: 15px; } .acts button:active { transform: translateY(3px); box-shadow: 0 1px 0 #4a2c3a; } .acts button:disabled { opacity: .5; }
+.peek { background: #cfe3a8; } .digb { background: #ffc25c; } .under { background: #a9d8d6; }
+.open { position: absolute; right: 10px; bottom: 96px; padding: 2px 12px; border: 3px solid #4a2c3a; border-radius: 14px; background: #fff6e0; font-weight: 700; }
+@media (min-width: 760px) { .acts { padding-inline: max(28px, calc(50% - 420px)); } .acts button { font-size: 25px; } .acts small { font-size: 18px; } }
+@media (min-width: 1500px) { .place { bottom: 124px; } .acts { height: 124px; padding-inline: calc(50% - 640px); } .acts button { font-size: 38px; } .acts small { font-size: 26px; } .open { bottom: 138px; font-size: 32px; } }
