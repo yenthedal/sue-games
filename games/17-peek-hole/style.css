@@ -1,0 +1,12 @@
+/* An old enamel shop sign: cobalt blue, white and yellow, chipped at the edges. */
+@font-face { font-family: "Palanquin Dark"; src: url(../../shared/fonts/palanquin-dark-400.woff2) format("woff2"); font-weight: 400 500; font-display: swap; }
+@font-face { font-family: "Palanquin Dark"; src: url(../../shared/fonts/palanquin-dark-600.woff2) format("woff2"); font-weight: 600 700; font-display: swap; }
+:root {
+  --ink: #0a2f7a; --paper: #fbfaf2; --accent: #0a2f7a; --accent-ink: #ffd91a; --edge: 4px solid #0a2f7a; --head: "Palanquin Dark", sans-serif; --body: "Palanquin Dark", sans-serif; --good: #0b6b4f; --bad: #b8321a;
+  --st-sky: #fbfaf2; --st-wall1: #1d56b8; --st-wall2: #5f93dc; --st-awning: #ffd91a; --st-lit: #ffd91a; --st-line: #0a2f7a; --st-road: #a9c2e6; --st-soil: #1746a0; --st-pipe: #ffd91a; --st-leaf: #0b6b4f;
+}
+.hud { background: #0a2f7a; color: #fbfaf2; border: 0; } .clock.low b, .lost { color: #ffd91a; } .hud :focus-visible { outline-color: #ffd91a; }
+.btn { border-radius: 6px; border: 3px solid #0a2f7a; } .btn.main { box-shadow: inset 0 0 0 3px #fbfaf2; }
+.foot { position: absolute; left: 0; right: 0; bottom: 0; display: flex; align-items: center; justify-content: center; gap: 14px; padding: 10px; background: #fbfaf2; border-top: 5px solid #0a2f7a; color: #0a2f7a; font: 600 18px/1.1 var(--body); }
+.foot svg { height: 32px; width: 101px; flex: none; } .foot button { min-height: 50px; padding: 4px 12px; white-space: nowrap; border: 3px solid #0a2f7a; border-radius: 6px; background: #0a2f7a; color: #ffd91a; box-shadow: inset 0 0 0 3px #fbfaf2; font: 600 19px/1 var(--body); cursor: pointer; } .foot button:disabled { background: #7f95bf; color: #fff; }
+@media (min-width: 760px) { .foot { font-size: 22px; gap: 34px; } .foot button { font-size: 23px; } } @media (min-width: 1500px) { .foot { font-size: 30px; } .foot button { font-size: 32px; min-height: 74px; } .foot svg { height: 52px; width: 170px; } }
