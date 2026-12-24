@@ -58,10 +58,10 @@ Read this with CLAUDE.md at the start of every session.
 | 46 Spend One | Done, Draft |
 | 47 Move the Line | Done, Draft |
 | 48 One Dig | Done, Draft |
-| 49 City Memory | Held back for now |
+| 49 City Memory | Done, Draft |
 | Other 0 games | Not started, shown as "Coming soon" |
 
-49 of 50 games are here, all Draft. Game 49 is held back for now. Next: Vignesh checks the technical content, and play tests with real people from REVIEW.md.
+All six levels are complete: 50 of 50 games, all Draft. Next: Vignesh checks the technical content, and play tests with real people from REVIEW.md.
 
 All built games stay **Draft** until Vignesh has checked their technical content.
 
@@ -139,6 +139,7 @@ All built games stay **Draft** until Vignesh has checked their technical content
 - Game 46: Each look costs one coin, each hit five. Tests with 400 games for each step show that looking at signs beats looking nowhere and looking everywhere. The US average of 4.62 stands only in the learning steps, as an average.
 - Game 47: 3D card model with a flat version (`?flat`). A test drags through each street and proves that a way without moving any old pipe exists. The grid is not a clearance, and NOTES.md says so.
 - Game 48: First a common month with favours, then one trench in which each owner says yes. "Touching" is a game rule and not a clearance. Tests show that each trench has a layout that suits all. Team only.
+- Game 49: Eight stops in the life of one pipe, with Vignesh's events and tiers. Tests play every plan that can be paid for: exactly one is best, and it records at E5 and E7. The numbers are game values, not from the research.
 
 ## Problems noted
 No problem failed three times. Open points are in REVIEW.md.
