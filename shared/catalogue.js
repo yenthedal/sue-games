@@ -39,7 +39,7 @@ export const GAMES = [
   { n: 36, level: 4, name: "Overtime", mode: 'S/T', dir: '36-overtime', minutes: 3 },
   { n: 37, level: 5, name: "The Water Repair", mode: 'S/T', dir: '37-the-water-repair', minutes: 4 },
   { n: 38, level: 5, name: "Thirty Minutes", mode: 'S/T', dir: '38-thirty-minutes', minutes: 4 },
-  { n: 39, level: 5, name: "Five Years Quiet", mode: 'S/T', dir: null },
+  { n: 39, level: 5, name: "Five Years Quiet", mode: 'S/T', dir: '39-five-years-quiet', minutes: 4 },
   { n: 40, level: 5, name: "The Car Park", mode: 'S/T', dir: null },
   { n: 41, level: 5, name: "The Missing Bend", mode: 'S/T', dir: null },
   { n: 42, level: 5, name: "What the File Says", mode: 'S/T', dir: null },

@@ -1,0 +1,9 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { begin, decide, left, move, ready, scanned, seen, send, timeUp, trace } from './logic.js';
+const full = (step, seed) => move(begin(step, seed), 1), odd = (s) => s.marks.findIndex((m) => m.kind === 'dent');
+test('the odd mark always lies under the old building work, the others do not', () => { for (let seed = 1; seed < 80; seed++) for (let step = 0; step < 3; step++) { const s = begin(step, seed); assert.equal(new Set(s.marks.map((m) => m.kind)).size, 3); for (const m of s.marks) assert.equal(m.x > s.works.from && m.x < s.works.to, m.kind === 'dent'); } });
+test('marks appear only when the tool has passed them, and the tool never goes back', () => { let s = begin(0, 3); assert.equal(seen(s).length, 0); s = move(s, 0.6); s = move(s, 0.2); assert.equal(s.at, 0.6); assert.equal(seen(s).length, 2); assert.equal(decide(s, 0, true), s); assert.ok(scanned(move(s, 3))); });
+test('digging at the odd mark is the careful plan', () => { for (let step = 0; step < 3; step++) { let s = full(step, 5); const k = odd(s); s.marks.forEach((m, i) => { s = decide(s, i, i === k); }); assert.equal(send(s).careful, true); let b = full(step, 5); b.marks.forEach((m, i) => { b = decide(b, i, false); }); assert.equal(send(b).careful, false); } });
+test('digs are limited, and every mark needs a decision', () => { let s = full(2, 4); s = decide(s, 0, true); assert.equal(left(s), 0); assert.equal(decide(s, 1, true), s); assert.ok(!ready(s)); assert.equal(send(s).careful, null); s = decide(decide(s, 0, false), 1, true); assert.equal(s.marks[1].dig, true); });
+test('the odd mark has the sharpest trace, and no plan means no dig', () => { const s = begin(0, 9), at = (k) => Math.abs(trace(s, s.marks.find((m) => m.kind === k).x)); assert.ok(at('dent') > at('weld') && at('dent') > at('thin')); assert.equal(timeUp(s).careful, false); });

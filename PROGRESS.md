@@ -48,7 +48,8 @@ Read this with CLAUDE.md at the start of every session.
 | 35 Who Pays? | Done, Draft |
 | 36 Overtime | Done, Draft |
 | 38 Thirty Minutes | Done, Draft |
-| Other 11 games | Not started, shown as "Coming soon" |
+| 39 Five Years Quiet | Done, Draft |
+| Other 10 games | Not started, shown as "Coming soon" |
 
 Levels 1, 2, 3 and 4 are complete (games 1 to 36), and games 37 and 50 are built. 38 of 50 games. Next: play tests from REVIEW.md, then Level 5, games 38 to 44, then Level 6, games 45 to 49.
 
@@ -118,6 +119,7 @@ All built games stay **Draft** until Vignesh has checked their technical content
 - Game 35: Five bills, two kinds come back. Tests show that a signed sentence saves coins later, and that one sentence that puts everything on the contractor never gives a good result.
 - Game 36: Coins on four jars, five days as a shadow play. Tests show that a mix works in all steps, that the old rule gives hits, and that paying for no accidents only hides them.
 - Game 38: First person in a drill cab. Each act costs minutes, and the comparison looks only at how soon the gas company was told. The quiet pages after a case are now shared (`shared/case.js`), and `shared/case.test.js` checks the rules of CASES.md for every case game.
+- Game 39: The odd mark always lies under the old building work, so the player can find the reason to dig. The denial from the contractor's side is shown on screen.
 
 ## Problems noted
 No problem failed three times. Open points are in REVIEW.md.

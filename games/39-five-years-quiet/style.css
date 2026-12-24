@@ -1,0 +1,7 @@
+@import url(../../shared/case.css);
+/* A field book: green graph paper, sepia ink, brown earth, a pen trace. */
+@font-face { font-family: "Karma"; src: url(../../shared/fonts/karma-400.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Karma"; src: url(../../shared/fonts/karma-600.woff2) format("woff2"); font-weight: 600 700; font-display: swap; }
+:root { --ink: #38291c; --paper: #e8ecdc; --accent: #5b4630; --accent-ink: #f4f1e0; --bad: #8a4a2a; --edge: 1.5px solid #5b4630; --head: Karma, serif; --body: Karma, serif; --split: 48%; --wide: 2fr; }
+body { font-size: 18px; line-height: 1.42; background-color: #e8ecdc; } .hud { background: #dbe2cb; border-bottom: var(--edge); }
+.side, .after { background: linear-gradient(#c9d5b8 1px, transparent 1px) 0 0 / 100% 26px; } .side button { border-radius: 0; background-color: #f4f4e8; } .side .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .side [aria-pressed=true] { background: #5b4630; color: #f4f1e0; }

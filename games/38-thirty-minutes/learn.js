@@ -19,7 +19,7 @@ export const LEARN = {
   gameWord: 'In the scene',
   facts: [
     { text: 'US rules say: if digging damages a pipeline and gas or dangerous liquid comes out, the digger must promptly call 911.', name: 'PHMSA, excavator rule', url: 'https://www.phmsa.dot.gov/pipeline/excavator-final-rule/rule-language' },
-    { text: 'The same US rules ask for a report to the pipeline operator after any damage, also when nothing leaks.', name: 'PHMSA, excavator rule', url: 'https://www.phmsa.dot.gov/pipeline/excavator-final-rule/rule-language' },
+    { text: 'These US rules also ask for a report to the pipeline operator after any damage, also when nothing leaks.', name: 'PHMSA, excavator rule', url: 'https://www.phmsa.dot.gov/pipeline/excavator-final-rule/rule-language' },
   ],
   factNote: 'These facts are general. They are not findings about the case in Daegu.',
   checks: [
