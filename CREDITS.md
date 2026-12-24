@@ -29,7 +29,7 @@
 | Baloo Chettan 2 font | The Baloo 2 Project Authors, Ek Type | SIL Open Font License 1.1 |
 | Kavoon font | Sorkin Type Co | SIL Open Font License 1.1 |
 | Amita, Arya fonts | Eduardo Rodriguez Tunni, Modular Infotech | SIL Open Font License 1.1 |
-| Halant, Karma, Rajdhani fonts | Indian Type Foundry | SIL Open Font License 1.1 |
+| Halant, Karma, Rajdhani, Sarpanch fonts | Indian Type Foundry | SIL Open Font License 1.1 |
 | Khula font | Erin McLaughlin | SIL Open Font License 1.1 |
 | Dekko font | Sorkin Type Co, Modular Infotech | SIL Open Font License 1.1 |
 | Palanquin Dark font | Pria Ravichandran | SIL Open Font License 1.1 |
