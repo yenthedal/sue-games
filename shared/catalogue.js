@@ -9,7 +9,7 @@ export const GAMES = [
   { n: 6, level: 1, name: "Same Street Again", mode: 'T', dir: '06-same-street-again' },
   { n: 7, level: 1, name: "Deeper Than It Looks", mode: 'S', dir: '07-deeper-than-it-looks' },
   { n: 8, level: 1, name: "Knock Knock", mode: 'S/T', dir: '08-knock-knock' },
-  { n: 9, level: 1, name: "Low Battery", mode: 'S', dir: null },
+  { n: 9, level: 1, name: "Low Battery", mode: 'S', dir: '09-low-battery' },
   { n: 10, level: 1, name: "Ice Cream Street", mode: 'S', dir: null },
   { n: 11, level: 2, name: "Ghost Lines", mode: 'S', dir: '11-ghost-lines' },
   { n: 12, level: 2, name: "Clay Day", mode: 'S', dir: null },

@@ -1,0 +1,16 @@
+/* A small handheld with a green-grey screen. */
+@font-face { font-family: "VT323"; src: url(../../shared/fonts/vt323-400.woff2) format("woff2"); font-display: swap; }
+:root {
+  --ink: #1d2612; --paper: #b4c284; --accent: #1d2612; --accent-ink: #c9d69a; --edge: 3px solid #1d2612; --head: "VT323", monospace; --body: "VT323", monospace; --good: #1d2612; --bad: #1d2612;
+  --st-sky: #b4c284; --st-wall1: #94a466; --st-wall2: #7a8a50; --st-awning: #1d2612; --st-lit: #d3dfa8; --st-line: #1d2612; --st-road: #566339; --st-soil: #3a4624; --st-pipe: #d3dfa8; --st-leaf: #566339;
+}
+body { font-size: 22px; line-height: 1.15; } .goal { font-size: 23px; line-height: 1.05; } .demo-say { font-size: 25px; } b, strong { font-weight: 400; }
+.hud { background: #1d2612; color: #c9d69a; } .hud :focus-visible { outline-color: #c9d69a; } .clock.low b, .lost { color: #fff; }
+.panel h1, .result h1 { font-weight: 400; font-size: clamp(40px, 9vw, 80px); line-height: .9; }
+.btn { border-radius: 0; font-weight: 400; font-size: 24px; }
+.bar { position: absolute; left: 0; right: 0; bottom: 0; min-height: 70px; padding: 8px 12px; display: flex; align-items: center; justify-content: space-between; gap: 12px; background: #1d2612; color: #c9d69a; }
+.cells { display: flex; gap: 4px; padding: 5px; border: 3px solid #c9d69a; position: relative; } .cells::after { content: ""; position: absolute; right: -9px; top: 28%; width: 6px; height: 44%; background: #c9d69a; } .cells i { width: 15px; height: 26px; border: 2px dashed #566339; } .cells i.on { background: #c9d69a; border-color: #c9d69a; }
+.send { min-height: 52px; padding: 2px 18px; border: 0; background: #c9d69a; color: #1d2612; font: 400 27px/1 var(--head); cursor: pointer; } .send:disabled { background: #566339; color: #c9d69a; }
+.say { top: auto; bottom: 84px; border: 3px solid #c9d69a; font-weight: 400; font-size: 23px; }
+@media (min-width: 760px) { body { font-size: 27px; } .goal { font-size: 30px; } .cells i { width: 24px; height: 36px; } .send { font-size: 36px; } .bar { min-height: 84px; padding-inline: 28px; } .say { bottom: 98px; } }
+@media (min-width: 1500px) { body { font-size: 36px; } .goal { font-size: 42px; } .cells i { width: 34px; height: 52px; } .send { font-size: 52px; min-height: 76px; } .bar { min-height: 112px; } .say { font-size: 38px; bottom: 130px; } }

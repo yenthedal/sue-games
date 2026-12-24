@@ -22,7 +22,8 @@ Read this with CLAUDE.md at the start of every session.
 | 6 Same Street Again | Done, Draft |
 | 7 Deeper Than It Looks | Done, Draft |
 | 8 Knock Knock | Done, Draft |
-| Other 37 games | Not started, shown as "Coming soon" |
+| 9 Low Battery | Done, Draft |
+| Other 36 games | Not started, shown as "Coming soon" |
 
 First six finished. Next: play tests from REVIEW.md, before any new game.
 
@@ -66,6 +67,7 @@ All built games stay **Draft** until Vignesh has checked their technical content
 - Game 6: team only, 90 seconds, so that a group can talk through three or four years. Patches stay on the same road from year to year.
 - Game 7: depth is counted in bricks, so no real depth is suggested. After each try a dashed line shows where the ground used to be.
 - Game 8: the clue is beside each door, so asking all is not needed, but asking every owner of a line is. No faces: an open door and a plant answer.
+- Game 9: the score compares the choice with the best possible one, so luck does not decide it. The battery has four or five bars, by step.
 
 ## Problems noted
 No problem failed three times. Open points are in REVIEW.md.
