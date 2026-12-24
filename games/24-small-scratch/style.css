@@ -1,0 +1,38 @@
+/* Dusk in a red clay trench. Condensed site lettering, warning yellow. */
+@font-face { font-family: "Khand"; src: url(../../shared/fonts/khand-500.woff2) format("woff2"); font-weight: 400 500; font-display: swap; }
+@font-face { font-family: "Khand"; src: url(../../shared/fonts/khand-700.woff2) format("woff2"); font-weight: 600 700; font-display: swap; }
+:root {
+  --ink: #f7e6cb; --paper: #1d110d; --accent: #f2b90f; --accent-ink: #1d110d; --edge: 3px solid #f2b90f; --head: "Khand", sans-serif; --body: "Khand", sans-serif; --good: #9cc667; --bad: #ff6a48;
+  --st-sky: #d9713a; --st-wall1: #4a3040; --st-wall2: #5a3a3a; --st-awning: #a8301c; --st-shut: #3a2a26; --st-lit: #ffd76b; --st-line: #120806; --st-road: #6b5f57; --st-soil: #8f3420; --st-pipe: #17161a; --st-leaf: #4c5a34; --st-trunk: #2a100a; --st-patch: #2a2220; --st-wet: #6f93a0;
+}
+body { font-size: 20px; line-height: 1.3; }
+.goal { font-size: 20px; line-height: 1.1; } .hud { border-bottom-width: 3px; }
+.panel h1, .result h1 { font-weight: 700; text-transform: uppercase; font-size: clamp(38px, 8vw, 64px); line-height: .92; }
+.demo-say { font-size: 23px; } .step-name { font-size: 18px; } .btn { font-size: 22px; } .meter dt, .meter b { font-size: 18px; } .small, .steps { font-size: 17px; }
+.btn.main, .btn { border-color: var(--accent); }
+.demo-hand i { border-color: #1d110d; outline-color: #f2b90f; }
+.pov { position: absolute; inset: 0; width: 100%; height: 100%; }
+.cam { transition: transform .5s ease-in-out; transform-origin: 400px 336px; } .zoom .cam { transform: translateY(-46px) scale(1.7); } .hands { transition: transform .5s; } .zoom .hands { transform: translateY(160px); }
+.play .hands { animation: breathe 4s ease-in-out infinite; } @keyframes breathe { 50% { transform: translateY(7px); } }
+.fill { transition: transform .35s ease-out, opacity .2s; } .dump .fill { transition: transform 1.5s ease-in; }
+.truck { transform-origin: 405px 178px; transform: scale(calc(.62 + var(--near, 0) * .55)); }
+.board, .tape { opacity: 0; } .has-board .board, .has-tape .tape { opacity: 1; } .has-board .board { animation: slam .25s; } @keyframes slam { from { transform: translateY(-60px); } }
+.spot { position: absolute; background: none; border: 0; padding: 0; cursor: pointer; }
+.voice { position: absolute; left: 10px; top: 10px; max-width: min(300px, 78%); background: #f7e6cb; color: #1d110d; padding: 7px 12px 5px; font-weight: 500; font-size: 20px; line-height: 1.12; opacity: 0; pointer-events: none; }
+.voice.on { opacity: 1; } .voice::after { content: ""; position: absolute; left: 26px; bottom: -11px; border: solid transparent; border-width: 12px 7px 0; border-top-color: #f7e6cb; }
+.say { top: auto; bottom: 116px; background: #1d110d; color: #f7e6cb; border: 2px solid #f2b90f; font-size: 21px; font-weight: 500; transform: translate(-50%, 340%); z-index: 4; }
+[data-mode] .say:not(.on) { visibility: hidden; }
+.tools { position: absolute; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 150px)); justify-content: center; gap: 6px; padding: 8px; background: linear-gradient(transparent, #1d110d 34%); }
+.tool { min-height: 92px; border: 0; background: none; cursor: pointer; display: grid; justify-items: center; align-content: end; font-weight: 600; font-size: 18px; line-height: 1; gap: 5px; padding: 4px 0; }
+.tool svg { width: 58px; height: 58px; } .tool:hover svg, .tool:active svg { transform: translateY(-5px) rotate(-3deg); }
+.busy .tools, .busy .spot { visibility: hidden; }
+.phone { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%) rotate(-1.2deg); width: min(310px, 88%); background: #17222a; border: 4px solid #0a0606; border-bottom: 0; border-radius: 26px 26px 0 0; padding: 22px 14px 10px; }
+.screen { background: #cfe5da; color: #14211f; padding: 12px; min-height: 222px; display: grid; align-content: start; gap: 7px; font-size: 20px; line-height: 1.15; }
+.screen button { min-height: 48px; text-align: left; padding: 6px 12px; border: 2px solid #14211f; background: #f3faf3; font-weight: 600; cursor: pointer; } .screen button:disabled { background: none; border-style: dotted; }
+.screen .shut { background: none; border-color: transparent; text-decoration: underline; } .screen .big { font-size: 30px; font-weight: 700; } .screen .note { font-weight: 600; }
+.finder { position: absolute; inset: 0; background: rgb(8 4 3 / .3); } .frame { position: absolute; left: 0; top: 0; }
+.frame::before { content: ""; position: absolute; left: -84px; top: -62px; width: 168px; height: 124px; border: 4px dashed #fff; outline: 1000px solid rgb(8 4 3 / .35); }
+.shoot { position: absolute; left: 50%; bottom: 26px; transform: translateX(-50%); }
+.busy ~ .say.on, .finder ~ .say.on { bottom: 116px; }
+.is-demo .voice { display: none; }
+@media (min-width: 1500px) { body, .tool, .voice, .say { font-size: 27px; } .goal { font-size: 32px; } .screen { font-size: 26px; } .phone { width: 430px; } .tool svg { width: 82px; height: 82px; } .tools { grid-template-columns: repeat(4, 200px); } .say { bottom: 160px; } .btn, .demo-say { font-size: 30px; } .step-name, .meter dt, .meter b, .small { font-size: 23px; } .voice { max-width: 480px; } }

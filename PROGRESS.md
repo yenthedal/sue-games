@@ -11,8 +11,8 @@ Read this with CLAUDE.md at the start of every session.
 | Shared frame (`shared/`) | Done |
 | 1 Treasure Rush | Done, Draft |
 | 11 Ghost Lines | Done, Draft |
-| 24 Small Scratch | Next |
-| 30 No Time, No Money | To do |
+| 24 Small Scratch | Done, Draft |
+| 30 No Time, No Money | Next |
 | 37 The Water Repair | To do |
 | 50 Ten Years Later | To do |
 | Other 44 games | Not started, shown as "Coming soon" |
@@ -35,6 +35,8 @@ All built games stay **Draft** until Vignesh has checked their technical content
 - Game 1: an "Ask Mole" button (3 seconds) was added, so the player can feel the choice between asking and digging blind.
 
 - Game 11: three streets per round. In the expert step, tapping the blank clay patch paints a "?" instead of a mark.
+
+- Game 24: people are shown only as boots and voices, so there are no faceless figures. It gives no leak or emergency steps, because those need published guidance.
 
 ## Problems noted
 None yet.

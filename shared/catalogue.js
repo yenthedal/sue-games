@@ -24,7 +24,7 @@ export const GAMES = [
   { n: 21, level: 3, name: "Dig or Stop?", mode: 'S/T', dir: null },
   { n: 22, level: 3, name: "Not on the Drawing", mode: 'T', dir: null },
   { n: 23, level: 3, name: "First Scoop", mode: 'S', dir: null },
-  { n: 24, level: 3, name: "Small Scratch", mode: 'S/T', dir: null },
+  { n: 24, level: 3, name: "Small Scratch", mode: 'S/T', dir: '24-small-scratch' },
   { n: 25, level: 3, name: "Something Smells", mode: 'T', dir: null },
   { n: 26, level: 3, name: "Night Shift", mode: 'T', dir: null },
   { n: 27, level: 3, name: "Blind Drill", mode: 'S', dir: null },
