@@ -1,0 +1,11 @@
+/* A folded-paper trench: laterite orange, sea sky, indigo beams, white straps. */
+@font-face { font-family: "Farsan"; src: url(../../shared/fonts/farsan-400.woff2) format("woff2"); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: "Pavanam"; src: url(../../shared/fonts/pavanam-400.woff2) format("woff2"); font-weight: 400 700; font-display: swap; }
+:root {
+  --ink: #1f2350; --paper: #cfe9e4; --accent: #1f2350; --accent-ink: #fff; --edge: 3px solid #1f2350; --head: Farsan, cursive; --body: Pavanam, sans-serif; --good: #20603f; --bad: #a92c12;
+  --st-sky: #cfe9e4; --st-wall1: #f2dcc0; --st-wall2: #e8c6a0; --st-awning: #1f2350; --st-lit: #fffbe9; --st-line: #1f2350; --st-road: #a9b9b5; --st-soil: #d2683a; --st-pipe: #1f2350; --st-leaf: #4f9a78;
+}
+.hud { background: #1f2350; color: #fff; border: 0; } .clock.low b, .lost { color: #ffb58f; } .hud :focus-visible { outline-color: #fff; } .btn { border-radius: 2px 14px 2px 14px; } .panel h1, .result h1 { font-size: clamp(44px, 8vw, 74px); line-height: .95; } .demo-say, .goal { letter-spacing: 0; }
+.stage3, .marks { position: absolute; inset: 0; } .marks { pointer-events: none; } .stage3 canvas { display: block; width: 100%; height: 100%; }
+.tally { position: absolute; left: 12px; bottom: 12px; padding: 7px 14px 5px; background: #fff; border: 3px solid #1f2350; border-radius: 2px 12px 2px 12px; font-size: 17px; }
+@media (min-width: 1500px) { .tally { font-size: 27px; } }

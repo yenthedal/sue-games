@@ -39,7 +39,8 @@ Read this with CLAUDE.md at the start of every session.
 | 25 Something Smells | Done, Draft |
 | 26 Night Shift | Done, Draft |
 | 27 Blind Drill | Done, Draft |
-| Other 20 games | Not started, shown as "Coming soon" |
+| 28 Hanging Pipes | Done, Draft |
+| Other 19 games | Not started, shown as "Coming soon" |
 
 Levels 1 and 2 are complete (games 1 to 19), and games 20, 21, 22 and 24 of Level 3 are built. 26 of 50 games. Next: play tests from REVIEW.md, then games 23 and 25 to 28.
 
@@ -100,6 +101,7 @@ All built games stay **Draft** until Vignesh has checked their technical content
 - Game 25: Up to 240 seconds, team only. Call and block may change places, because two people can do them at once. No flames or injured people are shown. Whether to switch off a running engine is left out, because sources differ.
 - Game 26: Up to 300 seconds, team only, two handovers with changed roles. The clocks for looking (25 s) and talking (20 s) are inside the game. Calling the day shift is always possible and safe.
 - Game 27: 85 seconds. The bore scrolls from left to right. Passing a line that nobody looked at counts as luck, even without a hit. A test shows that a hole at every crossing always leaves a safe way.
+- Game 28: 85 seconds, 3D with a flat version (?flat). Clay needs three straps and breaks first. A tool bag on a pipe replaces a person standing on it, to keep people out of danger on screen.
 
 ## Problems noted
 No problem failed three times. Open points are in REVIEW.md.

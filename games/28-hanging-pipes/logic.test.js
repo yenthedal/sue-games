@@ -1,0 +1,14 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { left, makeTrench, missing, safe, summary, tap, tick, unhook } from './logic.js';
+import { KINDS, STEPS } from './data.js';
+
+/** how: urgent = the line with the least time first, order = as they come, none = nobody helps. The player needs 0.5 s between taps. */
+function play(step, seed, index, how) { const t = makeTrench({ step, seed, index }); let next = 0; for (let i = 0; i < 1200 && !t.over; i++) { tick(t, 0.05); if (how !== 'none' && t.t > next) { const bag = t.lines.find((l) => l.bag); if (bag) { unhook(t, bag.i); next = t.t + 0.6; continue; } const open = t.lines.filter((l) => l.free && !l.broke && l.tied.some((q, j) => !q && !(t.tie?.i === l.i && t.tie.ring === j))); if (how === 'urgent') open.sort((a, b) => left(a) - left(b)); const l = open[0]; if (l && !t.wish) { tap(t, l.i, l.tied.findIndex((q, j) => !q && !(t.tie?.i === l.i && t.tie.ring === j))); next = t.t + 0.5; } } } return t; }
+const each = (how, f) => { for (let step = 0; step < 3; step++) for (let seed = 1; seed < 30; seed++) for (let index = 0; index < 3; index++) f(play(step, seed, index, how), step); };
+test('a player who helps the weakest line first loses nothing', () => each('urgent', (t, step) => { assert.ok(t.over); assert.ok(t.lines.every(safe), `step ${step}`); assert.ok(t.t < 34, `${t.t}`); assert.equal(summary([t]).why, 'good'); }));
+test('without straps every line breaks in the end', () => each('none', (t) => { assert.ok(t.lines.every((l) => l.broke)); assert.notEqual(summary([t]).why, 'good'); }));
+test('weak pipes need more straps and break sooner', () => { assert.ok(KINDS.clay.rings.length > KINDS.plastic.rings.length && KINDS.plastic.rings.length > KINDS.steel.rings.length); const o = ['clay', 'cable', 'plastic', 'steel'].map((k) => KINDS[k].hold); assert.deepEqual(o, [...o].sort((a, b) => a - b)); for (const s of STEPS) assert.ok(s.lines > 4); });
+test('each trench has at least one clay pipe', () => { for (let step = 0; step < 3; step++) for (let seed = 1; seed < 80; seed++) assert.ok(makeTrench({ step, seed }).lines.some((l) => l.kind === 'clay')); });
+test('a strap is tied one at a time, and one may wait', () => { const t = makeTrench({ step: 0, seed: 2 }); t.lines.forEach((l) => { l.free = true; l.at = 0; }); assert.ok(tap(t, 0, 0) && tap(t, 1, 0)); for (let i = 0; i < 19; i++) tick(t, 0.05); assert.ok(t.lines[0].tied[0] && !t.lines[1].tied[0]); for (let i = 0; i < 19; i++) tick(t, 0.05); assert.ok(t.lines[1].tied[0]); assert.ok(!tap(t, 1, 0)); assert.ok(missing(t.lines[1]) < t.lines[1].tied.length); });
+test('a bag makes even a tied pipe sag', () => { const t = makeTrench({ step: 1, seed: 4 }), l = t.lines[0]; l.free = true; l.tied.fill(true); assert.equal(left(l), Infinity); l.bag = true; assert.ok(left(l) < 60); assert.ok(unhook(t, 0) && !unhook(t, 0)); });
