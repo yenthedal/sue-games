@@ -1,0 +1,19 @@
+/* Survey paper, instrument ink, one can of orange spray paint. */
+@font-face { font-family: "B612 Mono"; src: url(../../shared/fonts/b612-mono-400.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "B612 Mono"; src: url(../../shared/fonts/b612-mono-700.woff2) format("woff2"); font-weight: 600 700; font-display: swap; }
+:root {
+  --ink: #1c2a2b; --paper: #e9e6d6; --accent: #b93a08; --accent-ink: #fff9ec; --edge: 2px solid var(--ink); --head: "B612 Mono", monospace; --body: "B612 Mono", monospace; --good: #1c2a2b; --bad: #b93a08;
+  --st-sky: #e9e6d6; --st-wall1: #d8d2ba; --st-wall2: #cfd4c8; --st-awning: #a9b492; --st-shut: #9aa09a; --st-lit: #f7f4e6; --st-line: #1c2a2b; --st-road: #8a8f8b; --st-soil: #d3b88c; --st-pipe: #1c2a2b; --st-leaf: #a9b492; --st-trunk: #1c2a2b; --st-patch: #4b5150; --st-wet: #9fbcc0;
+}
+body { font-size: 15px; background: var(--paper) linear-gradient(rgb(28 42 43 / .07) 1px, transparent 1px) 0 0 / 100% 22px; }
+.goal { font-size: 15px; } .demo-say { font-size: 16px; } .step-name { font-size: 14px; }
+.panel h1, .result h1 { font-weight: 700; font-size: clamp(27px, 5.4vw, 46px); letter-spacing: -.04em; }
+.cover.ending, .panel { background: var(--paper) linear-gradient(90deg, transparent 13px, rgb(185 58 8 / .45) 13px 14px, transparent 14px); }
+.panel, .cover.ending { padding-left: 26px; }
+.result .why { font-size: clamp(16px, 2.1vw, 22px); }
+.btn { font-size: 15px; } .meter dt, .meter b { font-size: 14px; }
+.m-good i.on { background: repeating-linear-gradient(90deg, var(--ink) 0 3px, transparent 3px 5px); }
+.lift { position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%); min-height: 50px; padding: 8px 20px; border: 2px solid var(--ink); background: var(--accent); color: var(--accent-ink); font-weight: 700; font-size: 15px; cursor: pointer; white-space: nowrap; }
+.lift:disabled { background: var(--paper); color: var(--ink); border-style: dashed; }
+@media (min-width: 760px) { .goal { font-size: 18px; } }
+@media (min-width: 1500px) { body { font-size: 19px; } .goal { font-size: 25px; } .lift, .btn { font-size: 22px; } .demo-say { font-size: 23px; } .step-name, .meter dt, .meter b { font-size: 18px; } }

@@ -10,8 +10,8 @@ Read this with CLAUDE.md at the start of every session.
 | First page, six doors, level lists, direct links | Done |
 | Shared frame (`shared/`) | Done |
 | 1 Treasure Rush | Done, Draft |
-| 11 Ghost Lines | Next |
-| 24 Small Scratch | To do |
+| 11 Ghost Lines | Done, Draft |
+| 24 Small Scratch | Next |
 | 30 No Time, No Money | To do |
 | 37 The Water Repair | To do |
 | 50 Ten Years Later | To do |
@@ -33,6 +33,8 @@ All built games stay **Draft** until Vignesh has checked their technical content
 - `?seconds=90` changes the length of a round, for facilitators.
 - Taps cannot skip the first second of an ending, because players are still tapping when time runs out.
 - Game 1: an "Ask Mole" button (3 seconds) was added, so the player can feel the choice between asking and digging blind.
+
+- Game 11: three streets per round. In the expert step, tapping the blank clay patch paints a "?" instead of a mark.
 
 ## Problems noted
 None yet.

@@ -11,7 +11,7 @@ export const GAMES = [
   { n: 8, level: 1, name: "Knock Knock", mode: 'S/T', dir: null },
   { n: 9, level: 1, name: "Low Battery", mode: 'S', dir: null },
   { n: 10, level: 1, name: "Ice Cream Street", mode: 'S', dir: null },
-  { n: 11, level: 2, name: "Ghost Lines", mode: 'S', dir: null },
+  { n: 11, level: 2, name: "Ghost Lines", mode: 'S', dir: '11-ghost-lines' },
   { n: 12, level: 2, name: "Clay Day", mode: 'S', dir: null },
   { n: 13, level: 2, name: "Hum Hunter", mode: 'S', dir: null },
   { n: 14, level: 2, name: "Plastic Surprise", mode: 'S', dir: null },

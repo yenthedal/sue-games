@@ -71,6 +71,8 @@ export function mountGame(def) {
       f.className = 'lost'; f.textContent = `\u2212${s}`;
       clock.append(f); setTimeout(() => f.remove(), 1200);
     },
+    /** Stop or restart the clock while something is being shown. */
+    hold(on) { if (mode === 'play') { if (on) timer.pause(); else timer.start(); } },
     finish() { if (mode === 'play') finish(); },
     setGoal(text) { $('.goal').textContent = text; },
     /** Wait, unless the player taps to skip. */
