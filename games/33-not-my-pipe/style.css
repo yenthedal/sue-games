@@ -1,0 +1,14 @@
+/* A polished terrazzo floor: cream with chips of olive, rust and black, brass strips between the fields. */
+@font-face { font-family: "Trochut"; src: url(../../shared/fonts/trochut-700.woff2) format("woff2"); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: "NTR"; src: url(../../shared/fonts/ntr-400.woff2) format("woff2"); font-weight: 400 700; font-display: swap; }
+:root {
+  --ink: #26251c; --paper: #ece4d0; --accent: #57602a; --accent-ink: #fffdf0; --edge: 3px solid #a5803a; --head: Trochut, sans-serif; --body: NTR, sans-serif; --good: #4a5a1e; --bad: #9a3c1d;
+  --st-sky: #ece4d0; --st-wall1: #cfc39f; --st-wall2: #d9a98a; --st-awning: #57602a; --st-lit: #fffbe6; --st-line: #26251c; --st-road: #87857a; --st-soil: #b98a62; --st-pipe: #2f5f7a; --st-leaf: #7a8440;
+}
+body { font-size: 20px; line-height: 1.15; } .hud { background: #57602a; color: #fffdf0; border-bottom: 5px solid #a5803a; } .clock.low b, .lost { color: #ffc89a; } .hud :focus-visible { outline-color: #fff; } .panel h1, .result h1 { font-size: clamp(32px, 6vw, 58px); line-height: 1.1; } .btn { border-radius: 0; } .clock, .clock b { font-family: var(--head); } .goal, .panel p, .result p { line-height: 1.2; }
+.two { position: absolute; inset: 0; display: grid; grid-template-rows: 1fr auto; } .pic { position: relative; overflow: hidden; min-height: 0; } .pic canvas { display: block; width: 100%; height: 100%; touch-action: manipulation; }
+.side { padding: 8px; background: #ece4d0; border-top: 5px solid #a5803a; display: grid; gap: 7px; align-content: center; }
+.off { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; } .off button { min-height: 58px; padding: 4px 8px 2px; display: grid; grid-template-columns: 30px 1fr; gap: 8px; align-items: center; text-align: left; border: 4px solid; border-radius: 4px; background: #fffdf4; color: #26251c; font: 700 20px/1.05 var(--head); cursor: pointer; } .off svg { width: 30px; height: 30px; } .off small { display: block; font: 400 18px/1 var(--body); min-height: 18px; } .off button.no { background: #f6d3c0; } .off button.yes { background: #dfe6bd; }
+.rule { min-height: 50px; border: 4px solid #a5803a; background: #57602a; color: #fffdf0; font: 700 20px/1.1 var(--head); cursor: pointer; padding: 5px 10px; } .rule small { font: 400 18px/1 var(--body); display: block; } .rule:disabled { background: #d8cfb4; color: #55503d; cursor: default; }
+@media (min-aspect-ratio: 1/1) { .two { grid-template: 1fr / 2fr 1fr; } .side { border-top: 0; border-left: 6px solid #a5803a; padding: 16px; gap: 14px; } .off { grid-template-columns: 1fr; } }
+@media (min-width: 1500px) { body { font-size: 30px; } .off button { font-size: 28px; min-height: 104px; grid-template-columns: 54px 1fr; } .off svg { width: 54px; height: 54px; } .off small, .rule small { font-size: 27px; min-height: 27px; } .rule { font-size: 28px; min-height: 90px; } }

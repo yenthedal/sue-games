@@ -1,0 +1,12 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { ask, begin, doorFor, owner, send, sign, summary, tick } from './logic.js';
+import { SECONDS } from './data.js';
+/** A player who needs 0.8 s per call and knows which kind of line it is. */
+function play(step, seed, list) { const g = begin({ step, seed }); let next = 1; while (g.t < SECONDS) { tick(g, 0.05); if (list && !g.list && !g.sign && g.t > 3) sign(g); if (g.t < next || g.sel === null || g.sign) continue; const p = g.probs.find((q) => q.id === g.sel); const to = g.list ? doorFor(g, p) : p.part === 'house' ? 'house' : p.asked.at(-1) === p.kind ? 'house' : p.kind; send(g, to); next = g.t + 0.8; } return g; }
+const mean = (step, list, k) => { let a = 0; for (let s = 1; s <= 25; s++) a += play(step, s, list)[k]; return a / 25; };
+test('the signed list repairs more and floods less', () => { for (let step = 0; step < 3; step++) { const f = mean(step, true, 'fixed'), n = mean(step, false, 'fixed'), a = mean(step, true, 'floods'), b = mean(step, false, 'floods'); assert.ok(f > n + 2, `${step} fixed ${f} ${n}`); assert.ok(b > a * 2 + 1, `${step} floods ${a} ${b}`); assert.ok(a < 4, `${a}`); } });
+test('results name the reason', () => { assert.equal(summary(play(0, 5, true)).why, 'list'); assert.equal(summary(play(0, 5, false)).why, 'bounce'); assert.equal(summary(begin({ step: 0, seed: 1 })).why, 'none'); });
+test('street parts belong to the company, house parts to the house', () => { const g = begin({ step: 0, seed: 2 }), p = { house: 0, kind: 'gas', asked: [] }; assert.equal(owner(g, { ...p, part: 'street' }), 'gas'); assert.equal(owner(g, { ...p, part: 'house' }), 'house'); assert.equal(ask(g, { ...p, part: 'street' }, 'water'), 'far'); });
+test('between gate and wall the first call always bounces, with the list never', () => { const g = begin({ step: 0, seed: 2 }); for (const kind of ['water', 'power', 'gas']) { const p = { house: 1, kind, part: 'garden', asked: [] }; assert.equal(ask(g, p, kind), 'no'); assert.equal(ask(g, p, 'house'), 'no'); g.list = true; assert.equal(ask(g, p, doorFor(g, p)), 'yes'); g.list = false; } });
+test('lost lines are taken by the city once the list is signed', () => { const g = begin({ step: 2, seed: 3 }); g.lines[0].gas.lost = true; const p = { house: 0, kind: 'gas', part: 'garden', asked: [] }; assert.equal(ask(g, p, 'gas'), 'nobody'); g.list = true; assert.equal(ask(g, p, 'gas'), 'city'); });

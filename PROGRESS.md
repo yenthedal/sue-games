@@ -43,7 +43,8 @@ Read this with CLAUDE.md at the start of every session.
 | 29 Road Opens Monday | Done, Draft |
 | 31 Cheapest Survey Wins | Done, Draft |
 | 32 The Last to Know | Done, Draft |
-| Other 16 games | Not started, shown as "Coming soon" |
+| 33 Not My Pipe | Done, Draft |
+| Other 15 games | Not started, shown as "Coming soon" |
 
 Levels 1, 2 and 3 are complete (games 1 to 28), and games 30, 37 and 50 are built. 31 of 50 games. Next: play tests from REVIEW.md, then Level 4, games 29 and 31 to 36.
 
@@ -108,6 +109,7 @@ All built games stay **Draft** until Vignesh has checked their technical content
 - Game 29: Runs by days, not seconds: the clock stops while a result is read. The full road always needs one day more than there is, so only a changed promise gives the best result.
 - Game 31: The group writes the request first, so the lesson is the list and not the price. With a complete list the cheapest offer is a good one, and the game says so.
 - Game 32: 90 seconds. Tests compare three ways to play: the morning talk finishes most places with no hit, phoning is safe but slow, digging blind breaks lines.
+- Game 33: 90 seconds. In tests a player with the signed list repairs about 22 problems and floods almost none. Without it, 6 to 10 streets flood. The border of each pipe is random, so nobody can learn it by heart.
 
 ## Problems noted
 No problem failed three times. Open points are in REVIEW.md.

@@ -35,11 +35,12 @@
 | Biryani font | Dan Reynolds, Mathieu Réguer | SIL Open Font License 1.1 |
 | Special Elite font | Astigmatic | Apache License 2.0 |
 | Kumar One font | Indian Type Foundry | SIL Open Font License 1.1 |
-| Mandali, NTR, Ravi Prakash, Ramabhadra, Suravaram fonts | Silicon Andhra and others | SIL Open Font License 1.1 |
+| Mandali, NTR, Ravi Prakash, Lakki Reddy fonts | Silicon Andhra and others | SIL Open Font License 1.1 |
 | Tiro Devanagari Hindi font | The Indigo Project Authors | SIL Open Font License 1.1 |
 | Asar font | Sorkin Type, Pria Ravichandran | SIL Open Font License 1.1 |
 | Akaya Kanadaka font | The Akaya Kanadaka Project Authors | SIL Open Font License 1.1 |
 | Sumana font | Cyreal | SIL Open Font License 1.1 |
+| Trochut font | Andreu Balius | SIL Open Font License 1.1 |
 | Kadwa font | Sol Matas | SIL Open Font License 1.1 |
 | Rhodium Libre font | Dunwich Type Founders | SIL Open Font License 1.1 |
 | Gotu font | Ek Type | SIL Open Font License 1.1 |
