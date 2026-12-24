@@ -1,0 +1,18 @@
+/* A carrom board on the club table: pale ply, dark frame, ivory and red coins. */
+@font-face { font-family: "Arya"; src: url(../../shared/fonts/arya-400.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Arya"; src: url(../../shared/fonts/arya-700.woff2) format("woff2"); font-weight: 600 700; font-display: swap; }
+@font-face { font-family: "Khula"; src: url(../../shared/fonts/khula-400.woff2) format("woff2"); font-weight: 400 500; font-display: swap; }
+@font-face { font-family: "Khula"; src: url(../../shared/fonts/khula-700.woff2) format("woff2"); font-weight: 600 700; font-display: swap; }
+:root {
+  --ink: #221a1a; --paper: #f3dfb4; --accent: #221a1a; --accent-ink: #f3dfb4; --edge: 2px solid #221a1a; --head: Arya, sans-serif; --body: Khula, sans-serif; --good: #2d6b3f; --bad: #b3261e;
+  --st-sky: #f3dfb4; --st-wall1: #e2c184; --st-wall2: #b98a4e; --st-awning: #b3261e; --st-lit: #fff6dd; --st-line: #221a1a; --st-road: #cfa968; --st-soil: #5b2a22; --st-pipe: #b3261e; --st-leaf: #2d6b3f;
+}
+.hud { background: #5b2a22; color: #f3dfb4; border: 0; } .clock.low b, .lost { color: #ffce5c; } .hud :focus-visible { outline-color: #f3dfb4; }
+.stage { background: #2d5a47; } .btn { border-radius: 8px; }
+.tray { position: absolute; left: 0; right: 0; bottom: 0; padding: 6px 8px 10px; background: #2d5a47; color: #fff6dd; }
+.tray p { margin: 0 0 6px; display: flex; justify-content: space-between; font: 700 16px/1.25 var(--body); } .cards { display: grid; grid-template-columns: repeat(4, minmax(0, 210px)); justify-content: center; gap: 7px; }
+.cards button { min-height: 92px; padding: 6px 2px 4px; border: 2px solid #221a1a; border-radius: 9px; background: #fff6dd; color: #221a1a; font: 700 15px/1.1 var(--body); cursor: pointer; display: grid; justify-items: center; align-content: space-between; box-shadow: 0 3px 0 #221a1a; } .cards svg { width: 36px; height: 36px; } .cards small { font: 700 15px/1.3 var(--body); }
+.cards button:disabled { background: #b9ad8f; box-shadow: none; } .cards button.on { outline: 5px solid #ffce5c; }
+@media (min-width: 760px) { .tray p { justify-content: center; gap: 60px; font-size: 21px; } .cards button { font-size: 20px; min-height: 104px; } .cards small { font-size: 19px; } }
+@media (min-width: 1500px) { .tray p { font-size: 30px; } .cards { grid-template-columns: repeat(4, 300px); gap: 14px; } .cards button { font-size: 28px; min-height: 150px; } .cards svg { width: 60px; height: 60px; } .cards small { font-size: 26px; } }
+.say { top: auto; bottom: 106px; } @media (min-width: 760px) { .say { bottom: 120px; } } @media (min-width: 1500px) { .say { bottom: 166px; } }

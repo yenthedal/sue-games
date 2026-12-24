@@ -1,0 +1,32 @@
+/** A carrom board. Every coin is a place where the pipe could be. Coins leave the board as places are ruled out. */
+import { fieldMap } from '../../shared/kit.js';
+import { LONG, SHORT } from './data.js';
+import { key } from './logic.js';
+const K = '#221a1a', R = '#b3261e', I = '#fff6dd', TAU = Math.PI * 2, noise = (i) => { const s = Math.sin(i * 53.7) * 43758.5; return s - Math.floor(s); };
+export const map = (w, h) => fieldMap(w, h, SHORT + 0.7, LONG + 0.7, 5);
+export const place = (m, u, v) => m.to({ u: u + 0.85, v: v + 0.85 });
+export function board(w, h) {
+  const d = Math.min(2, devicePixelRatio || 1), cv = document.createElement('canvas'), m = map(w, h), f = m.k * 0.35; cv.width = w * d; cv.height = h * d; const c = cv.getContext('2d'); c.scale(d, d); c.fillStyle = '#2d5a47'; c.fillRect(0, 0, w, h); for (let i = 0; i < 400; i++) { c.fillStyle = i % 2 ? '#31624e' : '#295240'; c.fillRect(noise(i) * w, noise(i + 400) * h, 7, 1.5); }
+  c.fillStyle = '#5b2a22'; c.beginPath(); c.roundRect(m.x0, m.y0, m.w, m.h, f * 0.6); c.fill(); c.strokeStyle = K; c.lineWidth = 3; c.stroke(); c.fillStyle = '#ecd09a'; c.fillRect(m.x0 + f, m.y0 + f, m.w - f * 2, m.h - f * 2);
+  c.save(); c.beginPath(); c.rect(m.x0 + f, m.y0 + f, m.w - f * 2, m.h - f * 2); c.clip(); c.strokeStyle = 'rgb(160 104 48 / .22)'; for (let i = 0; i < 26; i++) { c.lineWidth = 1 + noise(i) * 3; c.beginPath(); const y = m.y0 + noise(i + 7) * m.h; c.moveTo(m.x0, y); c.bezierCurveTo(m.x0 + m.w * 0.3, y + 14 * noise(i), m.x0 + m.w * 0.6, y - 16 * noise(i + 2), m.x0 + m.w, y + 6); c.stroke(); }
+  c.strokeStyle = K; c.lineWidth = 1.5; const a = f * 1.45; c.strokeRect(m.x0 + a, m.y0 + a, m.w - a * 2, m.h - a * 2); c.beginPath(); c.arc(w / 2, h / 2, m.k * 1.25, 0, TAU); c.stroke(); c.beginPath(); c.arc(w / 2, h / 2, m.k * 1.13, 0, TAU); c.stroke(); for (let i = 0; i < 8; i++) { const q = (i * TAU) / 8; c.fillStyle = i % 2 ? R : K; c.beginPath(); c.moveTo(w / 2, h / 2); c.lineTo(w / 2 + Math.cos(q - 0.2) * m.k * 0.5, h / 2 + Math.sin(q - 0.2) * m.k * 0.5); c.lineTo(w / 2 + Math.cos(q) * m.k * 1.05, h / 2 + Math.sin(q) * m.k * 1.05); c.fill(); }
+  for (const [x, y] of [[0, 0], [1, 0], [0, 1], [1, 1]]) { c.fillStyle = K; c.beginPath(); c.arc(m.x0 + f + x * (m.w - f * 2), m.y0 + f + y * (m.h - f * 2), m.k * 0.42, 0, TAU); c.fill(); } c.restore(); return { m, cv };
+}
+/** v: { bg, street, left:Set, used:[], show:{key: 0..1}, scanned, picking, holes:[{k,ok}], lift, t, still } */
+export function draw(c, v, w, h) {
+  const { m } = v.bg, k = m.k, s = v.street; c.drawImage(v.bg.cv, 0, 0, w, h);
+  const cell = (u, q, W, H) => { const a = m.to({ u: u + 0.35, v: q + 0.35 }), b = m.to({ u: u + 0.35 + W, v: q + 0.35 + H }); return [Math.min(a.x, b.x), Math.min(a.y, b.y), Math.abs(a.x - b.x), Math.abs(a.y - b.y)]; };
+  s.wet.forEach((on, q) => { if (on) { c.fillStyle = 'rgb(60 120 150 / .38)'; c.fillRect(...cell(0, q, SHORT, 1)); } });
+  if (v.used.includes('records')) s.plans.forEach((b, q) => { if (b === null) return; c.fillStyle = 'rgb(150 190 205 / .8)'; c.fillRect(...cell(b, q, 3, 1.01)); c.strokeStyle = 'rgb(34 26 26 / .35)'; c.lineWidth = 1; c.strokeRect(...cell(b, q, 3, 1)); });
+  if (v.used.includes('walk')) for (let q = 0; q < LONG; q += 2) { const p = place(m, s.signs[q] + 1, q), z = k * 0.45; c.fillStyle = '#6f6a62'; c.strokeStyle = K; c.lineWidth = 2; c.fillRect(p.x - z, p.y - z, z * 2, z * 2); c.strokeRect(p.x - z, p.y - z, z * 2, z * 2); c.beginPath(); for (let i = -1; i < 2; i++) { c.moveTo(p.x - z, p.y + i * z * 0.5); c.lineTo(p.x + z, p.y + i * z * 0.5); } c.stroke(); }
+  if (v.lift > 0) { c.save(); c.globalAlpha = v.lift; const [x, y, W, H] = cell(0, 0, SHORT, LONG); c.fillStyle = '#5b3a2a'; c.fillRect(x, y, W, H); const pts = [place(m, s.row[0], -0.5), ...s.row.map((u, q) => place(m, u, q)), place(m, s.row.at(-1), LONG - 0.5)]; for (const [col, lw] of [[K, 0.42], [R, 0.3], ['#f08a7c', 0.07]]) { c.strokeStyle = col; c.lineWidth = k * lw; c.lineJoin = 'round'; c.beginPath(); pts.forEach((p, i) => (i ? c.lineTo(p.x, p.y) : c.moveTo(p.x, p.y))); c.stroke(); } c.restore(); }
+  for (let q = 0; q < LONG; q++) for (let u = 0; u < SHORT; u++) { const id = key(u, q), a = v.show[id]; if (!(a > 0.02) || v.holes.some((o) => o.k === id)) continue; const p = place(m, u, q), red = v.scanned && !s.wet[q] && v.left.has(id), r = k * 0.33 * (0.55 + a * 0.45); c.globalAlpha = Math.min(1, a) * (1 - v.lift * 0.85); c.fillStyle = 'rgb(34 26 26 / .35)'; c.beginPath(); c.arc(p.x + 2, p.y + 3, r, 0, TAU); c.fill(); c.fillStyle = red ? R : I; c.beginPath(); c.arc(p.x, p.y, r, 0, TAU); c.fill(); c.strokeStyle = K; c.lineWidth = 2; c.stroke(); c.strokeStyle = red ? I : '#a88f5c'; c.lineWidth = red ? 2.5 : 1.5; c.beginPath(); c.arc(p.x, p.y, r * 0.66, 0, TAU); c.stroke(); if (red) { c.fillStyle = I; c.beginPath(); c.arc(p.x, p.y, r * 0.24, 0, TAU); c.fill(); } if (v.picking) { c.strokeStyle = '#ffce5c'; c.lineWidth = 3; c.beginPath(); c.arc(p.x, p.y, r + 3 + (v.still ? 0 : Math.sin(v.t * 5) * 1.5), 0, TAU); c.stroke(); } c.globalAlpha = 1; }
+  for (const o of v.holes) { const p = place(m, o.k % SHORT, Math.floor(o.k / SHORT)), z = k * 0.44; c.fillStyle = '#3a2018'; c.strokeStyle = I; c.lineWidth = 3; c.fillRect(p.x - z, p.y - z, z * 2, z * 2); c.strokeRect(p.x - z, p.y - z, z * 2, z * 2); if (o.ok) { c.fillStyle = R; c.beginPath(); c.arc(p.x, p.y, z * 0.62, 0, TAU); c.fill(); c.stroke(); } c.strokeStyle = I; c.lineWidth = 4; c.lineCap = 'round'; c.beginPath(); const e = z * 0.34; if (o.ok) { c.moveTo(p.x - e, p.y); c.lineTo(p.x - e * 0.2, p.y + e * 0.8); c.lineTo(p.x + e, p.y - e * 0.8); } else { c.moveTo(p.x - e, p.y - e); c.lineTo(p.x + e, p.y + e); c.moveTo(p.x + e, p.y - e); c.lineTo(p.x - e, p.y + e); } c.stroke(); }
+}
+export const ICONS = {
+  records: '<path d="M7 5h18l6 6v24H7z" fill="#cfe3ea"/><path d="M25 5v6h6M12 18c5-4 8 5 14 1M12 27h14"/>',
+  walk: '<path d="M7 8h15v15H7z" fill="#a49d8f"/><path d="M7 13h15M7 18h15"/><path d="M24 34c-3-8 3-14 6-10s0 6-1 10zM15 36c-2-6 1-10 4-8s1 5 0 8z" fill="#5b2a22"/>',
+  scan: '<path d="M6 22h28v8H6z" fill="#ffce5c"/><path d="M20 22L30 5M25 5h9v7h-9zM10 34a14 6 0 0 0 20 0"/>',
+  hole: '<path d="M7 26h26l-4 10H11z" fill="#5b3a2a"/><path d="M20 4v16M15 4h10M15 20h10l-5 8z" fill="#cfc6b4"/>',
+};
+export const icon = (t) => `<svg viewBox="0 0 40 40" fill="none" stroke="#221a1a" stroke-width="2.500" stroke-linejoin="round" aria-hidden="true">${ICONS[t]}</svg>`;

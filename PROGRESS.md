@@ -28,7 +28,8 @@ Read this with CLAUDE.md at the start of every session.
 | 13 Hum Hunter | Done, Draft |
 | 14 Plastic Surprise | Done, Draft |
 | 15 Noisy Neighbours | Done, Draft |
-| Other 31 games | Not started, shown as "Coming soon" |
+| 16 Which One First? | Done, Draft |
+| Other 30 games | Not started, shown as "Coming soon" |
 
 Level 1 is complete (games 1 to 10), and game 12 is built. 16 of 50 games. Next: play tests from REVIEW.md, before more games.
 
@@ -78,6 +79,7 @@ All built games stay **Draft** until Vignesh has checked their technical content
 - Game 13: 75 seconds. The hum is heard, shown on a needle and left behind as chalk strokes, so it works without sound. Lifting the ground is a button, so the player chooses when to compare.
 - Game 14: 75 seconds. Every lane can be solved with the tools of its step. A clear hole that was not checked is called lucky, not good.
 - Game 15: 80 seconds. The hum is shown at once as bars, so the player reads it and changes the settings, and does not sweep as in game 13. When pipes are joined, only the hole works.
+- Game 16: Team only, 210 seconds for three streets, so the group can talk. The price of each tool is shown live, so the group sees it fall as places are ruled out. Coins can only be opened by touch or mouse.
 
 ## Problems noted
 No problem failed three times. Open points are in REVIEW.md.
