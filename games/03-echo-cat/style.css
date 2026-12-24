@@ -1,0 +1,13 @@
+/* Layers of cut paper under a yellow moon. */
+@font-face { font-family: "Galada"; src: url(../../shared/fonts/galada-400.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "Catamaran"; src: url(../../shared/fonts/catamaran-500.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Catamaran"; src: url(../../shared/fonts/catamaran-700.woff2) format("woff2"); font-weight: 600 700; font-display: swap; }
+:root {
+  --ink: #f6ecd2; --paper: #12343b; --accent: #ffce54; --accent-ink: #12262b; --edge: 2px solid #f6ecd2; --head: "Galada", cursive; --body: "Catamaran", sans-serif; --good: #7fd6a4; --bad: #ff8b6a;
+  --st-sky: #0d262c; --st-wall1: #1f5059; --st-wall2: #2c6a6b; --st-awning: #e9765b; --st-lit: #ffce54; --st-line: #f6ecd2; --st-road: #35525a; --st-soil: #0a1c21; --st-pipe: #ffce54; --st-leaf: #2c6a6b; --st-trunk: #0a1c21; --st-shut: #0a1c21; --st-patch: #12262b;
+}
+.say { background: #f6ecd2; color: #12262b; }
+.panel h1, .result h1 { color: var(--accent); }
+.lift { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); min-height: 54px; padding: 8px 24px; border: 0; background: var(--accent); color: var(--accent-ink); font-weight: 700; font-size: 19px; cursor: pointer; clip-path: polygon(2% 8%, 97% 0, 100% 90%, 1% 100%); }
+.lift:disabled { background: #4d6a6e; color: #f6ecd2; }
+@media (min-width: 1500px) { .lift { font-size: 28px; min-height: 72px; } }
