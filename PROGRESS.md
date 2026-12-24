@@ -42,7 +42,7 @@ Read this with CLAUDE.md at the start of every session.
 | 28 Hanging Pipes | Done, Draft |
 | Other 19 games | Not started, shown as "Coming soon" |
 
-Levels 1 and 2 are complete (games 1 to 19), and games 20, 21, 22 and 24 of Level 3 are built. 26 of 50 games. Next: play tests from REVIEW.md, then games 23 and 25 to 28.
+Levels 1, 2 and 3 are complete (games 1 to 28), and games 30, 37 and 50 are built. 31 of 50 games. Next: play tests from REVIEW.md, then Level 4, games 29 and 31 to 36.
 
 All built games stay **Draft** until Vignesh has checked their technical content.
 
