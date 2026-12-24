@@ -1,0 +1,9 @@
+@import url(../../shared/case.css);
+/* Evening on a wide building site: warm grey concrete, ochre dust, tar, one yellow post. */
+@font-face { font-family: "Khand"; src: url(../../shared/fonts/khand-500.woff2) format("woff2"); font-weight: 400 500; font-display: swap; }
+@font-face { font-family: "Khand"; src: url(../../shared/fonts/khand-700.woff2) format("woff2"); font-weight: 600 700; font-display: swap; }
+@font-face { font-family: "Hind"; src: url(../../shared/fonts/hind-400.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Hind"; src: url(../../shared/fonts/hind-600.woff2) format("woff2"); font-weight: 600 700; font-display: swap; }
+:root { --ink: #2c2a2b; --paper: #d8cfc4; --accent: #45423f; --accent-ink: #f3ece2; --bad: #7d3f22; --edge: 3px solid #2c2a2b; --head: Khand, sans-serif; --body: Hind, sans-serif; --split: 47%; --wide: 1.9fr; }
+body { font-size: 17.5px; line-height: 1.38; } .hud { background: #45423f; color: #f3ece2; border: 0; } .clock.low b { color: #f0cf8a; } .hud :focus-visible { outline-color: #fff; } .panel h1, .after h1 { font-weight: 700; text-transform: uppercase; font-size: clamp(32px, 6vw, 56px); line-height: 1; }
+.side button { border-width: 0 0 4px; background: #ebe4da; } .side .looks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; } .side .looks button { text-align: center; padding: 8px 4px; border: 2px solid #2c2a2b; } .side .looks button:hover { background: #45423f; } .side .looks .seen { border-bottom-width: 6px; }
