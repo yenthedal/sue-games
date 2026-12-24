@@ -16,9 +16,12 @@
 
 **Game values (invented):** 60 seconds, 3 to ask, 7 for water, 6 for power, 5 for phone, all four meters. Hidden things are placed above treasure on purpose, so the game is harsher than real ground.
 
-**Sources:** None used. The definition of SUE on the result screen is in our own words.
+**Sources:** None for the game itself. The learning steps list theirs on screen and in `learn.js`. The definition of SUE on the result screen is in our own words.
+
+**Learning steps:** `learn.js` holds the technical content: terms, game compared with real work, sourced facts and two self-check questions. Use step 2 as the talking points after a group round.
 
 **TO CHECK**
+- All of `learn.js`. The explanations are our own words. The facts come from search extracts of the linked pages, which were not opened in full.
 - Is the one-line description of subsurface utility engineering acceptable?
 - Mole shows everything, every time. Real surveys do not. Is that fair for Level 1? (Level 2 covers the limits.)
 

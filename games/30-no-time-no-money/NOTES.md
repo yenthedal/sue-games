@@ -18,9 +18,12 @@
 
 **Game values (invented):** all points, meters and times (240 seconds, not counting replies). The people and their words are invented.
 
-**Sources:** None used.
+**Sources:** None for the game itself. The learning steps list theirs on screen and in `learn.js`.
+
+**Learning steps:** `learn.js` holds the technical content: terms, game compared with real work, sourced facts and two self-check questions. Use step 2 as the talking points after a group round.
 
 **TO CHECK**
+- All of `learn.js`. The explanations are our own words. The facts come from search extracts of the linked pages, which were not opened in full.
 - Are the eight excuses true to Indian projects? Which common one is missing?
 - Are the "changes the rule" answers possible in practice, such as survey days in the permit, a fixed budget line, and all bidders pricing the same survey?
 - "Paid by the metre" and "lowest price wins" are used as common situations, not as facts. Is that fair?

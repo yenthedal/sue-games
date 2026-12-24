@@ -18,9 +18,12 @@
 
 **Game values (invented):** coins, days, meters, event years and the size of each effect. None of this is a forecast or a cost study.
 
-**Sources:** None used. The Purdue figure in docs/GAMES.md belongs to game 46 and is not used here.
+**Sources:** None for the game itself. The learning steps list theirs on screen and in `learn.js`. The Purdue figure in docs/GAMES.md belongs to game 46 and is not used here.
+
+**Learning steps:** `learn.js` holds the technical content: terms, game compared with real work, sourced facts and two self-check questions. Use step 2 as the talking points after a group round.
 
 **TO CHECK**
+- All of `learn.js`. The explanations are our own words. The facts come from search extracts of the linked pages, which were not opened in full.
 - Do the four choices match good practice: survey first, keep space between utilities, record what was built, share records?
 - "Its own clear lane" gives no distance, because clearances differ by country and owner. Should the game name an Indian source?
 - Pipe colours are only for telling pipes apart. They follow no marking standard. Is that a problem for site teams?

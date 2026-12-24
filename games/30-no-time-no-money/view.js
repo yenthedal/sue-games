@@ -1,4 +1,5 @@
 import { mountGame } from '../../shared/shell.js';
+import { LEARN } from './learn.js';
 import { tone, noise } from '../../shared/sound.js';
 import { ASK_COST, CARDS, KINDS, LATER, SECONDS, STEPS, TEXT } from './data.js';
 import { newGame, current, isOver, ask, answer, canPlay, summary } from './logic.js';
@@ -24,11 +25,11 @@ function table(root) {
     excuse(g) {
       const c = current(g), ex = $('.excuse');
       ex.style.setProperty('--tilt', `${tilt(g.at)}deg`);
-      ex.innerHTML = `<p class="who">${doodle(c.id)}<span>${TEXT.reader(c.who)}</span></p><p class="says">${g.asked ? c.says : c.short}</p>${g.asked ? '' : `<button class="askwhy">${TEXT.ask}</button>`}`;
+      ex.innerHTML = `<p class="who">${doodle(c.id)}<span>${g.at ? `The ${c.who}` : TEXT.reader(c.who)}</span></p><p class="says">${g.asked ? c.says : c.short}</p>${g.asked ? '' : `<button class="askwhy">${TEXT.ask}</button>`}`;
     },
     hand(g) {
       $('.hand').className = 'hand';
-      $('.hand').innerHTML = `<p class="vote">${TEXT.vote}</p>${current(g).options.map((o, i) => `<button class="answer" data-k="${o.kind}" style="--tilt:${tilt(i + 1)}deg" ${canPlay(g, o.kind) ? '' : 'disabled'}>${o.text}${canPlay(g, o.kind) ? '' : `<small>${TEXT.noStamps}</small>`}</button>`).join('')}`;
+      $('.hand').innerHTML = `${g.at ? (Number.isFinite(g.stamps) ? '<p class="vote"></p>' : '') : `<p class="vote">${TEXT.vote}</p>`}${current(g).options.map((o, i) => `<button class="answer" data-k="${o.kind}" style="--tilt:${tilt(i + 1)}deg" ${canPlay(g, o.kind) ? '' : 'disabled'}>${o.text}${canPlay(g, o.kind) ? '' : `<small>${TEXT.noStamps}</small>`}</button>`).join('')}`;
     },
     reply(o, last) {
       $('.hand').className = 'hand replied';
@@ -85,4 +86,4 @@ function demo(root) {
   };
 }
 
-mountGame({ level: 4, title: TEXT.title, goal: TEXT.goal, seconds: SECONDS, team: true, soloOff: true, steps: STEPS, create, demo });
+mountGame({ level: 4, title: TEXT.title, goal: TEXT.goal, seconds: SECONDS, team: true, soloOff: true, steps: STEPS, learn: LEARN, create, demo });

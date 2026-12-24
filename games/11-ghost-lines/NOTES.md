@@ -18,9 +18,12 @@
 
 **Game values (invented):** street width 6, depth 2.2, a mark counts within 0.3 of the pipe, three streets, all four meters.
 
-**Sources:** None used. General GPR principles, written in our own words.
+**Sources:** None for the game itself. The learning steps list theirs on screen and in `learn.js`. General GPR principles, written in our own words.
+
+**Learning steps:** `learn.js` holds the technical content: terms, game compared with real work, sourced facts and two self-check questions. Use step 2 as the talking points after a group round.
 
 **TO CHECK**
+- All of `learn.js`. The explanations are our own words. The facts come from search extracts of the linked pages, which were not opened in full.
 - Does the picture look right to someone who reads GPR? Depth is stretched on phones.
 - Clay is shown as hiding everything below it. Is that fair as a simplified expert step?
 - Stones are drawn as short, weak curves and the soil layer as a flat line. Acceptable?

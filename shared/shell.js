@@ -53,6 +53,7 @@ export function mountGame(def) {
   let step = Math.max(0, Math.min(2, (Number(q.get('step')) || 1) - 1));
   let team = !!def.soloOff;
   let idle = 0;
+  let touched = false; // the hand helps only until the first tap. After that, "?" is the way to ask.
   let sayTimer = 0;
   let stopDemo = null;
   let skip = null;
@@ -143,7 +144,7 @@ export function mountGame(def) {
     app.dataset.step = step + 1;
     api.setGoal(def.goal);
     api.say('');
-    mode = 'play'; idle = 2.5;
+    mode = 'play'; idle = 2.5; touched = step > 0;
     game.start({ step, team, seed: Number(q.get('seed')) || Math.floor(Math.random() * 1e9) });
     timer.start();
   }
@@ -157,15 +158,17 @@ export function mountGame(def) {
     const next = Math.min(2, step + 1);
     const actions = {
       backUrl,
+      learn: def.learn,
       againLabel: step < 2 ? `Play again: ${def.steps[next].name.toLowerCase()}` : 'Play again',
       onAgain: () => { step = next; closeCover(); intro(); mode = 'intro'; app.dataset.mode = 'intro'; },
     };
     (def.result || showResult)(cover, result, actions);
   }
 
-  app.addEventListener('pointerdown', () => { idle = 0; hand.hide(); if (maySkip()) skip?.(); }, true);
+  app.addEventListener('pointerdown', () => { idle = 0; hand.hide(); if (mode === 'play') touched = true; if (maySkip()) skip?.(); }, true);
   addEventListener('keydown', (e) => {
-    idle = 0;
+    idle = 0; hand.hide();
+    if (mode === 'play') touched = true;
     if (maySkip() && (e.key === ' ' || e.key === 'Enter' || e.key === 'Escape')) skip?.();
     if (mode === 'play') game.key?.(e);
   });
@@ -178,7 +181,7 @@ export function mountGame(def) {
     if (mode === 'play') {
       timer.tick(real);
       idle += dt;
-      if (idle > 5) { const h = game.hint?.(); if (h) hand.show({ ...h, down: Math.floor(now / 500) % 2 === 0 }); }
+      if (idle > 5 && !touched) { const h = game.hint?.(); if (h) hand.show({ ...h, down: Math.floor(now / 500) % 2 === 0 }); }
     }
     if (sayTimer > 0 && mode !== 'help') { sayTimer -= dt; if (sayTimer <= 0) say.classList.remove('on'); }
     if (mode === 'play' || mode === 'ending') game.tick?.(dt, timer.left);

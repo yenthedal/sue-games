@@ -1,4 +1,6 @@
 import { mountGame } from '../../shared/shell.js';
+import { showLearn } from '../../shared/learn.js';
+import { LEARN } from './learn.js';
 import { tone } from '../../shared/sound.js';
 import { ASKS, CASE, LOOK, NOW, REWIND, SECONDS, STEPS, TEXT } from './data.js';
 import { begin, choose, timeUp, compare } from './logic.js';
@@ -65,8 +67,9 @@ function afterwards(root, s, actions) {
     }; });
   }
   function now() {
-    page(NOW.title, `<h1 tabindex="-1">${NOW.question}</h1><p>${NOW.stay}</p><div class="actions"><button class="btn main" data-next>${s.step < 2 ? 'Look again, with a harder moment' : 'Look again'}</button><a class="btn quiet" href="${actions.backUrl}">Other cases</a></div>
+    page(NOW.title, `<h1 tabindex="-1">${NOW.question}</h1><p>${NOW.stay}</p><div class="actions"><button class="btn main" data-learn>What to learn from this</button><button class="btn" data-next>${s.step < 2 ? 'Look again, with a harder moment' : 'Look again'}</button><a class="btn quiet" href="${actions.backUrl}">Other cases</a></div>
       <p class="small">${CASE.note.split('.')[0]}. Sources: ${CASE.sources.map((x) => `<a href="${x.url}" target="_blank" rel="noopener noreferrer">${x.name}</a>`).join(' ')}</p>`, () => { root.onclick = null; shell.setGoal(TEXT.goal); actions.onAgain(); });
+    root.querySelector('[data-learn]').onclick = () => { root.onclick = null; shell.setGoal('What to learn from this'); showLearn(root, LEARN, { onDone: now, doneLabel: 'Back to the question', backUrl: actions.backUrl }); };
   }
 }
 

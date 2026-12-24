@@ -18,9 +18,12 @@
 
 **Game values:** 90 seconds to decide. If time runs out, the crew begins.
 
-**Sources:** docs/CASES.md, case 37: The News Minute and Deccan Herald, both linked on screen.
+**Sources for the case:** docs/CASES.md, case 37: The News Minute and Deccan Herald, both linked on screen.
+
+**Learning steps:** `learn.js` holds the technical content: terms, game compared with real work, sourced facts and two self-check questions. Use step 2 as the talking points after a group round.
 
 **TO CHECK**
+- All of `learn.js`. The explanations are our own words. The facts come from search extracts of the linked pages, which were not opened in full.
 - The scene before the case is invented (homes without water, digger ready, drawing without gas pipes). Is it fair next to the real case?
 - The comparison treats the case as "gas company not told", which is the gas company's own statement. The screen says so. Is that enough?
 - The three "what could have helped" moments are our interpretation. Are they sound practice in India?

@@ -20,3 +20,4 @@
 @media (min-width: 1500px) { .ask { font-size: 26px; padding: 10px 24px; } }
 /* Messages sit at the bottom here, so they never cover the Mole button. */
 .say { top: auto; bottom: 12px; transform: translate(-50%, 180%); }
+.learn h2 { font-weight: 400; }

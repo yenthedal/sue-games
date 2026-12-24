@@ -1,5 +1,6 @@
 /** Result screen: what happened, why, four meters, and the same street later. */
 import { streetSvg } from './street.js';
+import { showLearn } from './learn.js';
 
 const METERS = [['cost', 'Cost'], ['time', 'Time'], ['safety', 'Safety'], ['trust', 'Public trust']];
 export const meterWord = (v) => (v >= 4 ? 'good' : v >= 2 ? 'fair' : 'bad');
@@ -11,9 +12,10 @@ export const metersHtml = (m) => `<dl class="meters">${METERS.map(([k, name]) =>
 
 /**
  * result: { headline, why, facts: [text], meters, later: [{ when, text, street }] }
- * actions: { again(), again label, back url }
+ * actions: { againLabel, onAgain, backUrl, learn }. learn is described in learn.js
  */
-export function showResult(root, result, { againLabel, onAgain, backUrl, onLater }) {
+export function showResult(root, result, { againLabel, onAgain, backUrl, learn }) {
+  const again = () => showResult(root, result, { againLabel, onAgain, backUrl, learn });
   const facts = (result.facts || []).map((f) => `<li>${f}</li>`).join('');
   root.innerHTML = `<section class="result" aria-labelledby="res-h">
     <h1 id="res-h" tabindex="-1">${result.headline}</h1>
@@ -21,16 +23,15 @@ export function showResult(root, result, { againLabel, onAgain, backUrl, onLater
     ${facts ? `<ul class="facts">${facts}</ul>` : ''}
     ${result.meters ? metersHtml(result.meters) : ''}
     <div class="actions">
-      <button class="btn main" data-a="again">${againLabel}</button>
+      ${learn ? '<button class="btn main" data-a="learn">What was this about?</button>' : ''}
+      <button class="btn${learn ? '' : ' main'}" data-a="again">${againLabel}</button>
       ${result.later ? '<button class="btn" data-a="later">See later</button>' : ''}
       <a class="btn quiet" href="${backUrl}">Other games</a>
     </div>
   </section>`;
   root.querySelector('[data-a=again]').onclick = onAgain;
-  root.querySelector('[data-a=later]')?.addEventListener('click', () => {
-    onLater?.();
-    showLater(root, result, () => showResult(root, result, { againLabel, onAgain, backUrl, onLater }));
-  });
+  root.querySelector('[data-a=later]')?.addEventListener('click', () => showLater(root, result, again));
+  root.querySelector('[data-a=learn]')?.addEventListener('click', () => showLearn(root, learn, { onDone: again, backUrl }));
   root.querySelector('h1').focus({ preventScroll: true });
 }
 

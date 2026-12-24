@@ -1,4 +1,5 @@
 import { mountGame } from '../../shared/shell.js';
+import { LEARN } from './learn.js';
 import { tone, noise } from '../../shared/sound.js';
 import { CHOICES, EVENTS, SECONDS, STEPS, TEXT } from './data.js';
 import { newGame, choose, fillRest, isOver, age, calmStreet, summary } from './logic.js';
@@ -77,4 +78,4 @@ function demo(root) {
   };
 }
 
-mountGame({ level: 6, title: TEXT.title, goal: TEXT.goal, seconds: SECONDS, team: true, steps: STEPS, create, demo });
+mountGame({ level: 6, title: TEXT.title, goal: TEXT.goal, seconds: SECONDS, team: true, steps: STEPS, learn: LEARN, create, demo });

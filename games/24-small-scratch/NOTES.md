@@ -16,9 +16,12 @@
 
 **Game values and story (invented):** all timings, voices, meters and the "See later" story.
 
-**Sources:** None used.
+**Sources:** None for the game itself. The learning steps list theirs on screen and in `learn.js`.
+
+**Learning steps:** `learn.js` holds the technical content: terms, game compared with real work, sourced facts and two self-check questions. Use step 2 as the talking points after a group round.
 
 **TO CHECK**
+- All of `learn.js`. The explanations are our own words. The facts come from search extracts of the linked pages, which were not opened in full.
 - "A pipe's coating keeps water off the metal." This fits coated steel pipes. Plastic and other pipes fail differently. Is the wording right?
 - Is "stop work, keep it open, tell the owner, wait for their check" the right order for Indian utilities? The game accepts any order.
 - The game shows a scratch with no leak and gives no leak instructions. Should it say what to do if there were a hiss or smell? That needs the same published guidance as game 25.

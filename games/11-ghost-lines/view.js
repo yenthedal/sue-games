@@ -1,4 +1,5 @@
 import { mountGame, fitCanvas } from '../../shared/shell.js';
+import { LEARN } from './learn.js';
 import { tone, noise } from '../../shared/sound.js';
 import { LATER, SECONDS, STEPS, TEXT, WHY, WIDTH } from './data.js';
 import { makeStreet, judge, summary, inClay, curve } from './logic.js';
@@ -128,4 +129,4 @@ function demo(root) {
   };
 }
 
-mountGame({ level: 2, title: TEXT.title, goal: TEXT.goal, seconds: SECONDS, team: false, steps: STEPS, create, demo });
+mountGame({ level: 2, title: TEXT.title, goal: TEXT.goal, seconds: SECONDS, team: false, steps: STEPS, learn: LEARN, create, demo });

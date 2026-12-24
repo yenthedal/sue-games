@@ -5,7 +5,8 @@ Branch `first-six`. Run `npm start`, open http://localhost:8000. All six games a
 ## What works
 - First page: six doors, level lists, "Coming soon" rows, links such as `?level=4`, `?game=24&step=2`, `?seconds=90`.
 - Games 1, 11, 24, 30, 37 and 50 play from demo to result to replay, with three steps each.
-- 40 rule tests pass. Scripts played each game in Chromium at phone and laptop size; projector and sideways phone were checked on the opening screens. No page errors, and nothing loaded from outside.
+- Each game ends with four learning steps: the idea, how it really works, facts with sources, check yourself.
+- 46 tests pass. Scripts played each game in Chromium at phone and laptop size; projector and sideways phone were checked on the opening screens. No page errors, and nothing loaded from outside.
 - Game 50 falls back to a flat drawing when 3D is not available. Sound, still mode and "?" work in every game.
 
 ## What is weak
@@ -19,6 +20,7 @@ Branch `first-six`. Run `npm start`, open http://localhost:8000. All six games a
 - Art is drawn in code. Your own photos and sketches in `art-source/` would make it warmer.
 
 ## TO CHECK
+- **All games:** every `learn.js` page. Facts came from search extracts of the linked sources (FHWA, EPA, PHMSA, National Academies, CGA, PIB, Nagaland, ASCE, Free Press Journal). Open each link once. Most figures are from the US.
 - **1:** the one-line description of SUE. Is Mole knowing everything fair for Level 1?
 - **11:** does the radar picture look right? Clay hiding everything, stones as short curves, the layer as a flat line. Should the result mention that real surveys use a grid?
 - **24:** "coating keeps water off the metal" fits coated steel only. The right order of stop, keep open, tell owner. Who should call? Should it say what to do with a leak (needs published guidance, as for game 25)?
@@ -31,3 +33,4 @@ Branch `first-six`. Run `npm start`, open http://localhost:8000. All six games a
 2. **Game 30 with four people.** Do they argue and laugh, and is 240 seconds right?
 3. **Game 37 yourself.** Check every word against the sources before anyone else sees it.
 4. Game 50 on the oldest phone you have.
+5. After any game, ask the player to explain the idea back to you. If they cannot, the learning steps need work.

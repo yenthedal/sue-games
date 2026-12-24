@@ -48,5 +48,8 @@ All built games stay **Draft** until Vignesh has checked their technical content
 
 - Phones held sideways get their own layout, with picture and text side by side.
 
+- **Learning (asked by Vignesh after the first review):** each game now has four learning steps in `learn.js`, shown by `shared/learn.js`. "What was this about?" is the main button on the result. In game 37 it comes after the last question and stays apart from the case facts.
+- **Guidance (same request):** the moving hand stops at the first tap and does not return on replays. Game 30 shows its instructions on the first card only. "?" always brings the demo back. CLAUDE.md is updated to match.
+
 ## Problems noted
 No problem failed three times. Open points are in REVIEW.md.

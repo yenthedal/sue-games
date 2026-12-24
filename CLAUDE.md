@@ -19,7 +19,10 @@ Read this file and PROGRESS.md at the start of every session. In GAMES.md, read 
 | Animated demo of the main action, can be skipped | 5 seconds |
 | Play | 60 seconds (cases and role games: up to 120) |
 | Result: what happened and why | 10 to 15 seconds |
+| Learning steps (`learn.js`) | 2 to 4 minutes, the player's choice |
 | Play again, slightly harder | the player's choice |
+
+A game may run longer where it needs to, up to 10 to 15 minutes in total.
 
 - One game teaches **one idea**.
 - Three difficulty steps on replay: normal, a twist, then expert.
@@ -27,9 +30,10 @@ Read this file and PROGRESS.md at the start of every session. In GAMES.md, read 
 
 ## Easy to understand (required)
 - The goal stays visible in one short line, such as "Reach the pipe without breaking anything".
-- The first action is shown by a moving hand or a gentle pulse. If there is no tap for 5 seconds, show it again.
+- The first action is shown by a moving hand or a gentle pulse. It appears only until the player's first tap. After that the game does not guide; the player asks with "?".
 - A "?" button replays the demo and pauses the timer.
 - Every result explains the reason in one sentence. Never show only a score.
+- After the result, "What was this about?" opens four short learning steps: the idea with a diagram, how it really works (technical terms, and game compared with real work), facts with a source link, and a self-check with reasons.
 - Test: a first-time player should be playing correctly within 10 seconds.
 
 ## Tone for each level
@@ -70,7 +74,7 @@ Offer a "lift the road" moment whenever hidden pipes are revealed. It should be 
 ```
 index.html           the six doors
 shared/              timer, sound, demo hand, results, accessibility
-games/NN-name/       index.html, style.css, data.js, logic.js, logic.test.js, NOTES.md
+games/NN-name/       index.html, style.css, data.js, logic.js, logic.test.js, learn.js, art.js, view.js, NOTES.md
 docs/                GAMES.md, CASES.md, screenshots/
 ```
 
