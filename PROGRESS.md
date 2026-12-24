@@ -24,7 +24,8 @@ Read this with CLAUDE.md at the start of every session.
 | 8 Knock Knock | Done, Draft |
 | 9 Low Battery | Done, Draft |
 | 10 Ice Cream Street | Done, Draft |
-| Other 35 games | Not started, shown as "Coming soon" |
+| 12 Clay Day | Done, Draft |
+| Other 34 games | Not started, shown as "Coming soon" |
 
 First six finished. Next: play tests from REVIEW.md, before any new game.
 
@@ -70,6 +71,7 @@ All built games stay **Draft** until Vignesh has checked their technical content
 - Game 8: the clue is beside each door, so asking all is not needed, but asking every owner of a line is. No faces: an open door and a plant answer.
 - Game 9: the score compares the choice with the best possible one, so luck does not decide it. The battery has four or five bars, by step.
 - Game 10: three buttons and one tile at a time, so the choice stays simple in 3D. Add ?flat to see the version without 3D.
+- Game 12: a rolling field and a visible beam, so it differs from the still picture of game 11. Clay and the flag come in at step 2.
 
 ## Problems noted
 No problem failed three times. Open points are in REVIEW.md.

@@ -1,0 +1,17 @@
+/* A field after rain, and a yellow instrument case. */
+@font-face { font-family: "Teko"; src: url(../../shared/fonts/teko-500.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "Pragati Narrow"; src: url(../../shared/fonts/pragati-narrow-400.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Pragati Narrow"; src: url(../../shared/fonts/pragati-narrow-700.woff2) format("woff2"); font-weight: 600 700; font-display: swap; }
+:root {
+  --ink: #f3efe2; --paper: #26313a; --accent: #f2b705; --accent-ink: #1a2026; --edge: 2px solid #f2b705; --head: "Teko", sans-serif; --body: "Pragati Narrow", sans-serif; --good: #9fd08a; --bad: #ffb199;
+  --st-sky: #5b7180; --st-wall1: #8b6b4e; --st-wall2: #a88a5c; --st-awning: #f2b705; --st-lit: #ffe9a0; --st-line: #14191d; --st-road: #39444c; --st-soil: #5d6c76; --st-pipe: #f2b705; --st-leaf: #7c9c57;
+}
+body { font-size: 19px; } .goal { font-size: 20px; line-height: 1.15; } .demo-say { font-size: 22px; }
+.hud { background: #14191d; } .panel h1, .result h1 { font-size: clamp(44px, 10vw, 88px); line-height: .85; text-transform: uppercase; color: #f2b705; }
+.btn { border-radius: 6px; }
+.box { position: absolute; left: 0; right: 0; bottom: 0; min-height: 92px; padding: 10px max(10px, calc(50% - 460px)) 12px; display: flex; gap: 8px; background: #f2b705; border-top: 6px solid #14191d; }
+.box button { flex: 1; min-width: 0; min-height: 66px; padding: 4px; border: 3px solid #14191d; border-radius: 8px; background: #d9a204; color: #14191d; font: 500 29px/.85 var(--head); text-transform: uppercase; cursor: pointer; } .box small { display: block; margin-top: 4px; font: 400 15px/1 var(--body); text-transform: none; }
+.box [aria-pressed=true] { background: #14191d; color: #f2b705; box-shadow: inset 0 0 0 3px #f2b705; } .box .flag { background: #f3efe2; } .box [hidden] { display: none; }
+.say { background: #14191d; color: #f3efe2; border-left: 6px solid #f2b705; }
+@media (min-width: 760px) { .goal { font-size: 25px; } .box button { font-size: 40px; } .box small { font-size: 20px; } }
+@media (min-width: 1500px) { body { font-size: 28px; } .goal { font-size: 34px; } .box { min-height: 134px; padding-inline: calc(50% - 680px); } .box button { font-size: 60px; } .box small { font-size: 28px; } .say { font-size: 32px; } }
