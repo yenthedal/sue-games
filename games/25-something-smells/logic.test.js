@@ -1,0 +1,13 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { begin, choose, hand, leave, makeAlarms, next, summary, turnWind, up } from './logic.js';
+import { ALARMS, CARDS, EARLY, GOOD, ORDER, ROUNDS, STEPS, WRONG } from './data.js';
+
+const each = (f) => { for (let step = 0; step < 3; step++) for (let seed = 1; seed < 60; seed++) for (const a of makeAlarms({ step, seed })) f(a, step); };
+const right = (s) => { for (let i = 0; i < 9 && !s.over; i++) { s = turnWind(s); const k = hand(s).find((c) => next(s).includes(c)); assert.ok(k); s = choose(s, k); if (s.asking) s = leave(s, up(s)); } return s; };
+test('there is always one right card among four different ones', () => each((a) => { let s = begin(a); for (let i = 0; i < 12 && !s.over; i++) { const h = hand(s); assert.equal(h.length, 4); assert.equal(new Set(h).size, 4); assert.equal(h.filter((k) => next(s).includes(k)).length, 1); const pickBad = i % 2 && h.find((k) => !next(s).includes(k)); s = choose(s, pickBad || h.find((k) => next(s).includes(k))); if (s.asking) s = leave(s, up(s)); } }));
+test('a good team finishes each alarm in five steps', () => each((a) => { const s = right(begin(a)); assert.ok(s.over); assert.deepEqual([...s.done].sort(), [...ORDER].sort()); assert.equal(s.gas, 1); assert.equal(summary([s]).why, 'good'); }));
+test('leaving with the wind is wrong, against it is right, also after the wind turns', () => { const a = { id: 'hiss', wind: 1, turnTo: 2, seed: 5 }; let s = turnWind(choose(begin(a), 'stop')); assert.equal(s.wind, 2); assert.equal(turnWind(s).wind, 2); s = choose(s, 'away'); assert.ok(s.asking); s = leave(s, 2); assert.ok(s.asking && s.way === 1); s = leave(s, 0); assert.ok(!s.asking && s.out === 0); });
+test('call and block may change places, but nobody calls from inside the gas', () => { const s = choose(begin({ id: 'smell', wind: 0, turnTo: null, seed: 1 }), 'call'); assert.equal(s.early, 1); const q = { ...s, done: ['stop', 'away'] }; assert.deepEqual(next(q), ['call', 'block']); });
+test('every card has its text', () => { for (const k of ORDER) { assert.ok(GOOD[k]); if (k !== 'stop') assert.ok(CARDS[k] && EARLY[k]); } for (const a of Object.values(ALARMS)) assert.ok(a.stop && a.title); for (const w of Object.values(WRONG)) assert.equal(w.length, 2); for (const s of STEPS) assert.equal(s.pool.length, ROUNDS); });
+test('results name the reason', () => { const f = (o) => summary([{ over: true, early: 0, wrong: 0, way: 0, ...o }]).why; assert.equal(summary([]).why, 'none'); assert.equal(f({}), 'good'); assert.equal(f({ early: 2, wrong: 1 }), 'order'); assert.equal(f({ wrong: 3 }), 'repair'); });
