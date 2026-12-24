@@ -26,12 +26,12 @@ export function showResult(root, result, { againLabel, onAgain, backUrl, learn }
     <div class="actions">
       ${locked ? '<button class="btn main" data-a="learn">Next: what was this about?</button>' : `<button class="btn main" data-a="again">${againLabel}</button>`}
       ${result.later ? '<button class="btn" data-a="later">See later</button>' : ''}
-      ${locked ? '' : `${learn ? '<button class="btn" data-a="learn">Read the learning steps again</button>' : ''}<a class="btn quiet" href="${backUrl}">Other games</a>`}
+      ${locked ? '' : `${learn ? '<button class="btn" data-a="learn">Read the learning steps again</button>' : ''}<a class="btn" href="${backUrl.split('?')[0]}">Home</a><a class="btn quiet" href="${backUrl}">Other games</a>`}
     </div>
   </section>`;
   root.querySelector('[data-a=again]')?.addEventListener('click', onAgain);
   root.querySelector('[data-a=later]')?.addEventListener('click', () => showLater(root, result, again));
-  root.querySelector('[data-a=learn]')?.addEventListener('click', () => showLearn(root, learn, { onDone: again, backUrl }));
+  root.querySelector('[data-a=learn]')?.addEventListener('click', () => showLearn(root, learn, { onDone: again, onAgain, againLabel, backUrl }));
   root.querySelector('h1').focus({ preventScroll: true });
 }
 

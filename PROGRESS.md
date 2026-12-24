@@ -50,7 +50,8 @@ All built games stay **Draft** until Vignesh has checked their technical content
 
 - **Learning (asked by Vignesh after the first review):** each game now has four learning steps in `learn.js`, shown by `shared/learn.js`. In game 37 it comes after the last question and stays apart from the case facts.
 - **Guidance (same request):** the moving hand stops at the first tap and does not return on replays. Game 30 shows its instructions on the first card only. "?" always brings the demo back. CLAUDE.md is updated to match.
-- **Learning is required (asked by Vignesh):** the result leads only to the learning steps (and "See later"). Ideas and facts open one at a time; replay unlocks after both questions are right. Once per page load, so replays are not blocked but a new visitor starts fresh. No reading timers, because waiting is not reading. The Back arrow still leaves.
+- **Learning is required (asked by Vignesh):** the result leads only to the learning steps (and "See later"). Ideas and facts open one at a time; replay unlocks after both questions are submitted. Once per page load, so replays are not blocked but a new visitor starts fresh. No reading timers, because waiting is not reading. The Back arrow still leaves.
+- **Game and site in every explanation (asked by Vignesh):** each term now says where the player met it in the game and how it looks on a real site, with a sketch. This replaces the comparison table. "Submit answers" shows the right answers with reasons, then Play again, Home and Other games. This replaces the rule that both answers had to be right.
 
 ## Problems noted
 No problem failed three times. Open points are in REVIEW.md.

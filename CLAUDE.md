@@ -33,7 +33,7 @@ A game may run longer where it needs to, up to 10 to 15 minutes in total.
 - The first action is shown by a moving hand or a gentle pulse. It appears only until the player's first tap. After that the game does not guide; the player asks with "?".
 - A "?" button replays the demo and pauses the timer.
 - Every result explains the reason in one sentence. Never show only a score.
-- After the result, "What was this about?" opens four short learning steps: the idea with a diagram, how it really works (technical terms, and game compared with real work), facts with a source link, and a self-check with reasons. Ideas and facts open one at a time, and both questions must be answered correctly before "Play again" and "Other games" appear. Wrong answers explain why and can be retried. The Back arrow always works.
+- After the result, "What was this about?" opens four short learning steps: the idea with a diagram, how it really works (each term with its meaning, where the player met it in the game, and what it looks like on a real site with a small sketch from `shared/site-art.js`), facts with a source link, and a self-check with reasons. Ideas and facts open one at a time, and the player submits both answers before "Play again", "Home" and "Other games" appear. Submitting marks the right answers and explains why. The Back arrow always works.
 - Test: a first-time player should be playing correctly within 10 seconds.
 
 ## Tone for each level

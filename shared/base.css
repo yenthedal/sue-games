@@ -108,12 +108,16 @@ h1:focus { outline: none; }
 .where { font-size: 15px; margin-bottom: -10px; }
 .figure { margin: 0; } .figure svg { display: block; width: 100%; height: auto; max-height: 50vh; border: 2px solid var(--ink); background: var(--fig, #fffdf4); color: #221a14; } .figure figcaption { padding-top: 8px; }
 .figure text { font-family: var(--body); font-size: 13px; fill: #221a14; }
-.terms { display: grid; gap: 2px; } .terms dt { font-weight: 700; font-size: 1.08em; } .terms dd { line-height: 1.4; }
-.link { border-collapse: collapse; width: 100%; line-height: 1.3; } .link th, .link td { text-align: left; vertical-align: top; padding: 8px 10px 8px 0; border-bottom: 1px solid currentColor; width: 50%; } .link th { font-weight: 700; }
 .idea { outline: 0; display: grid; gap: 12px; } .idea.new { animation: idea .35s ease-out; } .still .idea.new { animation: none; } @keyframes idea { from { opacity: 0; transform: translateY(14px); } }
 .learn [hidden] { display: none; } .learn .btn:disabled { opacity: .5; cursor: default; }
 .done { display: grid; gap: 10px; }
 .sourced { border-left: 5px solid var(--accent); padding-left: 14px; } .sourced p { font-size: 1.1em; line-height: 1.4; } .sourced a { display: inline-flex; min-height: 44px; align-items: center; font-size: .9em; text-underline-offset: 4px; }
 .check { border: 0; margin: 0; padding: 0; display: grid; gap: 8px; } .check legend { font-weight: 700; padding: 0 0 8px; line-height: 1.3; font-size: 1.08em; }
 .check button { min-height: 50px; text-align: left; padding: 9px 14px; border: 2px solid var(--ink); background: transparent; cursor: pointer; line-height: 1.25; } .check .picked { background: var(--ink); color: var(--paper); }
+.check button:disabled { opacity: 1; cursor: default; color: var(--ink); } .check .picked:disabled { color: var(--paper); } .check .good { border-width: 5px; } .tag { display: block; font-size: .88em; padding-top: 3px; }
 .because { min-height: 1.4em; line-height: 1.4; } .can { padding-left: 1.2em; display: grid; gap: 5px; }
+.idea > p { line-height: 1.4; } .idea + .idea { border-top: 2px solid var(--ink); padding-top: 14px; }
+.seen { display: grid; gap: 12px; } .seen p { line-height: 1.4; } .seen b { display: block; }
+.seen > p { border-left: 5px solid var(--accent); padding-left: 12px; }
+.seen svg { display: block; width: 100%; height: auto; border: 2px solid var(--ink); margin-bottom: 8px; } .seen text { font-family: var(--body); font-size: 13px; fill: #221a14; }
+@media (min-width: 640px) { .seen > div { display: grid; grid-template-columns: 1.1fr 1fr; gap: 16px; align-items: center; } .seen svg { margin: 0; } }

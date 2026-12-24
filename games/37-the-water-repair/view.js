@@ -66,10 +66,12 @@ function afterwards(root, s, actions) {
       root.querySelector('.section').scrollIntoView({ block: 'nearest' });
     }; });
   }
+  const replay = () => { root.onclick = null; shell.setGoal(TEXT.goal); actions.onAgain(); };
+  const againLabel = s.step < 2 ? 'Look again, with a harder moment' : 'Look again';
   function now() {
-    page(NOW.title, `<h1 tabindex="-1">${NOW.question}</h1><p>${NOW.stay}</p><div class="actions">${hasLearned() ? `<button class="btn main" data-next>${s.step < 2 ? 'Look again, with a harder moment' : 'Look again'}</button><button class="btn" data-learn>Read the learning steps again</button><a class="btn quiet" href="${actions.backUrl}">Other cases</a>` : '<button class="btn main" data-learn>Next: what to learn from this</button>'}</div>
-      <p class="small">${CASE.note.split('.')[0]}. Sources: ${CASE.sources.map((x) => `<a href="${x.url}" target="_blank" rel="noopener noreferrer">${x.name}</a>`).join(' ')}</p>`, () => { root.onclick = null; shell.setGoal(TEXT.goal); actions.onAgain(); });
-    root.querySelector('[data-learn]').onclick = () => { root.onclick = null; shell.setGoal('What to learn from this'); showLearn(root, LEARN, { onDone: now, doneLabel: 'Back to the question', backUrl: actions.backUrl }); };
+    page(NOW.title, `<h1 tabindex="-1">${NOW.question}</h1><p>${NOW.stay}</p><div class="actions">${hasLearned() ? `<button class="btn main" data-next>${againLabel}</button><button class="btn" data-learn>Read the learning steps again</button><a class="btn" href="${actions.backUrl.split('?')[0]}">Home</a><a class="btn quiet" href="${actions.backUrl}">Other cases</a>` : '<button class="btn main" data-learn>Next: what to learn from this</button>'}</div>
+      <p class="small">${CASE.note.split('.')[0]}. Sources: ${CASE.sources.map((x) => `<a href="${x.url}" target="_blank" rel="noopener noreferrer">${x.name}</a>`).join(' ')}</p>`, replay);
+    root.querySelector('[data-learn]').onclick = () => { root.onclick = null; shell.setGoal('What to learn from this'); showLearn(root, LEARN, { onDone: now, doneLabel: 'Back to the question', onAgain: replay, againLabel, backUrl: actions.backUrl }); };
   }
 }
 
