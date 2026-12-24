@@ -1,0 +1,16 @@
+/* A wedding band poster: two inks on cream, dots of a cheap press. */
+@font-face { font-family: "Rakkas"; src: url(../../shared/fonts/rakkas-400.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Halant"; src: url(../../shared/fonts/halant-400.woff2) format("woff2"); font-weight: 400 500; font-display: swap; }
+@font-face { font-family: "Halant"; src: url(../../shared/fonts/halant-600.woff2) format("woff2"); font-weight: 600 700; font-display: swap; }
+:root {
+  --ink: #0d3a2c; --paper: #f8ecd2; --accent: #d61f5c; --accent-ink: #fff; --edge: 3px solid #0d3a2c; --head: Rakkas, serif; --body: Halant, serif; --good: #0f6a4b; --bad: #c0154c;
+  --st-sky: #f8ecd2; --st-wall1: #f3a6bd; --st-wall2: #7fbf9f; --st-awning: #d61f5c; --st-lit: #f6b52e; --st-line: #0d3a2c; --st-road: #cfe0c4; --st-soil: #0d3a2c; --st-pipe: #f6b52e; --st-leaf: #0f6a4b;
+}
+.hud { background: #0d3a2c; color: #f8ecd2; border: 0; } .clock.low b, .lost { color: #f6b52e; } .hud :focus-visible { outline-color: #f8ecd2; }
+.btn { border-radius: 0; box-shadow: 5px 5px 0 #f6b52e; }
+.deck { position: absolute; left: 0; right: 0; bottom: 0; padding: 10px; display: grid; grid-template-columns: 1fr 1fr; gap: 9px; background: #0d3a2c; }
+.deck button { min-height: 54px; border: 0; padding: 0; font: 600 16px/1.05 var(--body); color: #0d3a2c; background: #f8ecd2; cursor: pointer; } .deck [hidden] { display: none; }
+.sw { display: grid; grid-template-columns: 1fr 1fr; } .sw span { display: grid; place-items: center; height: 100%; padding: 4px; box-sizing: border-box; background: #345d4e; color: #f8ecd2; } .sw span.on { background: #f8ecd2; color: #0d3a2c; border-bottom: 6px solid #f6b52e; } .sw:disabled span { opacity: .75; } .sw.jam span:last-child { text-decoration: line-through; }
+.deck .mark { background: #d61f5c; color: #fff; font: 400 23px/1 var(--head); } .deck .hole { background: #f6b52e; } .deck button:disabled { filter: saturate(.4) brightness(.85); }
+@media (min-width: 760px) { .deck { grid-template-columns: repeat(4, minmax(0, 290px)); justify-content: center; padding: 14px; gap: 14px; } .deck button { font-size: 19px; min-height: 62px; } .deck .mark { font-size: 28px; } }
+@media (min-width: 1500px) { .deck { grid-template-columns: repeat(4, 400px); } .deck button { font-size: 28px; min-height: 86px; } .deck .mark { font-size: 40px; } }
